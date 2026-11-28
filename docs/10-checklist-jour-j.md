@@ -8,7 +8,7 @@ Liens : [Adressage](04-adressage.md) · [Règles](05-regles.md) · [Tests](06-te
 
 ## 0. Prérequis (avant tout branchement)
 
-- [ ] Redirection de la box : port 51820/UDP redirigé vers 10.0.50.10 (VPN). À faire sur la box, pas sur le routeur ; noter l'état de départ (section 1).
+- [ ] **Définir le mot de passe admin sur le routeur** (saisi sur l'équipement, jamais dans le dépôt).
 - [ ] Services installés et configurés, chacun avec son adresse du plan (`04-adressage.md`). Pour chaque service : installé et joignable depuis sa zone.
   - [ ] WireGuard (10.0.50.10)
   - [ ] Honeypot Cowrie (10.0.50.20)
@@ -23,49 +23,55 @@ Liens : [Adressage](04-adressage.md) · [Règles](05-regles.md) · [Tests](06-te
   - [ ] Samba et Jellyfin (10.0.10.20 et 10.0.10.21, PC fixe)
   - [ ] Pi-hole (à trancher)
 - [ ] Disque de sauvegarde Restic choisi et branché (S19 et S20 en dépendent).
-- [ ] Décisions « à trancher » tranchées et reportées dans `05-regles.md` : Pi-hole et DNS par zone ; règles 7, 8, 11, 16, 17 et 18 ; services ouverts aux invités (salon). Samba et Jellyfin sont déjà figés (D1, D4).
+- [ ] Choix d'exemple posés dans `05-regles.md` pour les règles 7, 8, 11, 16, 17 et 18 (CHOIX D'EXEMPLE) : à confirmer ou changer. Restent à trancher : Pi-hole et DNS par zone, services ouverts aux invités (salon). Samba et Jellyfin sont figés (D1, D4).
 - [ ] Critères S1 à S22 relus et validés par l'utilisateur (conserver, modifier ou supprimer), avec les modifications reportées dans `06-tests.md`.
 - [ ] Sniffer : noté comme non branché (limite L3, `07-limites.md`) ; les tests S12 et S17 se limitent au lab isolé jusque-là.
 - [ ] Maquette Packet Tracer (routeur 2911, switch 2960) relue et sans erreur de config, pour que la logique des VLAN soit déjà validée avant le matériel.
 
 ## 1. Avant de toucher au câblage
 
-- [ ] Relever l'adresse de la box avec `ipconfig` : adresse, masque et passerelle d'un poste branché sur le réseau familial.
-- [ ] Comparer à 10.0.0.0/16 : aucun chevauchement. En cas de chevauchement, choisir un autre bloc 10.y.0.0/16 et reporter le changement dans `04-adressage.md` avant de continuer.
-- [ ] Noter l'adresse relevée **hors dépôt** (jamais dans les fichiers publiés, S22).
+- [ ] Noter l'état de départ de la box **avant toute modification** : mode (routeur attendu, double NAT), redirections de ports, DHCP, baux.
 - [ ] Sauvegarder la configuration existante : box (export ou captures d'écran des redirections et du DHCP), routeur et switch s'ils ont déjà une config (`show running-config`, `/export`).
-- [ ] Noter l'état de départ de la box : mode (routeur attendu, double NAT), redirections de ports, DHCP.
-- [ ] Prévoir le retour arrière (section 6) : câble ou poste de secours, config de départ à portée de main.
+- [ ] Relever l'adresse de la box avec `ipconfig` : adresse, masque et passerelle d'un poste branché sur le réseau familial.
+- [ ] Règle de bloc : Le bloc par défaut est 10.0.0.0/16. Si l'adresse de la box est dans 10.0.0.0/8, on choisit un autre bloc 10.y.0.0/16 qui ne contient pas l'adresse de la box (par exemple 10.77.0.0/16), on remplace 10.0 partout par 10.y, et on refait les listes de refus. Une seule règle, pas d'exception. Reporter le changement dans `04-adressage.md` avant de continuer.
+- [ ] Noter l'adresse relevée **hors dépôt** (jamais dans les fichiers publiés, S22).
+- [ ] Prévoir le retour arrière (section 7) : câble ou poste de secours, config de départ à portée de main.
 
-## 2. Câblage (sans le point d'accès)
+## 2. Configurations (hors branchement à la box)
 
-- [ ] Câbler selon le plan de branchement : box vers `ether1` du routeur (WAN) ; `ether2` du routeur vers le port 1 du switch (trunk) ; PC fixe sur le port 2 (VLAN 10, 2 adresses MAC : PC fixe et VM Kali) ; poste filaire sur le port 3 (VLAN 20) ; ports 5 et 6 (VLAN 30, salon) ; port 7 (VLAN 50, vestibule : VPN et honeypot) ; chambre forte sur le port 8 (VLAN 40).
-- [ ] **Ne pas brancher le point d'accès** (port 4, trunk 20, 30, 99) : il se branche à l'étape 3, après la configuration du switch.
-- [ ] Ports libres éventuels : désactivés (shutdown). Le switch réel de 8 ports n'en a aucun (ports 1 à 8 tous attribués) ; la maquette désactive les ports 9 à 24.
-- [ ] Vérifier chaque lien physique (voyants).
-
-## 3. Application des configurations
+Switch, routeur et point d'accès se configurent **sans être reliés à la box**.
 
 - [ ] Switch : appliquer `switch-2960-packet-tracer.txt` (ou équivalent sur le switch réel), en remplaçant `CHANGE-ME` sur l'équipement (enable secret, mot de passe de l'utilisateur `admin`).
 - [ ] Switch : `show vlan brief` et `show interfaces trunk` conformes au plan.
-- [ ] Routeur : appliquer `routeur-mikrotik-routeros.rsc` (matériel réel) ou `routeur-2911-packet-tracer.txt` (maquette), en remplaçant `CHANGE-ME` sur l'équipement.
-- [ ] Routeur : adresses .1 présentes, adresse WAN reçue de la box, route par défaut.
+- [ ] Routeur : appliquer `routeur-mikrotik-routeros.rsc` (matériel réel) ou `routeur-2911-packet-tracer.txt` (maquette), en remplaçant `CHANGE-ME` sur l'équipement. MikroTik : suivre la procédure d'installation et de secours en tête du `.rsc` (remise à zéro à la main, import depuis ether3 ou depuis le port 2 du switch).
+- [ ] Routeur : ne pas désactiver ether3 à ether5 ni le MAC-Winbox avant d'avoir validé l'accès SSH ou Winbox depuis le VLAN 10.
+- [ ] Routeur : adresses .1 présentes (`/ip address print` ou `show ip interface brief`) ; l'adresse WAN n'est pas encore attendue.
+- [ ] Point d'accès : configuré **en direct sur un PC** (adresse d'usine, SSID postes vers VLAN 20, SSID salon vers VLAN 30, adresse de gestion 10.0.99.3 en VLAN 99), avant tout branchement sur le switch (voir `point-acces-tl-ea225.md`, menus à confirmer).
+
+## 3. Câblage, adresse WAN et redirection
+
+- [ ] Câbler selon le plan de branchement, **sans le point d'accès et sans la box** : `ether2` du routeur vers le port 1 du switch (trunk) ; PC fixe sur le port 2 (VLAN 10, 2 adresses MAC : PC fixe et VM Kali) ; poste filaire sur le port 3 (VLAN 20) ; ports 5 et 6 (VLAN 30, salon) ; port 7 (VLAN 50, vestibule : VPN et honeypot, 2 MAC) ; chambre forte sur le port 8 (VLAN 40).
+- [ ] Ports libres éventuels : désactivés (shutdown). Le switch réel de 8 ports n'en a aucun (ports 1 à 8 tous attribués, le port 4 reste libre jusqu'à la section 4) ; la maquette désactive les ports 9 à 24.
+- [ ] Vérifier chaque lien physique (voyants).
+- [ ] PC fixe : adresses fixes 10.0.10.10, 10.0.10.20 (Samba) et 10.0.10.21 (Jellyfin), sans réservation DHCP.
 - [ ] Depuis le PC admin (VLAN 10) : `ping 10.0.99.1` (routeur) et `ping 10.0.99.2` (switch) répondent.
-- [ ] PC fixe : adresse 10.0.10.10 ; Samba (10.0.10.20) et Jellyfin (10.0.10.21) en adresses fixes, sans réservation DHCP.
-- [ ] **Seulement maintenant** : brancher le point d'accès sur le port 4 du switch.
-- [ ] Point d'accès : régler l'adresse de gestion 10.0.99.3 en VLAN 99 (voir `point-acces-tl-ea225.md`, menus à confirmer).
+- [ ] **Ensuite** : brancher la box sur `ether1` du routeur (WAN).
+- [ ] Routeur : adresse WAN reçue de la box et route par défaut présentes (`/ip address print`, `/ip route print`).
+- [ ] Box : réserver le bail WAN pour l'adresse MAC de `ether1` du routeur, pour que l'adresse WAN ne change pas.
+- [ ] Box : rediriger 51820/UDP vers l'**adresse WAN du routeur** (et non vers 10.0.50.10) ; le routeur transmet ensuite au VPN du vestibule. Noter l'état de la box avant la modification (section 1).
 
-## 4. Tests de base
+## 4. Point d'accès et tests de base
 
-- [ ] Wi-Fi niveau 1 : un appareil se connecte au point d'accès, sans VLAN.
-- [ ] Wi-Fi VLAN : SSID postes obtient 10.0.20.x, SSID salon obtient 10.0.30.x.
+- [ ] **Seulement maintenant** : brancher le point d'accès (déjà configuré) sur le port 4 du switch.
+- [ ] SSID postes vers VLAN 20 : un appareil se connecte et obtient 10.0.20.x (aucun trafic sans étiquette ne passe sur le port 4).
+- [ ] SSID salon vers VLAN 30 : un appareil obtient 10.0.30.x.
 - [ ] Un poste filaire du VLAN 10 obtient une adresse du pool 10.0.10.100-199 et joint Internet.
 
 ## 5. Tests de sécurité, dans l'ordre
 
 Pour chaque test : lancer, copier la **sortie réelle** dans `06-tests.md`, puis changer le statut.
 
-- [ ] S1 : une seule redirection sur la box (port VPN)
+- [ ] S1 : une seule redirection sur la box (port VPN), posée à la section 3
 - [ ] S2 : règle de refus finale présente, refus visible dans les logs
 - [ ] S3 : salon, Internet seulement
 - [ ] S4 : postes, services utiles seulement
@@ -73,7 +79,7 @@ Pour chaque test : lancer, copier la **sortie réelle** dans `06-tests.md`, puis
 - [ ] S6 : VLAN 99 inaccessible depuis 20 et 30, accessible depuis 10
 - [ ] S7 : chambre forte, admin seulement
 - [ ] S8 : admin atteint le routeur et le serveur de services
-- [ ] S9 : trunk et ports du switch conformes (port 2 VLAN 10 avec 2 MAC, port 4 en trunk VLAN 20, 30, 99, ports 5 et 6 VLAN 30, port 7 VLAN 50)
+- [ ] S9 : trunk et ports du switch conformes (port 2 VLAN 10 avec 2 MAC, port 4 en trunk VLAN 20, 30, 99, ports 5 et 6 VLAN 30, port 7 VLAN 50 avec 2 MAC)
 - [ ] S10 : la maison n'a aucune route vers les VLAN
 - [ ] S11 : accès vérifié (2FA, clé SSH)
 - [ ] S12 : trafic sensible chiffré
@@ -104,4 +110,7 @@ Pour chaque test : lancer, copier la **sortie réelle** dans `06-tests.md`, puis
 - [ ] Rebrancher les appareils de la maison directement sur la box, comme à l'état de départ.
 - [ ] Si la box a été modifiée (redirection, DHCP, mode) : rétablir les valeurs notées à l'étape 1.
 - [ ] Restaurer les configurations de départ du routeur et du switch si besoin.
+- [ ] Routeur MikroTik inaccessible (accès perdu après import) : brancher un PC sur ether3 (Winbox par adresse MAC, resté actif tant que l'accès n'est pas validé) ; sinon console, ou remise à zéro (`/system reset-configuration no-defaults=yes skip-backup=yes`) puis réimport depuis ether3, comme décrit en tête du `.rsc`.
+- [ ] Switch inaccessible : console, remise à la configuration de départ sauvegardée à la section 1.
+- [ ] Box : supprimer la redirection 51820/UDP et la réservation du bail WAN ajoutées à la section 3.
 - [ ] Noter la cause et le symptôme exact dans `06-tests.md` avant de reprendre.

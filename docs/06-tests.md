@@ -14,7 +14,7 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 |---|---|---|---|---|---|
 | 1. Confidentialité | S12 | Capture d'un échange sensible dans le lab isolé | Wireshark sur le lab : filtrer l'échange VPN, SSH, HTTPS | Aucun contenu lisible ; pas de Telnet ni de HTTP en clair pour l'administration | non testé |
 | 2. Accès | S3, S4, S5, S6, S7, S10 | Tentatives de connexion entre zones | Depuis chaque zone : ping et connexion vers les autres (voir S3 à S10) | Seuls les flux prévus dans `05-regles.md` passent | non testé |
-| 3. Identité | S11 | Connexion sans second facteur ou sans clé | Tentative sur un service de la chambre forte dans le lab | Refus sans 2FA ou sans clé SSH | non testé |
+| 3. Identité | S11 | Connexion sans second facteur ou sans clé | Tentative sur un service de la chambre forte dans le lab | Refus sans 2FA ou sans clé SSH sur les services de la chambre forte (routeur et switch : mot de passe seul accepté en exemple) | non testé |
 | 4. Entrées et sorties | S1, S2, S3 | Lecture des redirections de la box et des règles | Config de la box et du routeur ; refus volontaire dans le lab | Une seule entrée (port VPN) ; dernière règle de refus journalisée | non testé |
 | 5. Intégrité | S13 | Modification volontaire d'un fichier ou d'une config | Dans le lab isolé : modifier, puis relever l'alerte ou la différence | Modification détectée | non testé |
 | 6. Disponibilité | S18 | Lecture de l'état des services | Tableau Grafana, état des services en haut | Services annoncés joignables | non testé |
@@ -27,10 +27,10 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| S1 | Une seule entrée depuis Internet : le port VPN (WireGuard), redirigé par la box vers le vestibule | Lecture des redirections de la box ; vérification depuis l'extérieur sur sa propre IP seulement | Page de redirections de la box (lecture) ; analyse passive de sa propre IP, jamais d'une IP tierce | Une seule redirection ; aucun autre port ouvert | non testé |
+| S1 | Une seule entrée depuis Internet : le port VPN (WireGuard). La box redirige 51820/UDP vers l'adresse WAN du routeur ; le routeur redirige vers 10.0.50.10 | Lecture des redirections de la box ; vérification depuis une source extérieure, sur sa propre IP seulement ; lecture de la redirection du routeur | Page de redirections de la box (lecture) ; sur le routeur : `show ip nat translations` (2911) ou `/ip firewall nat print` (RouterOS) ; test depuis l'extérieur vers sa propre IP seulement, jamais vers une IP tierce | Une seule redirection sur la box ; une seule traduction statique 51820/UDP vers 10.0.50.10 sur le routeur ; aucun autre port ouvert | non testé |
 | S2 | Deny by default : tout flux non autorisé est bloqué et journalisé | Dernière règle de refus avec journalisation | Lecture de la config du pare-feu ; refus volontaire depuis une zone du lab, puis lecture des logs | Règle de refus finale présente ; le refus apparaît dans les logs | non testé |
 | S3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | non testé |
-| S4 | Les postes (VLAN 20) n'atteignent que les services utiles | Test depuis le portable | Connexion aux services listés ; ping et connexion vers VLAN 10, 40, 99 | Services listés répondent ; VLAN 10, 40, 99 refusés | non testé |
+| S4 | Les postes (VLAN 20) n'atteignent que les services utiles ; la liste est vide par défaut (règle 9, à trancher) | Test depuis le portable | Ping et connexion vers VLAN 10, 40, 99 ; connexion aux services listés (aucun tant que la liste est vide) | Aucun service joignable tant que la liste n'est pas remplie ; VLAN 10, 40, 99 refusés | non testé |
 
 ### Isolation et accès
 
@@ -40,14 +40,14 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 | S6 | Le VLAN 99 n'est jamais accessible depuis le Wi-Fi, le salon ou les postes | Depuis VLAN 20 et 30, puis depuis VLAN 10 | SSH, Winbox et web vers le routeur et le switch | Échec depuis 20 et 30 ; réussite depuis VLAN 10 seulement | non testé |
 | S7 | Chambre forte (VLAN 40) accessible depuis l'admin uniquement | Depuis VLAN 10, puis 20, 30, 50 | Connexion aux services de la chambre forte | Joignable depuis 10 ; refus depuis 20, 30, 50 | non testé |
 | S8 | Admin (VLAN 10) atteint le routeur et le serveur de services | Depuis le PC fixe | Ping et connexion de service | Réussite | non testé |
-| S9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 2 access VLAN 10, 2 adresses MAC maximum ; port 3 access VLAN 20 ; port 4 trunk (VLAN 20, 30 et 99) ; ports 5 et 6 access VLAN 30 ; port 7 access VLAN 50 ; port 8 access VLAN 40 ; côté point d'accès : VLAN 99 en trunk, gestion 10.0.99.3 ; ports libres de la maquette désactivés (le switch réel de 8 ports n'en a pas) | non testé |
+| S9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 2 access VLAN 10, 2 adresses MAC maximum ; port 3 access VLAN 20 ; port 4 trunk (VLAN 20, 30 et 99) ; ports 5 et 6 access VLAN 30 ; port 7 access VLAN 50 (2 adresses MAC maximum) ; port 8 access VLAN 40 ; côté point d'accès : VLAN 99 en trunk, gestion 10.0.99.3 ; ports libres de la maquette désactivés (le switch réel de 8 ports n'en a pas) | non testé |
 | S10 | La maison (hors VLAN) n'a aucune route vers les VLAN Sentinelle | Depuis le réseau familial, dans le lab si possible | Tentative de joindre chaque zone | Aucune zone joignable ; seul le port VPN est visible | non testé |
 
 ### Identité, confidentialité et intégrité
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| S11 | Accès vérifié : mot de passe fort, 2FA (SSO), clé SSH ; pas de mot de passe seul pour l'administration | Connexion sans second facteur ou sans clé | Tentative sur un service de la chambre forte (lab) | Connexion refusée | non testé |
+| S11 | Accès vérifié : mot de passe seul accepté en exemple pour le routeur et le switch ; 2FA (SSO) et clé SSH à mettre en place sur les services de la chambre forte | Connexion sans second facteur ou sans clé | Tentative sur un service de la chambre forte (lab) | Connexion refusée sur les services de la chambre forte ; routeur et switch : accès par mot de passe (exemple) | non testé |
 | S12 | Le trafic sensible est chiffré (VPN, SSH, HTTPS) | Capture dans le lab isolé | Wireshark ; recherche de Telnet et HTTP en clair | Aucun contenu lisible ; pas de Telnet ni HTTP en clair pour l'administration | non testé |
 | S13 | Une modification de fichier ou de config est détectée | Modification volontaire dans le lab isolé | Modifier un fichier ou une config, puis lire l'alerte ou la différence | Alerte ou différence visible | non testé |
 
@@ -55,8 +55,8 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| S14 | Supervision limitée au PC fixe (windows_exporter configuré sur 9100) et au serveur de services (Node Exporter), port 9100 | Cibles Prometheus | Page des cibles Prometheus ; test du port 9100 depuis les autres zones | Deux cibles « up » seulement ; 9100 non joignable depuis les autres zones | non testé |
-| S15 | Les alertes arrivent sur le téléphone via ntfy | Arrêt volontaire d'un service dans le lab | Arrêter un service, attendre l'alerte | Notification reçue | non testé |
+| S14 | Supervision limitée au PC fixe (windows_exporter configuré sur 9100) et au serveur de services (Node Exporter), port 9100 | Cibles Prometheus | Page des cibles Prometheus ; test du port 9100 depuis les autres zones | Deux cibles « up » seulement ; 9100 non joignable depuis les zones 20, 30, 50 et 99 (la zone 10 est exclue : R6, l'admin atteint la chambre forte) | non testé |
+| S15 | Les alertes arrivent sur le téléphone via ntfy. Condition : ntfy doit être joignable depuis le VLAN 20 (règle à trancher) | Arrêt volontaire d'un service dans le lab | Arrêter un service, attendre l'alerte | Notification reçue | non testé |
 | S16 | Les logs du routeur et du pare-feu (refus inclus) arrivent sur Syslog (VLAN 40) | Refus volontaire | Provoquer un refus, puis lire Syslog ou Grafana | Le refus apparaît | non testé |
 | S17 | Une intrusion de test génère une alerte (Suricata, honeypot Cowrie) | Connexion de test dans le lab isolé | Connexion vers le honeypot depuis le lab | Alerte reçue | non testé |
 | S18 | Disponibilité : les services annoncés sont joignables | Tableau de bord | État des services en haut du tableau Grafana | Services annoncés à l'état joignable | non testé |
@@ -83,3 +83,11 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 - S5, S6, S7 en maquette : les VLAN 50 et 99 n'ont pas de machine, il faudra en ajouter. Sur le matériel réel, le VLAN 50 a le port 7.
 - S19 et S20 : le disque dédié à la sauvegarde n'est pas choisi.
 - Les critères S1 à S22 restent à valider par l'utilisateur.
+
+## 4. Ce qui manque dans la maquette Packet Tracer
+
+- PC en VLAN 50 : absent, les règles du vestibule (S5) ne se vérifient pas sans lui.
+- Serveur en VLAN 40 : absent, la chambre forte (S7, S14, S16) ne se vérifie pas sans lui.
+- Serveur côté Internet : absent, S1 et la sortie Internet se vérifient avec le HomeRouter seulement.
+- Point d'accès EAP225 : non testable en Packet Tracer (menus et multi-SSID propres au matériel).
+- Wi-Fi VLAN : pas de test des SSID vers VLAN 20 et 30 (limite L2 de `07-limites.md`).

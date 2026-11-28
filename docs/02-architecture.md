@@ -14,13 +14,13 @@ Maquette Packet Tracer : elle montre la structure (frontière, zones, flux). Ell
 
 | Flux | De | Vers | Passe par |
 |---|---|---|---|
-| Internet entrant (VPN) | Internet | Vestibule (VPN, port redirigé par la box) | Box (redirection) → routeur Sentinelle |
+| Internet entrant (VPN) | Internet | Vestibule (VPN, 51820/UDP) | Box (redirection vers l'adresse WAN du routeur) → routeur Sentinelle (redirection vers 10.0.50.10) |
 | Internet sortant | Zones | Internet | Routeur Sentinelle |
 | Administration | Zone admin (10) | Routeur, serveur de services | Routeur Sentinelle |
 | Invités | Salon (30) | Internet | Routeur Sentinelle |
 | Maison | Réseau familial | Internet | Box (hors Sentinelle) |
 
-> Seul flux entrant autorisé : le port VPN, redirigé par la box vers le vestibule. Tout autre port reste fermé. Détail des règles dans `05-regles.md`.
+> Seul flux entrant autorisé : le port VPN. La box redirige 51820/UDP vers l'adresse WAN du routeur Sentinelle ; le routeur redirige ensuite vers 10.0.50.10 (vestibule). Tout autre port reste fermé. Détail des règles dans `05-regles.md`.
 
 ## Zones
 
@@ -40,13 +40,17 @@ Maquette Packet Tracer : elle montre la structure (frontière, zones, flux). Ell
 |---|---|---|---|
 | Box internet | Liaison Internet, mode routeur (double NAT), bridge envisagé plus tard | ✅ | en place |
 | Routeur Sentinelle | Pare-feu, frontière, VLAN | ✅ | à acheter |
-| Switch manageable 8 ports | VLAN, trunk | ✅ | à acheter |
+| Switch manageable 8 ports | VLAN, trunk, SSH ; modèle à choisir (8 ports, VLAN, trunk, SSH) | ✅ | à acheter |
+| Point d'accès TP-Link EAP225 | Wi-Fi : SSID postes (VLAN 20) et salon (VLAN 30), gestion en VLAN 99 | ✅ | à acheter |
+| Hôte du VLAN 50 | VPN et honeypot ; à choisir (VM ou petit PC) | 🔁 | à trancher |
 | PC fixe (16 Go) | Zone admin, VM, Samba et Jellyfin | ✅ | en place |
 | Vieux PC (8 Go) | Rôle à définir | 🔁 | à trancher |
 
 Miroir pour Suricata : à trancher (port de miroir SPAN à prévoir ; les 8 ports du switch sont déjà tous attribués).
 
 ### Zones et VLAN
+
+> Le schéma image est à refaire : il étiquette fa0/5-7 et place l'AP en VLAN 20 ; la référence est le plan de ports du switch (`04-adressage.md`, `configs/switch-2960-packet-tracer.txt`).
 
 ![Schéma Packet Tracer avec VLAN (zones 10, 20, 30, 40, 50, 99)](../images/schema_vlans.png)
 

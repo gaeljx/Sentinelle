@@ -9,7 +9,7 @@
 !   show interfaces trunk      -> Fa0/1 (10,20,30,40,50,99) et Fa0/4 (20,30,99)
 !   show interfaces status     -> ports libres en disabled
 !   show ip interface brief    -> Vlan99 up avec 10.0.99.2
-!   show port-security         -> ports access protégés (port 2 : maximum 2 adresses MAC)
+!   show port-security         -> ports access protégés (ports 2 et 7 : maximum 2 adresses MAC)
 !   Depuis le PC admin (VLAN 10), après config du routeur : ping 10.0.99.1 et ping 10.0.99.2
 !   (pas de ping du switch vers le routeur : l'ACL du VLAN 99 ne laisse passer que les réponses vers l'admin)
 !
@@ -97,8 +97,9 @@ interface FastEthernet0/7
  description VESTIBULE-DMZ
  switchport mode access
  switchport access vlan 50
+ ! CHOIX : port-security 2 adresses MAC > 1 (VPN et honeypot sur le même port)
  switchport port-security
- switchport port-security maximum 1
+ switchport port-security maximum 2
  switchport port-security mac-address sticky
  switchport port-security violation restrict
  spanning-tree portfast

@@ -35,7 +35,9 @@ Toutes les valeurs sensibles ou précises de ce projet ont été choisies au has
 | Adresses MAC | placeholders `<MAC-...>`, à saisir sur les équipements | `configs/` |
 | Serveur DNS | celui de la box, à relever ; DNS des zones à trancher (Pi-hole) | `configs/`, `docs/05-regles.md` |
 | Baux DHCP et plages dynamiques | valeurs de convention | `configs/`, `docs/04-adressage.md` |
-| Choix d'exemple des règles 7, 8, 11, 16 et 18 | signalés « choix d'exemple » dans les configs | `configs/`, `docs/05-regles.md` |
+| Choix d'exemple des règles 7, 8, 11, 16, 17 et 18 | signalés « choix d'exemple » dans les configs | `configs/`, `docs/05-regles.md` |
+
+> Le schéma image est à refaire : il étiquette fa0/5-7 et place l'AP en VLAN 20 ; la référence est le plan de ports du switch (`04-adressage.md`, `configs/switch-2960-packet-tracer.txt`).
 
 Schéma détaillé et analogie maison : [docs/02-architecture.md](docs/02-architecture.md) et [docs/00-conception.md](docs/00-conception.md)
 
@@ -50,9 +52,9 @@ Les choix retenus et leurs raisons : [docs/03-decisions.md](docs/03-decisions.md
 - [x] Périmètre et objectifs définis
 - [x] Analogie maison et tableau de conception
 - [ ] Schéma réseau validé
-- [ ] Plan d'adressage (`04-adressage.md`) : figé, non testé
-- [ ] Règles pare-feu (`05-regles.md`)
-- [ ] Tests et preuves (`06-tests.md`)
+- [ ] Plan d'adressage (`04-adressage.md`) : en cours (figé, non testé)
+- [ ] Règles pare-feu (`05-regles.md`) : en cours
+- [ ] Tests et preuves (`06-tests.md`) : non faits
 - [ ] Détection (Suricata, logs)
 
 ## Limites connues
@@ -61,7 +63,10 @@ Voir [docs/07-limites.md](docs/07-limites.md) : ce qui n'est pas couvert et pour
 ## Matériel
 - PC fixe (Windows 11, 16 Go RAM), PC portable, téléphone
 - Vieux PC (8 Go), rôle à définir
-- Routeur et switch manageable (à acheter)
+- Routeur (MikroTik hEX prévu dans les exemples) : à acheter
+- Switch manageable : modèle à choisir (8 ports, VLAN, trunk, SSH)
+- Point d'accès TP-Link EAP225 (Wi-Fi, SSID vers VLAN 20 et 30)
+- Hôte du VLAN 50 (VPN, honeypot) : à choisir (VM ou petit PC)
 
 ## Documentation
 [Contexte](docs/01-contexte.md) · [Conception](docs/00-conception.md) · [Architecture](docs/02-architecture.md) · [Décisions](docs/03-decisions.md) · [Adressage](docs/04-adressage.md) · [Règles](docs/05-regles.md) · [Tests](docs/06-tests.md) · [Limites](docs/07-limites.md) · [Retour](docs/08-retour.md) · [Supervision](docs/09-supervision.md) · [Checklist du jour J](docs/10-checklist-jour-j.md)

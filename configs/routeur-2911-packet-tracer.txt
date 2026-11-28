@@ -70,7 +70,7 @@ interface GigabitEthernet0/0.99
  ip nat inside
 exit
 !
-! --- WAN : adresse reçue de la box (inconnue à ce jour, hors 10.0.0.0/16) ---
+! --- WAN : adresse reçue de la box (inconnue à ce jour, hors du bloc interne) ---
 interface GigabitEthernet0/1
  description WAN-VERS-BOX
  ip address dhcp
@@ -106,10 +106,11 @@ ip dhcp pool P-VLAN30
  default-router 10.0.30.1
  dns-server 10.0.30.1
  lease 0 2
-! Exemple de réservation : IDENTIFIANT CLIENT À REMPLACER (01 suivi de l'adresse MAC du PC fixe, relevée sur le PC) :
-! ip dhcp pool RES-PC-FIXE
-!  host 10.0.10.10 255.255.255.0
-!  client-identifier <01 + MAC du PC fixe, à remplacer>
+! Le PC fixe est en adresses fixes (.10, .20, .21) : aucune réservation pour lui.
+! Réservation de la VM Kali par identifiant client (IDENTIFIANT CLIENT À REMPLACER : 01 suivi de l'adresse MAC de la VM) :
+! ip dhcp pool RES-KALI
+!  host 10.0.10.11 255.255.255.0
+!  client-identifier <01 + MAC de la VM Kali, à remplacer>
 !  default-router 10.0.10.1
 !
 ip dns server
@@ -120,7 +121,7 @@ ip dns server
 !
 ! --- Listes d'accès (une par VLAN, en entrée), traduction de R1 à R7 ---
 ! R1 : chaque liste finit par deny ip any any log (deny by default, journalisé).
-! Les lignes « à trancher » de 05-regles.md sont ici des CHOIX D'EXEMPLE, signalés.
+! Les lignes « à trancher » de 05-regles.md sont ici des CHOIX D'EXEMPLE, signalés (règles 7, 8, 11, 16, 17, 18).
 !
 ! VLAN 10 Admin : routeur (règle 4), VLAN 99 (6), chambre forte (5)
 ip access-list extended ACL-V10-IN
@@ -131,9 +132,24 @@ ip access-list extended ACL-V10-IN
  permit ip 10.0.10.0 0.0.0.255 10.0.99.0 0.0.0.255
  ! règle 5 / R6 : chambre forte accessible depuis l'admin
  permit ip 10.0.10.0 0.0.0.255 10.0.40.0 0.0.0.255
- ! règle 8 (à trancher) : CHOIX D'EXEMPLE refus vers VLAN 20, 30, 50
+ ! règle 8 : CHOIX D'EXEMPLE : l'admin atteint le vestibule (VLAN 50) en SSH (22) et port 2222 seulement, avant le refus
+ permit tcp 10.0.10.0 0.0.0.255 10.0.50.0 0.0.0.255 eq 22
+ permit tcp 10.0.10.0 0.0.0.255 10.0.50.0 0.0.0.255 eq 2222
+ ! règle 8 : CHOIX D'EXEMPLE refus vers VLAN 20, 30 et le reste du VLAN 50
  deny ip 10.0.10.0 0.0.0.255 10.0.0.0 0.0.255.255 log
- ! règle 7 (à trancher) : CHOIX D'EXEMPLE Internet autorisé
+ ! pas d'accès de l'admin à la box (réseaux privés de la maison). Page d'administration de la box : permit explicite, désactivé par défaut
+ ! permit tcp 10.0.10.0 0.0.0.255 host <adresse de la box> eq 80
+ deny ip 10.0.10.0 0.0.0.255 192.168.0.0 0.0.255.255 log
+ deny ip 10.0.10.0 0.0.0.255 172.16.0.0 0.15.255.255 log
+ deny ip 10.0.10.0 0.0.0.255 10.1.0.0 0.0.255.255 log
+ deny ip 10.0.10.0 0.0.0.255 10.2.0.0 0.1.255.255 log
+ deny ip 10.0.10.0 0.0.0.255 10.4.0.0 0.3.255.255 log
+ deny ip 10.0.10.0 0.0.0.255 10.8.0.0 0.7.255.255 log
+ deny ip 10.0.10.0 0.0.0.255 10.16.0.0 0.15.255.255 log
+ deny ip 10.0.10.0 0.0.0.255 10.32.0.0 0.31.255.255 log
+ deny ip 10.0.10.0 0.0.0.255 10.64.0.0 0.63.255.255 log
+ deny ip 10.0.10.0 0.0.0.255 10.128.0.0 0.127.255.255 log
+ ! règle 7 : CHOIX D'EXEMPLE Internet autorisé
  permit ip 10.0.10.0 0.0.0.255 any
  deny ip any any log
 !
@@ -143,7 +159,7 @@ ip access-list extended ACL-V20-IN
  permit udp 10.0.20.0 0.0.0.255 host 10.0.20.1 eq domain
  ! règle 9 : services utiles, liste à compléter (aucun pour l'instant ; Samba et Jellyfin sont sur le PC fixe, VLAN 10)
  ! permit tcp 10.0.20.0 0.0.0.255 host <service> eq <port>
- ! règle 14 bis / R2 : refus vers les réseaux privés de la box (192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8 hors 10.0.0.0/16, découpé en 8 préfixes ; le 10.0.0.0/16 interne est refusé juste après, box en 10.0.0.x comprise), en tête, avant l'accès à Internet
+ ! règle 14 bis / R2 : refus vers les réseaux privés de la box (192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8 hors du bloc interne, découpé en 8 préfixes ; le bloc interne est refusé juste après), en tête, avant l'accès à Internet
  deny ip 10.0.20.0 0.0.0.255 192.168.0.0 0.0.255.255 log
  deny ip 10.0.20.0 0.0.0.255 172.16.0.0 0.15.255.255 log
  deny ip 10.0.20.0 0.0.0.255 10.1.0.0 0.0.255.255 log
@@ -156,7 +172,7 @@ ip access-list extended ACL-V20-IN
  deny ip 10.0.20.0 0.0.0.255 10.128.0.0 0.127.255.255 log
  ! règle 10 : refus vers VLAN 10, 40, 99 (et 30, 50 par défaut)
  deny ip 10.0.20.0 0.0.0.255 10.0.0.0 0.0.255.255 log
- ! règle 11 (à trancher) : CHOIX D'EXEMPLE Internet autorisé
+ ! règle 11 : CHOIX D'EXEMPLE Internet autorisé
  permit ip 10.0.20.0 0.0.0.255 any
  deny ip any any log
 !
@@ -164,7 +180,7 @@ ip access-list extended ACL-V20-IN
 ip access-list extended ACL-V30-IN
  permit udp any eq bootpc any eq bootps
  permit udp 10.0.30.0 0.0.0.255 host 10.0.30.1 eq domain
- ! règle 14 bis / R2 : refus vers les réseaux privés de la box (192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8 hors 10.0.0.0/16, découpé en 8 préfixes ; le 10.0.0.0/16 interne est refusé juste après, box en 10.0.0.x comprise), en tête, avant l'accès à Internet
+ ! règle 14 bis / R2 : refus vers les réseaux privés de la box (192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8 hors du bloc interne, découpé en 8 préfixes ; le bloc interne est refusé juste après), en tête, avant l'accès à Internet
  deny ip 10.0.30.0 0.0.0.255 192.168.0.0 0.0.255.255 log
  deny ip 10.0.30.0 0.0.0.255 172.16.0.0 0.15.255.255 log
  deny ip 10.0.30.0 0.0.0.255 10.1.0.0 0.0.255.255 log
@@ -189,13 +205,16 @@ ip access-list extended ACL-V40-IN
  ! règle 20 : Prometheus (.14) vers le PC fixe (.10), port 9100 seulement
  permit tcp host 10.0.40.14 host 10.0.10.10 eq 9100
  permit udp 10.0.40.0 0.0.0.255 host 10.0.40.1 eq domain
- ! règle 18 (à trancher) : CHOIX D'EXEMPLE aucun accès Internet depuis la chambre forte
+ ! règle 18 : CHOIX D'EXEMPLE aucun accès Internet depuis la chambre forte
  deny ip any any log
 !
 ! VLAN 50 Vestibule : aucun accès interne (R4, règle 15)
 ip access-list extended ACL-V50-IN
+ ! réponses aux connexions de l'admin (règle 8, SSH et 2222), liste sans état ; avant le refus vers les zones internes
+ permit tcp 10.0.50.0 0.0.0.255 10.0.10.0 0.0.0.255 established
  deny ip 10.0.50.0 0.0.0.255 10.0.0.0 0.0.255.255 log
- ! règle 16 (à trancher) : CHOIX D'EXEMPLE seules les réponses du VPN sortent
+ ! règle 17 : CHOIX D'EXEMPLE aucun accès aux zones internes après connexion VPN (refus ci-dessus)
+ ! règle 16 : CHOIX D'EXEMPLE seules les réponses du VPN sortent
  permit udp host 10.0.50.10 eq 51820 any
  deny ip any any log
 !
@@ -209,11 +228,15 @@ ip access-list extended ACL-V99-IN
 !
 ! WAN : entrée unique = port VPN (R3), anti-usurpation, retours autorisés à la main
 ip access-list extended ACL-WAN-IN
+ ! DHCP d'abord : une box en 10.x doit pouvoir donner une adresse (avant l'anti-usurpation)
+ permit udp any eq bootps any eq bootpc
+ ! anti-usurpation : aucune source du bloc interne ne vient du WAN
  deny ip 10.0.0.0 0.0.255.255 any log
+ ! retours sans état : aucune destination du bloc interne ne passe depuis la maison vers les VLAN
+ deny ip any 10.0.0.0 0.0.255.255 log
  permit udp any any eq 51820
  permit tcp any any established
  permit udp any eq domain any
- permit udp any eq bootps any eq bootpc
  permit icmp any any echo-reply
  deny ip any any log
 !
@@ -221,7 +244,7 @@ ip access-list extended ACL-WAN-IN
 ip access-list standard NAT-INSIDE
  permit 10.0.0.0 0.0.255.255
 ip nat inside source list NAT-INSIDE interface GigabitEthernet0/1 overload
-! R3 : la box redirige 51820/UDP vers ce routeur, qui le passe à 10.0.50.10
+! R3 : la box redirige 51820/UDP vers l'adresse WAN de ce routeur (bail WAN réservé côté box), le routeur le passe à 10.0.50.10
 ip nat inside source static udp 10.0.50.10 51820 interface GigabitEthernet0/1 51820
 !
 ! --- Journaux : refus et événements vers Syslog de la chambre forte (règle 19) ---

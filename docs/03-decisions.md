@@ -36,3 +36,15 @@
 **Choix** : le vieux PC (8 Go) est probablement le serveur de services. Un mini PC (2 ports Ethernet, 16 Go) reste une option si le vieux PC est trop juste.
 **Statut** : 🔁 à confirmer quand les ports Ethernet et la RAM seront vérifiés.
 **Date** : 2026-11-07
+
+## 8. Plan d'adressage : décisions D1 à D4
+Détail et conséquences dans `04-adressage.md`.
+- **D1** : Samba (10.0.10.20) et Jellyfin (10.0.10.21) restent en VLAN 10 (zone admin).
+- **D2** : le trunk du point d'accès est étendu au VLAN 99 pour sa gestion (port 4 : VLAN 20, 30 et 99 ; point d'accès en 10.0.99.3).
+- **D3** : port 7 du switch en VLAN 50 (vestibule : VPN et honeypot, 2 adresses MAC) ; le salon garde les ports 5 et 6.
+- **D4** : Samba et Jellyfin tournent sur le PC fixe, en adresses fixes (.10, .20, .21), sans réservation DHCP pour le PC fixe ; la VM Kali garde une réservation (.11) ; le port 2 accepte 2 adresses MAC.
+**Date** : 2026-11-28
+
+## 9. Règle de bloc
+**Choix** : Le bloc par défaut est 10.0.0.0/16. Si l'adresse de la box est dans 10.0.0.0/8, on choisit un autre bloc 10.y.0.0/16 qui ne contient pas l'adresse de la box (par exemple 10.77.0.0/16), on remplace 10.0 partout par 10.y, et on refait les listes de refus. Une seule règle, pas d'exception.
+**Date** : 2026-11-28
