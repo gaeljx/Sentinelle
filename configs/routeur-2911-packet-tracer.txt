@@ -1,3 +1,18 @@
+! === À TAPER AVANT DE RECOLLER (évite que les listes d'accès se doublent) ===
+! Packet Tracer refuse le mot-clé log : les refus ne sont pas journalisés dans la maquette (V4).
+enable
+configure terminal
+no ip access-list extended ACL-V10-IN
+no ip access-list extended ACL-V20-IN
+no ip access-list extended ACL-V30-IN
+no ip access-list extended ACL-V40-IN
+no ip access-list extended ACL-V50-IN
+no ip access-list extended ACL-V99-IN
+no ip access-list extended ACL-WAN-IN
+no ip access-list standard MGMT-VTY
+no ip access-list standard NAT-INSIDE
+! === FIN DU BLOC : coller ensuite le reste du fichier (déjà en mode configure terminal) ===
+!
 ! Exemple pédagogique, non testé sur matériel réel.
 ! Routeur Cisco 2911 (maquette Packet Tracer). Plan : docs/04-adressage.md, règles : docs/05-regles.md
 ! Gi0/0 = trunk 802.1Q vers le switch (port 1). Gi0/1 = WAN vers la box (client DHCP).
@@ -9,16 +24,14 @@
 !   show ip route                   -> 6 réseaux connectés 10.0.x.0/24 + route par défaut apprise par DHCP
 !   show ip dhcp binding            -> baux dans .100-.199 pour les VLAN 10, 20, 30
 !   show ip dhcp pool               -> pools P-VLAN10, P-VLAN20, P-VLAN30
-!   show access-lists               -> compteurs (matches) qui augmentent sur les lignes deny ... log
+!   show access-lists               -> compteurs (matches) qui augmentent sur les lignes deny
 !   show ip nat translations        -> traduction statique udp 51820 vers 10.0.50.10
-!   show logging                    -> les refus (%SEC-6-IPACCESSLOGP) apparaissent
+!   show logging                    -> messages %SEC-6-IPACCESSLOGP : non produits dans Packet Tracer (pas de mot-clé log, V4)
 !   Depuis le PC admin (VLAN 10) : ping 10.0.99.2 -> switch joignable depuis le VLAN 10 seulement (R5)
 !
 ! LIMITE : les ACL Cisco classiques sont sans état. Les retours sont autorisés à la main
 ! (established, echo-reply). Sur le matériel réel, RouterOS suit les connexions : voir le fichier .rsc.
 !
-enable
-configure terminal
 hostname R1
 ! CHOIX : résolution de noms activée > désactivée (le routeur relaie le DNS appris de la box)
 ip domain-lookup
@@ -120,7 +133,7 @@ ip dns server
 ! La chambre forte (VLAN 40) interroge aussi le routeur : règle DNS présente dans ACL-V40-IN, équivalent RouterOS ajouté dans le .rsc.
 !
 ! --- Listes d'accès (une par VLAN, en entrée), traduction de R1 à R7 ---
-! R1 : chaque liste finit par deny ip any any log (deny by default, journalisé).
+! R1 : chaque liste finit par deny ip any any (deny by default ; journalisation « log » sur matériel IOS réel, refusée par Packet Tracer).
 ! Les lignes « à trancher » de 05-regles.md sont ici des CHOIX D'EXEMPLE, signalés (règles 7, 8, 11, 16, 17, 18).
 !
 ! VLAN 10 Admin : routeur (règle 4), VLAN 99 (6), chambre forte (5)
@@ -136,22 +149,22 @@ ip access-list extended ACL-V10-IN
  permit tcp 10.0.10.0 0.0.0.255 10.0.50.0 0.0.0.255 eq 22
  permit tcp 10.0.10.0 0.0.0.255 10.0.50.0 0.0.0.255 eq 2222
  ! règle 8 : CHOIX D'EXEMPLE refus vers VLAN 20, 30 et le reste du VLAN 50
- deny ip 10.0.10.0 0.0.0.255 10.0.0.0 0.0.255.255 log
+ deny ip 10.0.10.0 0.0.0.255 10.0.0.0 0.0.255.255
  ! pas d'accès de l'admin à la box (réseaux privés de la maison). Page d'administration de la box : permit explicite, désactivé par défaut
  ! permit tcp 10.0.10.0 0.0.0.255 host <adresse de la box> eq 80
- deny ip 10.0.10.0 0.0.0.255 192.168.0.0 0.0.255.255 log
- deny ip 10.0.10.0 0.0.0.255 172.16.0.0 0.15.255.255 log
- deny ip 10.0.10.0 0.0.0.255 10.1.0.0 0.0.255.255 log
- deny ip 10.0.10.0 0.0.0.255 10.2.0.0 0.1.255.255 log
- deny ip 10.0.10.0 0.0.0.255 10.4.0.0 0.3.255.255 log
- deny ip 10.0.10.0 0.0.0.255 10.8.0.0 0.7.255.255 log
- deny ip 10.0.10.0 0.0.0.255 10.16.0.0 0.15.255.255 log
- deny ip 10.0.10.0 0.0.0.255 10.32.0.0 0.31.255.255 log
- deny ip 10.0.10.0 0.0.0.255 10.64.0.0 0.63.255.255 log
- deny ip 10.0.10.0 0.0.0.255 10.128.0.0 0.127.255.255 log
+ deny ip 10.0.10.0 0.0.0.255 192.168.0.0 0.0.255.255
+ deny ip 10.0.10.0 0.0.0.255 172.16.0.0 0.15.255.255
+ deny ip 10.0.10.0 0.0.0.255 10.1.0.0 0.0.255.255
+ deny ip 10.0.10.0 0.0.0.255 10.2.0.0 0.1.255.255
+ deny ip 10.0.10.0 0.0.0.255 10.4.0.0 0.3.255.255
+ deny ip 10.0.10.0 0.0.0.255 10.8.0.0 0.7.255.255
+ deny ip 10.0.10.0 0.0.0.255 10.16.0.0 0.15.255.255
+ deny ip 10.0.10.0 0.0.0.255 10.32.0.0 0.31.255.255
+ deny ip 10.0.10.0 0.0.0.255 10.64.0.0 0.63.255.255
+ deny ip 10.0.10.0 0.0.0.255 10.128.0.0 0.127.255.255
  ! règle 7 : CHOIX D'EXEMPLE Internet autorisé
  permit ip 10.0.10.0 0.0.0.255 any
- deny ip any any log
+ deny ip any any
 !
 ! VLAN 20 Postes : services utiles seulement (règles 9, 10, 11)
 ip access-list extended ACL-V20-IN
@@ -160,42 +173,42 @@ ip access-list extended ACL-V20-IN
  ! règle 9 : services utiles, liste à compléter (aucun pour l'instant ; Samba et Jellyfin sont sur le PC fixe, VLAN 10)
  ! permit tcp 10.0.20.0 0.0.0.255 host <service> eq <port>
  ! règle 14 bis / R2 : refus vers les réseaux privés de la box (192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8 hors du bloc interne, découpé en 8 préfixes ; le bloc interne est refusé juste après), en tête, avant l'accès à Internet
- deny ip 10.0.20.0 0.0.0.255 192.168.0.0 0.0.255.255 log
- deny ip 10.0.20.0 0.0.0.255 172.16.0.0 0.15.255.255 log
- deny ip 10.0.20.0 0.0.0.255 10.1.0.0 0.0.255.255 log
- deny ip 10.0.20.0 0.0.0.255 10.2.0.0 0.1.255.255 log
- deny ip 10.0.20.0 0.0.0.255 10.4.0.0 0.3.255.255 log
- deny ip 10.0.20.0 0.0.0.255 10.8.0.0 0.7.255.255 log
- deny ip 10.0.20.0 0.0.0.255 10.16.0.0 0.15.255.255 log
- deny ip 10.0.20.0 0.0.0.255 10.32.0.0 0.31.255.255 log
- deny ip 10.0.20.0 0.0.0.255 10.64.0.0 0.63.255.255 log
- deny ip 10.0.20.0 0.0.0.255 10.128.0.0 0.127.255.255 log
+ deny ip 10.0.20.0 0.0.0.255 192.168.0.0 0.0.255.255
+ deny ip 10.0.20.0 0.0.0.255 172.16.0.0 0.15.255.255
+ deny ip 10.0.20.0 0.0.0.255 10.1.0.0 0.0.255.255
+ deny ip 10.0.20.0 0.0.0.255 10.2.0.0 0.1.255.255
+ deny ip 10.0.20.0 0.0.0.255 10.4.0.0 0.3.255.255
+ deny ip 10.0.20.0 0.0.0.255 10.8.0.0 0.7.255.255
+ deny ip 10.0.20.0 0.0.0.255 10.16.0.0 0.15.255.255
+ deny ip 10.0.20.0 0.0.0.255 10.32.0.0 0.31.255.255
+ deny ip 10.0.20.0 0.0.0.255 10.64.0.0 0.63.255.255
+ deny ip 10.0.20.0 0.0.0.255 10.128.0.0 0.127.255.255
  ! règle 10 : refus vers VLAN 10, 40, 99 (et 30, 50 par défaut)
- deny ip 10.0.20.0 0.0.0.255 10.0.0.0 0.0.255.255 log
+ deny ip 10.0.20.0 0.0.0.255 10.0.0.0 0.0.255.255
  ! règle 11 : CHOIX D'EXEMPLE Internet autorisé
  permit ip 10.0.20.0 0.0.0.255 any
- deny ip any any log
+ deny ip any any
 !
 ! VLAN 30 Salon : Internet seulement (R2, règles 12 à 14)
 ip access-list extended ACL-V30-IN
  permit udp any eq bootpc any eq bootps
  permit udp 10.0.30.0 0.0.0.255 host 10.0.30.1 eq domain
  ! règle 14 bis / R2 : refus vers les réseaux privés de la box (192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8 hors du bloc interne, découpé en 8 préfixes ; le bloc interne est refusé juste après), en tête, avant l'accès à Internet
- deny ip 10.0.30.0 0.0.0.255 192.168.0.0 0.0.255.255 log
- deny ip 10.0.30.0 0.0.0.255 172.16.0.0 0.15.255.255 log
- deny ip 10.0.30.0 0.0.0.255 10.1.0.0 0.0.255.255 log
- deny ip 10.0.30.0 0.0.0.255 10.2.0.0 0.1.255.255 log
- deny ip 10.0.30.0 0.0.0.255 10.4.0.0 0.3.255.255 log
- deny ip 10.0.30.0 0.0.0.255 10.8.0.0 0.7.255.255 log
- deny ip 10.0.30.0 0.0.0.255 10.16.0.0 0.15.255.255 log
- deny ip 10.0.30.0 0.0.0.255 10.32.0.0 0.31.255.255 log
- deny ip 10.0.30.0 0.0.0.255 10.64.0.0 0.63.255.255 log
- deny ip 10.0.30.0 0.0.0.255 10.128.0.0 0.127.255.255 log
+ deny ip 10.0.30.0 0.0.0.255 192.168.0.0 0.0.255.255
+ deny ip 10.0.30.0 0.0.0.255 172.16.0.0 0.15.255.255
+ deny ip 10.0.30.0 0.0.0.255 10.1.0.0 0.0.255.255
+ deny ip 10.0.30.0 0.0.0.255 10.2.0.0 0.1.255.255
+ deny ip 10.0.30.0 0.0.0.255 10.4.0.0 0.3.255.255
+ deny ip 10.0.30.0 0.0.0.255 10.8.0.0 0.7.255.255
+ deny ip 10.0.30.0 0.0.0.255 10.16.0.0 0.15.255.255
+ deny ip 10.0.30.0 0.0.0.255 10.32.0.0 0.31.255.255
+ deny ip 10.0.30.0 0.0.0.255 10.64.0.0 0.63.255.255
+ deny ip 10.0.30.0 0.0.0.255 10.128.0.0 0.127.255.255
  ! règle 14 : refus vers VLAN 10, 20, 40, 50, 99
- deny ip 10.0.30.0 0.0.0.255 10.0.0.0 0.0.255.255 log
+ deny ip 10.0.30.0 0.0.0.255 10.0.0.0 0.0.255.255
  ! règle 12 / R2 : Internet autorisé
  permit ip 10.0.30.0 0.0.0.255 any
- deny ip any any log
+ deny ip any any
 !
 ! VLAN 40 Chambre forte : réponses vers l'admin, supervision (règle 20)
 ip access-list extended ACL-V40-IN
@@ -206,17 +219,17 @@ ip access-list extended ACL-V40-IN
  permit tcp host 10.0.40.14 host 10.0.10.10 eq 9100
  permit udp 10.0.40.0 0.0.0.255 host 10.0.40.1 eq domain
  ! règle 18 : CHOIX D'EXEMPLE aucun accès Internet depuis la chambre forte
- deny ip any any log
+ deny ip any any
 !
 ! VLAN 50 Vestibule : aucun accès interne (R4, règle 15)
 ip access-list extended ACL-V50-IN
  ! réponses aux connexions de l'admin (règle 8, SSH et 2222), liste sans état ; avant le refus vers les zones internes
  permit tcp 10.0.50.0 0.0.0.255 10.0.10.0 0.0.0.255 established
- deny ip 10.0.50.0 0.0.0.255 10.0.0.0 0.0.255.255 log
+ deny ip 10.0.50.0 0.0.0.255 10.0.0.0 0.0.255.255
  ! règle 17 : CHOIX D'EXEMPLE aucun accès aux zones internes après connexion VPN (refus ci-dessus)
  ! règle 16 : CHOIX D'EXEMPLE seules les réponses du VPN sortent
  permit udp host 10.0.50.10 eq 51820 any
- deny ip any any log
+ deny ip any any
 !
 ! VLAN 99 Gestion : réponses vers l'admin seulement (R5)
 ip access-list extended ACL-V99-IN
@@ -224,44 +237,44 @@ ip access-list extended ACL-V99-IN
  permit icmp 10.0.99.0 0.0.0.255 10.0.10.0 0.0.0.255 echo-reply
  ! optionnel (règle 19 ne couvre que le routeur) : logs du switch vers Syslog
  ! permit udp host 10.0.99.2 host 10.0.40.13 eq syslog
- deny ip any any log
+ deny ip any any
 !
 ! WAN : entrée unique = port VPN (R3), anti-usurpation, retours autorisés à la main
 ip access-list extended ACL-WAN-IN
  ! DHCP d'abord : une box en 10.x doit pouvoir donner une adresse (avant l'anti-usurpation)
  permit udp any eq bootps any eq bootpc
  ! anti-usurpation : aucune source du bloc interne ne vient du WAN
- deny ip 10.0.0.0 0.0.255.255 any log
+ deny ip 10.0.0.0 0.0.255.255 any
  ! retours sans état : aucune destination du bloc interne ne passe depuis la maison vers les VLAN
- deny ip any 10.0.0.0 0.0.255.255 log
+ deny ip any 10.0.0.0 0.0.255.255
  permit udp any any eq 51820
  permit tcp any any established
  permit udp any eq domain any
  permit icmp any any echo-reply
- deny ip any any log
+ deny ip any any
 !
 ! --- NAT : sortie en surcharge, entrée unique redirigée vers le VPN du vestibule ---
 ip access-list standard NAT-INSIDE
  permit 10.0.0.0 0.0.255.255
 ip nat inside source list NAT-INSIDE interface GigabitEthernet0/1 overload
 ! R3 : la box redirige 51820/UDP vers l'adresse WAN de ce routeur (bail WAN réservé côté box), le routeur le passe à 10.0.50.10
-ip nat inside source static udp 10.0.50.10 51820 interface GigabitEthernet0/1 51820
+! Packet Tracer refuse cette ligne avec « interface » : redirection du port VPN à poser quand l'adresse WAN est connue.
+! ip nat inside source static udp 10.0.50.10 51820 interface GigabitEthernet0/1 51820
+! Version à compléter avec l'adresse WAN reçue de la box (show ip interface brief) :
+! ip nat inside source static udp 10.0.50.10 51820 <ADRESSE-WAN> 51820
 !
 ! --- Journaux : refus et événements vers Syslog de la chambre forte (règle 19) ---
 logging host 10.0.40.13
-logging trap informational
 service timestamps log datetime msec
 !
 ! --- Administration : SSH, depuis l'admin (VLAN 10) seulement (R5) ---
 enable secret CHANGE-ME
 username admin secret CHANGE-ME
-crypto key generate rsa modulus 2048
+crypto key generate rsa general-keys modulus 2048
 ip ssh version 2
-no ip http server
-no ip http secure-server
 ip access-list standard MGMT-VTY
  permit 10.0.10.0 0.0.0.255
- deny any log
+ deny any
 line vty 0 4
  login local
  ! CHOIX : SSH > Telnet (le mot de passe ne circule pas en clair)
