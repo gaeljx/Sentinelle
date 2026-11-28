@@ -121,7 +121,7 @@ IP address       Client-ID/              Lease expiration        Type
 
 Statut : **partiel**. Le refus fonctionne ; la journalisation n'est pas disponible en maquette (V4) et reste à tester sur matériel.
 
-Deux séries de pings refusés ont été faites depuis le PC invité (VLAN 30, DHCP 10.0.30.100) : `ping 10.0.10.10` (première série) et `ping 10.0.10.1` (série capturée, `S2-ping-refuse.png`). Prouvé : le ping `10.0.10.1` capturé (4 paquets perdus) et le compteur à 4 matches de `S2-access-lists.png`. À préciser : la remise à zéro du compteur (`clear access-list counters`) entre les deux séries n'est pas consignée ; si elle n'a pas eu lieu, 4 matches correspondent à une seule des deux séries.
+Deux séries de pings refusés ont été faites depuis le PC invité (VLAN 30, DHCP 10.0.30.100) : `ping 10.0.10.10` (première série) et `ping 10.0.10.1` (série capturée, `S2-ping-refuse.png`). Compteur remis à zéro après la première série (10.0.10.10), avant la série 10.0.10.1 : le compteur à 4 matches correspond à cette série, capturée (S2-ping-refuse.png et S2-access-lists.png).
 
 Première série, commande tapée :
 
@@ -221,7 +221,7 @@ Conclusion : les trois réseaux internes sont refusés ; le compteur compte 12 =
 
 Captures : [S9-switch-vlan-brief](../captures/S9-switch-vlan-brief.png) (`show vlan brief`) · [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png) (`show interfaces FastEthernet0/4 switchport`).
 
-Trunk : [S9-switch-trunk](../captures/S9-switch-trunk.png) : **validé pour Fa0/1**. Fa0/4 reste à valider avec l'AP.
+Trunk : [S9-switch-trunk](../captures/S9-switch-trunk.png) : **validé pour Fa0/1**. Fa0/4 : configuration vérifiée (mode trunk administratif, VLAN 20, 30, 99 autorisés, capture [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png)), mais trunk opérationnel non testé (« Operational Mode: down ») tant que l'AP n'est pas branché ; non validé.
 
 Commande tapée sur le switch :
 
