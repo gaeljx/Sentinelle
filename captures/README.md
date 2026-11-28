@@ -14,6 +14,5 @@ Captures de la maquette Packet Tracer. Une capture par test, prise au moment du 
 | `S3-access-lists.png` | compteurs de `ACL-V30-IN` (12 match(es)) | S3 |
 | `S9-switch-vlan-brief.png` | `show vlan brief` | S9 (natif 1, avant décision 10) |
 | `S9-switch-fa0-4.png` | `show interfaces FastEthernet0/4 switchport` | S9 (natif 1, avant décision 10) |
-| `S9-switch-trunk.png` | `show interfaces trunk` (Fa0/1 trunking, 802.1q, VLAN 10, 20, 30, 40, 50, 99) | S9 (natif 1, avant décision 10) |
 
-À valider : trunk de Fa0/4 avec l'AP ; port-security et ports 9 à 24 non vérifiés.
+Trunk S9 à refaire après recollage natif 999 (capture `show interfaces trunk` supprimée, prise avec le natif 1). À valider : trunk de Fa0/4 avec l'AP ; port-security et ports 9 à 24 non vérifiés.

@@ -37,7 +37,7 @@ Toutes les valeurs sensibles ou précises de ce projet ont été choisies au has
 | Baux DHCP et plages dynamiques | valeurs de convention | `configs/`, `docs/04-adressage.md` |
 | Choix d'exemple des règles 7, 8, 11, 16, 17 et 18 | signalés « choix d'exemple » dans les configs | `configs/`, `docs/05-regles.md` |
 
-> Le schéma image est à refaire : il étiquette fa0/5-7 et place l'AP en VLAN 20 ; la référence est le plan de ports du switch (`04-adressage.md`, `configs/switch-2960-packet-tracer.txt`).
+> Schéma des VLAN à refaire (image supprimée car fausse) : il étiquetait le salon « fa0/5-7 » (le salon est sur Fa0/5 et 6), dessinait le point d'accès en VLAN 20 (il est en trunk 20, 30, 99), nommait le port du routeur « fa0/1 » (le routeur utilise Gi0/0) et n'avait pas la box. La référence est le plan de ports du switch (`04-adressage.md`, `configs/switch-2960-packet-tracer.txt`).
 
 Schéma détaillé et analogie maison : [docs/02-architecture.md](docs/02-architecture.md) et [docs/00-conception.md](docs/00-conception.md)
 
