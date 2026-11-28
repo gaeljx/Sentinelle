@@ -12,7 +12,21 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 
 Captures : [routeur-interfaces](../captures/routeur-interfaces.png) (`show ip interface brief`) · [routeur-acl-v30-config](../captures/routeur-acl-v30-config.png) (`show access-lists ACL-V30-IN`, avant test) · [PC-invite-dhcp](../captures/PC-invite-dhcp.png) (PC invité, adresse DHCP du VLAN 30).
 
-Binding DHCP (`show ip dhcp binding`) : capture à faire.
+Binding DHCP : [routeur-dhcp-binding](../captures/routeur-dhcp-binding.png)
+
+Commande tapée sur le routeur :
+
+```
+show ip dhcp binding
+```
+
+Sortie :
+
+```
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+10.0.30.100      0090.2138.000D          --                      Automatic
+```
 
 ## 1. Un test par objectif de sécurité
 
@@ -185,7 +199,29 @@ Conclusion : les trois réseaux internes sont refusés ; le compteur compte 12 =
 
 Captures : [S9-switch-vlan-brief](../captures/S9-switch-vlan-brief.png) (`show vlan brief`) · [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png) (`show interfaces FastEthernet0/4 switchport`).
 
-Trunk (`show interfaces trunk`, S9-switch-trunk) : capture à faire.
+Trunk : [S9-switch-trunk](../captures/S9-switch-trunk.png) : **validé pour Fa0/1**. Fa0/4 reste à valider avec l'AP.
+
+Commande tapée sur le switch :
+
+```
+show interfaces trunk
+```
+
+Sortie :
+
+```
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/1       on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Fa0/1       10,20,30,40,50,99
+
+Port        Vlans allowed and active in management domain
+Fa0/1       10,20,30,40,50,99
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Fa0/1       10,20,30,40,50,99
+```
 
 ## 3. Dépendances et limites des tests
 
