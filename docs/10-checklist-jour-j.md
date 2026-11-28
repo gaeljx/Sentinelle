@@ -44,6 +44,7 @@ Switch, routeur et point d'accès se configurent **sans être reliés à la box*
 - [ ] Switch : appliquer `switch-2960-packet-tracer.txt` (ou équivalent sur le switch réel), en remplaçant `CHANGE-ME` sur l'équipement (enable secret, mot de passe de l'utilisateur `admin`).
 - [ ] Switch : `show vlan brief` et `show interfaces trunk` conformes au plan.
 - [ ] Routeur : appliquer `routeur-mikrotik-routeros.rsc` (matériel réel) ou `routeur-2911-packet-tracer.txt` (maquette), en remplaçant `CHANGE-ME` sur l'équipement. MikroTik : suivre la procédure d'installation et de secours en tête du `.rsc` (remise à zéro à la main, import depuis ether3 ou depuis le port 2 du switch).
+- [ ] Routeur 2911 (maquette) : taper d'abord le bloc « À taper avant de recoller » en tête du fichier (suppression des listes d'accès, pour éviter les doublons), puis coller le reste. Packet Tracer refuse le mot-clé `log` : les refus ne sont pas journalisés dans la maquette (V4).
 - [ ] Routeur : ne pas désactiver ether3 à ether5 ni le MAC-Winbox avant d'avoir validé l'accès SSH ou Winbox depuis le VLAN 10.
 - [ ] Routeur : adresses .1 présentes (`/ip address print` ou `show ip interface brief`) ; l'adresse WAN n'est pas encore attendue.
 - [ ] Point d'accès : configuré **en direct sur un PC** (adresse d'usine, SSID postes vers VLAN 20, SSID salon vers VLAN 30, adresse de gestion 10.0.99.3 en VLAN 99), avant tout branchement sur le switch (voir `point-acces-tl-ea225.md`, menus à confirmer).
@@ -58,7 +59,7 @@ Switch, routeur et point d'accès se configurent **sans être reliés à la box*
 - [ ] **Ensuite** : brancher la box sur `ether1` du routeur (WAN).
 - [ ] Routeur : adresse WAN reçue de la box et route par défaut présentes (`/ip address print`, `/ip route print`).
 - [ ] Box : réserver le bail WAN pour l'adresse MAC de `ether1` du routeur, pour que l'adresse WAN ne change pas.
-- [ ] Box : rediriger 51820/UDP vers l'**adresse WAN du routeur** (et non vers 10.0.50.10) ; le routeur transmet ensuite au VPN du vestibule. Noter l'état de la box avant la modification (section 1).
+- [ ] Box : rediriger 51820/UDP vers l'**adresse WAN du routeur** (et non vers 10.0.50.10) ; le routeur transmet ensuite au VPN du vestibule. Sur le 2911, la ligne `ip nat inside source static udp 10.0.50.10 51820 <ADRESSE-WAN> 51820` est en commentaire dans le fichier : la compléter avec l'adresse WAN reçue (Packet Tracer refuse la forme avec `interface`). Noter l'état de la box avant la modification (section 1).
 
 ## 4. Point d'accès et tests de base
 

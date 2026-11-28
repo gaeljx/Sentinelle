@@ -28,7 +28,7 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
 | S1 | Une seule entrée depuis Internet : le port VPN (WireGuard). La box redirige 51820/UDP vers l'adresse WAN du routeur ; le routeur redirige vers 10.0.50.10 | Lecture des redirections de la box ; vérification depuis une source extérieure, sur sa propre IP seulement ; lecture de la redirection du routeur | Page de redirections de la box (lecture) ; sur le routeur : `show ip nat translations` (2911) ou `/ip firewall nat print` (RouterOS) ; test depuis l'extérieur vers sa propre IP seulement, jamais vers une IP tierce | Une seule redirection sur la box ; une seule traduction statique 51820/UDP vers 10.0.50.10 sur le routeur ; aucun autre port ouvert | non testé |
-| S2 | Deny by default : tout flux non autorisé est bloqué et journalisé | Dernière règle de refus avec journalisation | Lecture de la config du pare-feu ; refus volontaire depuis une zone du lab, puis lecture des logs | Règle de refus finale présente ; le refus apparaît dans les logs | non testé |
+| S2 | Deny by default : tout flux non autorisé est bloqué et journalisé | Dernière règle de refus avec journalisation | Lecture de la config du pare-feu ; refus volontaire depuis une zone du lab, puis lecture des logs | Règle de refus finale présente ; le refus apparaît dans les logs | partiel (journalisation non disponible en maquette, V4 ; voir sortie réelle ci-dessous) |
 | S3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | non testé |
 | S4 | Les postes (VLAN 20) n'atteignent que les services utiles ; la liste est vide par défaut (règle 9, à trancher) | Test depuis le portable | Ping et connexion vers VLAN 10, 40, 99 ; connexion aux services listés (aucun tant que la liste est vide) | Aucun service joignable tant que la liste n'est pas remplie ; VLAN 10, 40, 99 refusés | non testé |
 
@@ -74,6 +74,44 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 |---|---|---|---|---|---|
 | S21 | Plan d'adressage, règles de pare-feu et tests écrits, à jour | Présence des fichiers dans le dépôt | Lecture de `04-adressage.md`, `05-regles.md`, `06-tests.md` | Trois fichiers présents ; adressage figé, voir `04-adressage.md` | non testé |
 | S22 | Aucun secret réel dans le dépôt ou le vault | Relecture avant publication | Relecture manuelle avant chaque publication | Aucun mot de passe, clé ou IP privée réelle | non testé |
+
+### Sortie réelle : S2 (Packet Tracer, routeur 2911, maquette)
+
+Statut : **partiel**. Le refus fonctionne ; la journalisation n'est pas disponible en maquette (V4) et reste à tester sur matériel.
+
+Commande tapée, depuis le PC invité (VLAN 30, DHCP 10.0.30.100) :
+
+```
+ping 10.0.10.10
+```
+
+Sortie :
+
+```
+Reply from 10.0.30.1: Destination host unreachable.
+Reply from 10.0.30.1: Destination host unreachable.
+Reply from 10.0.30.1: Destination host unreachable.
+Reply from 10.0.30.1: Destination host unreachable.
+
+Packets: Sent = 4, Received = 0, Lost = 4 (100% loss)
+```
+
+Commande tapée, sur le routeur :
+
+```
+show access-lists ACL-V30-IN
+```
+
+Sortie (extrait : permit DHCP, deny vers le bloc interne, permit Internet, deny final) :
+
+```
+permit udp any eq bootpc any eq bootps (2 match(es))
+deny ip 10.0.30.0 0.0.0.255 10.0.0.0 0.0.255.255 (4 match(es))
+permit ip 10.0.30.0 0.0.0.255 any
+deny ip any any
+```
+
+Conclusion : la règle de refus vers le bloc interne compte les 4 pings ; le refus final est présent ; la journalisation est non vérifiable en maquette (V4). Le statut reste « partiel » tant que la journalisation n'est pas testée sur matériel.
 
 ## 3. Dépendances et limites des tests
 
