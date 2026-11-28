@@ -2,7 +2,7 @@
 
 ## Tableau d'analogie (maison → réseau)
 
-| Maison | Équivalent réseau | Statut |
+| Maison | Équivalent réseau | Retenu |
 |---|---|---|
 | **Porte d'entrée** | Routeur Sentinelle (filtre ce qui entre) | ✅ |
 | **Porte de sortie** | Règles de sortie du pare-feu (filtre ce qui sort) | ✅ |
@@ -18,6 +18,8 @@
 | **Fausse chambre forte** | Honeypot : leurre attirant, observe les intrusions sans rien protéger | ✅ |
 | **Chambre forte** | Zone des données et services critiques (Vaultwarden, sauvegardes), accès très restreint | ✅ |
 | **Salon** | Zone invités gérée : accès accordé par toi au cas par cas, surveillé | 🔁 |
+
+✅ retenu, 🔁 à revoir.
 
 **Reste ouvert** : les services accessibles aux invités (à définir quand tu auras listé tes services, VPN compris).
 

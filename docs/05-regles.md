@@ -4,12 +4,26 @@ Statut : **conception, rien n'est configuré ni testé**. Les règles ci-dessous
 
 Liens : [Architecture](02-architecture.md) · [Décisions](03-decisions.md) · [Adressage](04-adressage.md) · [Tests](06-tests.md) · [Limites](07-limites.md)
 
+## 0. Correspondance zone, plage (plan figé, voir `04-adressage.md`)
+
+| Zone | VLAN | Plage | Passerelle | Adresses citées dans les règles |
+|---|---|---|---|---|
+| Gestion | 99 | 10.0.99.0/24 | 10.0.99.1 | routeur .1, switch .2, point d'accès .3 |
+| Admin | 10 | 10.0.10.0/24 | 10.0.10.1 | PC fixe .10, Kali .11 (réservations) ; Samba .20 et Jellyfin .21 en adresses fixes, sur le PC fixe (port 2 du switch, 2 MAC) |
+| Postes | 20 | 10.0.20.0/24 | 10.0.20.1 | portable et téléphone en réservation .10 à .49 |
+| Salon (invités gérés) | 30 | 10.0.30.0/24 | 10.0.30.1 | DHCP .100 à .199 |
+| Chambre forte | 40 | 10.0.40.0/24 | 10.0.40.1 | SSO .10, Vaultwarden .11, Restic .12, Syslog .13, Grafana et Prometheus .14 |
+| Vestibule (DMZ) | 50 | 10.0.50.0/24 | 10.0.50.1 | VPN WireGuard .10 (51820/UDP), honeypot .20 ; port 7 du switch |
+| Maison | aucun | hors plan (non gérée) | box | adresse WAN du routeur reçue de la box, hors 10.0.0.0/16 |
+
+Les règles R1 à R7 ci-dessous ne changent pas : les adresses du tableau ci-dessus s'y appliquent. Port VPN retenu : 51820/UDP (valeur proposée et retenue). Valeurs figées pour la maquette, à reporter après relevé de la box.
+
 ## 1. Principes
 
 | # | Règle | Statut |
 |---|---|---|
 | R1 | **Deny by default** : tout flux non autorisé est bloqué et journalisé. | non testé |
-| R2 | **Invités (VLAN 30)** : Internet uniquement. Le reste s'ouvre au cas par cas, documenté. | non testé |
+| R2 | **Invités (VLAN 30)** : Internet uniquement, donc aussi **aucun accès au réseau de la maison** (réseaux privés de la box : 192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8 hors 10.0.0.0/16). Le reste s'ouvre au cas par cas, documenté. | non testé |
 | R3 | **Entrée unique** : seul le port VPN est ouvert depuis Internet, redirigé par la box vers le vestibule (VLAN 50). | non testé |
 | R4 | **Vestibule (VLAN 50)** : aucun accès vers les zones internes. | non testé |
 | R5 | **Gestion (VLAN 99)** : jamais accessible depuis le Wi-Fi, le salon (30) ou les postes (20). Accès depuis l'admin (VLAN 10) uniquement. | non testé |
@@ -30,7 +44,7 @@ Liens : [Architecture](02-architecture.md) · [Décisions](03-decisions.md) · [
 
 ## 3. Tableau source, destination, action, journalisation
 
-Légende : **autoriser** (prévu par les sources), **refuser** (prévu par les sources), **à trancher** (les sources ne disent rien). Les ports et plages IP sont à compléter : l'adressage n'est pas défini (voir `04-adressage.md`).
+Légende : **autoriser** (prévu par les sources), **refuser** (prévu par les sources), **à trancher** (les sources ne disent rien). Les ports sont à compléter ; plan d'adressage figé, voir `04-adressage.md`.
 
 | # | Source | Destination | Action | Journalisation | Origine |
 |---|---|---|---|---|---|
@@ -48,6 +62,7 @@ Légende : **autoriser** (prévu par les sources), **refuser** (prévu par les s
 | 12 | VLAN 30 Salon | Internet | autoriser | à trancher | R2, S3 |
 | 13 | VLAN 30 Salon | Services ouverts au cas par cas | à trancher (aucun par défaut) | à trancher | R2, S3 |
 | 14 | VLAN 30 Salon | VLAN 10, 20, 40, 50, 99 | refuser | oui (R1) | S3, S6, S7 |
+| 14 bis | VLAN 30 Salon (et VLAN 20 Postes) | Réseaux privés de la box : 192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8 hors 10.0.0.0/16 | refuser, placé en tête des listes, avant la règle d'accès à Internet | oui (R1) | R2 |
 | 15 | VLAN 50 Vestibule | VLAN 10, 20, 30, 40, 99 | refuser | oui (R1) | R4, S5 |
 | 16 | VLAN 50 Vestibule | Internet (réponses VPN, mises à jour) | à trancher | à trancher | non précisé |
 | 17 | Accès VPN établi | Zones internes accessibles après connexion | à trancher | à trancher | non précisé |
@@ -62,16 +77,15 @@ La règle 22 est la dernière de la chaîne : refus avec journalisation (S2).
 ## 4. Points d'attention sur le routage
 
 - **Routage inter-VLAN** : porté par le routeur (trunk sur le port 1 du switch, tous les VLAN). Le pare-feu s'applique à ce niveau.
-- **Box en mode routeur** : double NAT tant que la box n'est pas en bridge (voir `07-limites.md`). Seul le port VPN est redirigé par la box vers le vestibule.
+- **Box en mode routeur** : double NAT (bridge envisagé plus tard, voir `07-limites.md`). Seul le port VPN est redirigé par la box vers le vestibule.
 - **Maison** : hors VLAN, non gérée. Le sens Sentinelle vers maison n'est pas précisé : à trancher.
-- **Services Samba et Jellyfin** : zone postes ou admin, à confirmer. Les règles 9 et 10 en dépendent.
-- **Pi-hole** : emplacement non tranché, donc le DNS par zone n'est pas encore une règle.
-- **DHCP** : porté par le routeur, une plage par zone, à compléter.
+- **Services Samba et Jellyfin** : sur le PC fixe, zone admin (VLAN 10), adresses fixes, décisions D1 et D4. Les règles 9 et 10 en dépendent.
+- **Pi-hole** : emplacement non tranché, donc le DNS par zone n'est pas encore une règle. En attendant, les clients des VLAN 10, 20 et 30 interrogent le routeur (DNS provisoire), qui relaie vers le DNS appris de la box ; la chambre forte (VLAN 40) peut aussi interroger le routeur.
+- **DHCP** : porté par le routeur, une plage par zone, voir section 0.
 
 ## 5. Ce qui reste à compléter
 
-- Plages IP par zone et adresse de la box (`04-adressage.md`).
-- Numéro du port VPN : à compléter (non fixé dans les sources).
+- Plages figées (voir section 0) ; reste à compléter : adresses MAC des réservations, Pi-hole.
 - Liste des « services utiles » du VLAN 20 et des exceptions du VLAN 30.
 - Journalisation des flux autorisés (volume de logs, niveau).
 - Lignes marquées « à trancher » du tableau ci-dessus.

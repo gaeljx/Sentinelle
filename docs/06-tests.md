@@ -29,18 +29,18 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 |---|---|---|---|---|---|
 | S1 | Une seule entrée depuis Internet : le port VPN (WireGuard), redirigé par la box vers le vestibule | Lecture des redirections de la box ; vérification depuis l'extérieur sur sa propre IP seulement | Page de redirections de la box (lecture) ; analyse passive de sa propre IP, jamais d'une IP tierce | Une seule redirection ; aucun autre port ouvert | non testé |
 | S2 | Deny by default : tout flux non autorisé est bloqué et journalisé | Dernière règle de refus avec journalisation | Lecture de la config du pare-feu ; refus volontaire depuis une zone du lab, puis lecture des logs | Règle de refus finale présente ; le refus apparaît dans les logs | non testé |
-| S3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | non testé |
+| S3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | non testé |
 | S4 | Les postes (VLAN 20) n'atteignent que les services utiles | Test depuis le portable | Connexion aux services listés ; ping et connexion vers VLAN 10, 40, 99 | Services listés répondent ; VLAN 10, 40, 99 refusés | non testé |
 
 ### Isolation et accès
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| S5 | Le vestibule (VLAN 50) n'a aucun accès vers les zones internes | Depuis le honeypot ou l'hôte VPN | Ping et connexion vers VLAN 10, 20, 30, 40, 99 ; lecture des compteurs de refus | Tout échoue ; compteur de refus qui augmente | non testé |
+| S5 | Le vestibule (VLAN 50) n'a aucun accès vers les zones internes | Depuis le honeypot ou l'hôte VPN (port 7 du switch) | Ping et connexion vers VLAN 10, 20, 30, 40, 99 ; lecture des compteurs de refus | Tout échoue ; compteur de refus qui augmente | non testé |
 | S6 | Le VLAN 99 n'est jamais accessible depuis le Wi-Fi, le salon ou les postes | Depuis VLAN 20 et 30, puis depuis VLAN 10 | SSH, Winbox et web vers le routeur et le switch | Échec depuis 20 et 30 ; réussite depuis VLAN 10 seulement | non testé |
 | S7 | Chambre forte (VLAN 40) accessible depuis l'admin uniquement | Depuis VLAN 10, puis 20, 30, 50 | Connexion aux services de la chambre forte | Joignable depuis 10 ; refus depuis 20, 30, 50 | non testé |
 | S8 | Admin (VLAN 10) atteint le routeur et le serveur de services | Depuis le PC fixe | Ping et connexion de service | Réussite | non testé |
-| S9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 4 trunk (VLAN 20 et 30) ; ports 2, 3, 5 à 8 en access selon le plan ; ports libres désactivés | non testé |
+| S9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 2 access VLAN 10, 2 adresses MAC maximum ; port 3 access VLAN 20 ; port 4 trunk (VLAN 20, 30 et 99) ; ports 5 et 6 access VLAN 30 ; port 7 access VLAN 50 ; port 8 access VLAN 40 ; côté point d'accès : VLAN 99 en trunk, gestion 10.0.99.3 ; ports libres de la maquette désactivés (le switch réel de 8 ports n'en a pas) | non testé |
 | S10 | La maison (hors VLAN) n'a aucune route vers les VLAN Sentinelle | Depuis le réseau familial, dans le lab si possible | Tentative de joindre chaque zone | Aucune zone joignable ; seul le port VPN est visible | non testé |
 
 ### Identité, confidentialité et intégrité
@@ -55,7 +55,7 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| S14 | Supervision limitée au PC fixe (windows_exporter) et au serveur de services (Node Exporter), port 9100 | Cibles Prometheus | Page des cibles Prometheus ; test du port 9100 depuis les autres zones | Deux cibles « up » seulement ; 9100 non joignable depuis les autres zones | non testé |
+| S14 | Supervision limitée au PC fixe (windows_exporter configuré sur 9100) et au serveur de services (Node Exporter), port 9100 | Cibles Prometheus | Page des cibles Prometheus ; test du port 9100 depuis les autres zones | Deux cibles « up » seulement ; 9100 non joignable depuis les autres zones | non testé |
 | S15 | Les alertes arrivent sur le téléphone via ntfy | Arrêt volontaire d'un service dans le lab | Arrêter un service, attendre l'alerte | Notification reçue | non testé |
 | S16 | Les logs du routeur et du pare-feu (refus inclus) arrivent sur Syslog (VLAN 40) | Refus volontaire | Provoquer un refus, puis lire Syslog ou Grafana | Le refus apparaît | non testé |
 | S17 | Une intrusion de test génère une alerte (Suricata, honeypot Cowrie) | Connexion de test dans le lab isolé | Connexion vers le honeypot depuis le lab | Alerte reçue | non testé |
@@ -72,14 +72,14 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| S21 | Plan d'adressage, règles de pare-feu et tests écrits, à jour | Présence des fichiers dans le dépôt | Lecture de `04-adressage.md`, `05-regles.md`, `06-tests.md` | Trois fichiers présents ; `04-adressage.md` encore à compléter | non testé |
+| S21 | Plan d'adressage, règles de pare-feu et tests écrits, à jour | Présence des fichiers dans le dépôt | Lecture de `04-adressage.md`, `05-regles.md`, `06-tests.md` | Trois fichiers présents ; adressage figé, voir `04-adressage.md` | non testé |
 | S22 | Aucun secret réel dans le dépôt ou le vault | Relecture avant publication | Relecture manuelle avant chaque publication | Aucun mot de passe, clé ou IP privée réelle | non testé |
 
 ## 3. Dépendances et limites des tests
 
-- Les tests S3 à S10 dépendent du plan d'adressage (non défini) et de la liste des services ouverts au salon (à trancher).
+- Les tests S3 à S10 dépendent du plan d'adressage (plan figé, voir `04-adressage.md`) et de la liste des services ouverts au salon (à trancher).
 - S1 et S10 : le double NAT de la box complique la vérification (voir `07-limites.md`).
 - S12 : le sniffer n'est pas branché ; capture limitée au lab pour l'instant.
-- S5, S6, S7 en maquette : les VLAN 50 et 99 n'ont pas de machine, il faudra en ajouter.
+- S5, S6, S7 en maquette : les VLAN 50 et 99 n'ont pas de machine, il faudra en ajouter. Sur le matériel réel, le VLAN 50 a le port 7.
 - S19 et S20 : le disque dédié à la sauvegarde n'est pas choisi.
 - Les critères S1 à S22 restent à valider par l'utilisateur.

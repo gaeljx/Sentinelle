@@ -1,0 +1,162 @@
+! Exemple pédagogique, non testé sur matériel réel.
+! Switch Cisco 2960 (maquette Packet Tracer). Plan : docs/04-adressage.md
+! La maquette est un 2960 à 24 ports (+ 2 Gigabit) ; le matériel réel a 8 ports : seuls les ports 1 à 8 existent, les ports 9 à 24 sont propres à la maquette.
+! Port n du plan = FastEthernet0/n. Secrets = espaces réservés (CHANGE-ME).
+! AVANT APPLICATION : remplacer chaque CHANGE-ME (enable secret, username admin) sur l'équipement ou dans une copie locale hors dépôt ; ne jamais enregistrer la valeur dans le dépôt.
+!
+! Vérifications à lancer après application :
+!   show vlan brief            -> VLAN 10, 20, 30, 40, 50, 99 présents ; ports 2 (10), 3 (20), 5-6 (30), 7 (50), 8 (40)
+!   show interfaces trunk      -> Fa0/1 (10,20,30,40,50,99) et Fa0/4 (20,30,99)
+!   show interfaces status     -> ports libres en disabled
+!   show ip interface brief    -> Vlan99 up avec 10.0.99.2
+!   show port-security         -> ports access protégés (port 2 : maximum 2 adresses MAC)
+!   Depuis le PC admin (VLAN 10), après config du routeur : ping 10.0.99.1 et ping 10.0.99.2
+!   (pas de ping du switch vers le routeur : l'ACL du VLAN 99 ne laisse passer que les réponses vers l'admin)
+!
+enable
+configure terminal
+hostname SW1
+!
+! --- VLAN ---
+vlan 10
+ name ADMIN
+vlan 20
+ name POSTES
+vlan 30
+ name SALON
+vlan 40
+ name CHAMBRE-FORTE
+vlan 50
+ name VESTIBULE-DMZ
+vlan 99
+ name GESTION
+exit
+!
+! --- Port 1 : trunk vers le routeur ---
+interface FastEthernet0/1
+ description TRUNK-ROUTEUR
+ ! CHOIX : trunk > access (transporte tous les VLAN vers le routeur qui fait le routage inter-VLAN)
+ switchport mode trunk
+ ! CHOIX : VLAN listés > tous les VLAN (limite ce que le trunk transporte)
+ switchport trunk allowed vlan 10,20,30,40,50,99
+ ! CHOIX : DTP coupé > négociation automatique (aucun trunk imposé par un tiers)
+ switchport nonegotiate
+ no shutdown
+!
+! --- Port 2 : admin (VLAN 10) ---
+interface FastEthernet0/2
+ description PC-FIXE-ADMIN
+ switchport mode access
+ switchport access vlan 10
+ ! CHOIX : port-security 2 adresses MAC > 1 (PC fixe + VM Kali en pont) ou aucune limite (contre le branchement d'un autre appareil)
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+!
+! --- Port 3 : postes (VLAN 20) ---
+interface FastEthernet0/3
+ description POSTE-FILAIRE
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+!
+! --- Port 4 : trunk vers le point d'accès ---
+interface FastEthernet0/4
+ description TRUNK-POINT-ACCES
+ switchport mode trunk
+ ! CHOIX : VLAN 20, 30, 99 > tous les VLAN (le point d'accès n'a besoin que des postes, du salon et de sa gestion)
+ switchport trunk allowed vlan 20,30,99
+ switchport nonegotiate
+ no shutdown
+!
+! --- Ports 5 et 6 : salon (VLAN 30) ---
+interface range FastEthernet0/5 - 6
+ description SALON
+ switchport mode access
+ switchport access vlan 30
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+!
+! --- Port 7 : vestibule (VLAN 50, VPN et honeypot) ---
+interface FastEthernet0/7
+ description VESTIBULE-DMZ
+ switchport mode access
+ switchport access vlan 50
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+!
+! --- Port 8 : chambre forte (VLAN 40) ---
+interface FastEthernet0/8
+ description CHAMBRE-FORTE
+ switchport mode access
+ switchport access vlan 40
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+!
+! --- Ports libres : désactivés ---
+interface range FastEthernet0/9 - 24
+ description LIBRE
+ ! CHOIX : shutdown > port laissé actif (un port libre ne donne accès à rien)
+ ! Pas dans le VLAN 99 : un port réactivé par erreur ne doit pas donner accès à la gestion
+ switchport mode access
+ shutdown
+interface range GigabitEthernet0/1 - 2
+ description LIBRE
+ switchport mode access
+ shutdown
+!
+! --- Gestion : interface VLAN 99 ---
+interface Vlan1
+ shutdown
+interface Vlan99
+ description GESTION-SWITCH
+ ip address 10.0.99.2 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 10.0.99.1
+!
+! --- Accès d'administration : SSH depuis l'admin (VLAN 10) seulement ---
+enable secret CHANGE-ME
+username admin secret CHANGE-ME
+ip domain-name sentinelle.example
+crypto key generate rsa modulus 2048
+ip ssh version 2
+no ip http server
+ip access-list standard MGMT-VTY
+ permit 10.0.10.0 0.0.0.255
+ deny any log
+line vty 0 15
+ login local
+ ! CHOIX : SSH > Telnet (le mot de passe ne circule pas en clair)
+ transport input ssh
+ access-class MGMT-VTY in
+ exec-timeout 10 0
+exit
+service password-encryption
+end
+! write memory

@@ -12,7 +12,7 @@ Sécuriser une zone de mon réseau domestique et la transformer en lab permanent
 
 ## Hors périmètre
 - Réseau familial (box, Wi-Fi familial) : séparé, sans VLAN
-- Box internet : configurée en mode bridge, elle ne fait que la liaison
+- Box internet : en mode routeur (double NAT), bridge envisagé plus tard ; elle assure la liaison avec Internet
  
 ## Contraintes
 - Lab accessible uniquement depuis la maison
@@ -35,20 +35,20 @@ Les critères de validation de chaque objectif sont dans `06-tests.md`.
 
 ## Services retenus
 
-| Service | Rôle | Zone | Statut |
+| Service | Rôle | Zone | Retenu |
 |---|---|---|---|
 | VPN (WireGuard) | Accès à distance, seule entrée depuis l'extérieur | Vestibule (DMZ) | ✅ |
 | SSO / 2FA | Identité centralisée pour les autres services | Chambre forte | ✅ |
 | Gestionnaire de mots de passe (Vaultwarden) | Mots de passe, en local | Chambre forte | ✅ |
-| Sauvegardes chiffrées (Restic) | Copie des données critiques, testée | Chambre forte | ✅ |
-| Partage de fichiers (Samba) | Dossiers partagés, droits par utilisateur | Zone postes ou admin | ✅ |
-| Streaming (Jellyfin) | Médias en local | Zone postes ou admin | ✅ |
+| Sauvegardes chiffrées (Restic) | Copie des données critiques (objectif : copie testée) | Chambre forte | ✅ |
+| Partage de fichiers (Samba) | Dossiers partagés, droits par utilisateur | Zone admin (VLAN 10) | ✅ |
+| Streaming (Jellyfin) | Médias en local | Zone admin (VLAN 10) | ✅ |
 | DNS (Pi-hole) | Filtrage des domaines malveillants | Zone admin ou serveur | 🔁 |
 | DHCP | Adresses IP par zone | Routeur Sentinelle | ✅ |
 | Pare-feu / routage | Filtrage entrant et sortant | Routeur Sentinelle | ✅ |
 | Logs centralisés (Syslog) | Journaux, la « caméra » | Chambre forte | ✅ |
-| Détection (Suricata) | Alertes sur le trafic | Routeur ou switch (mirroring) | ✅ |
-| Supervision (Grafana, Prometheus) | État des machines, alertes | Chambre forte ou admin | ✅ |
+| Détection (Suricata) | Alertes sur le trafic | À trancher (port de miroir SPAN à prévoir) | ✅ |
+| Supervision (Grafana, Prometheus, CrowdSec, ntfy) | État des machines, IP bannies (CrowdSec), alertes sur le téléphone (ntfy) | Chambre forte ou admin | ✅ |
 | Honeypot (Cowrie) | Leurre pour observer les attaques | Fausse chambre forte (vestibule) | ✅ |
 | Machine d'attaque (Kali) | Tests de défense | Zone admin | ✅ |
 

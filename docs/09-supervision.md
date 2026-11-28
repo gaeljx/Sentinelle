@@ -1,9 +1,18 @@
 # Supervision
 
+Statut : **conception, rien n'est déployé ni testé**.
+
+Liens : [Architecture](02-architecture.md) · [Adressage](04-adressage.md) · [Règles](05-regles.md) (règles 20 et 21) · [Tests](06-tests.md) (S14) · [Limites](07-limites.md)
+
 ## Périmètre
-- PC fixe (Windows, VLAN 10) : windows_exporter, port 9100
+- PC fixe (Windows, VLAN 10) : windows_exporter, configuré sur le port 9100
 - Second PC (Linux, chambre forte) : Node Exporter, port 9100
 - Hors supervision : portable, téléphone, appareils de la famille
+
+## Port 9100
+Le port 9100 est celui de Node Exporter (Linux). windows_exporter écoute par défaut sur un autre port (9182) : sur le PC fixe, il est donc **configuré sur 9100** pour garder une seule règle de pare-feu (règles 20 et 21 de `05-regles.md`, critère S14).
+- Option de lancement : `--web.listen-address=":9100"` (ou le paramètre équivalent de l'installateur : à vérifier sur la version installée).
+- Contrôle après installation : le port 9100 répond depuis Prometheus (10.0.40.14) seulement.
 
 ## Besoins et sources
 
