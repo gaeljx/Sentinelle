@@ -48,3 +48,9 @@ Détail et conséquences dans `04-adressage.md`.
 ## 9. Règle de bloc
 **Choix** : Le bloc par défaut est 10.0.0.0/16. Si l'adresse de la box est dans 10.0.0.0/8, on choisit un autre bloc 10.y.0.0/16 qui ne contient pas l'adresse de la box (par exemple 10.77.0.0/16), on remplace 10.0 partout par 10.y, et on refait les listes de refus. Une seule règle, pas d'exception.
 **Date** : 2026-11-28
+
+## 10. VLAN natif des trunks
+**Choix** : VLAN natif des trunks = 999 (VLAN dédié, inutilisé), sur Fa0/1 et Fa0/4 du switch et sur Gi0/0 du routeur.
+**Pourquoi** : éviter le VLAN 1 par défaut.
+**Alternative écartée** : VLAN 99 (gestion, déjà étiqueté) ; le natif 99 aurait mis la gestion sans étiquette.
+**Date** : 2026-11-28

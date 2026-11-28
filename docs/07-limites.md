@@ -13,7 +13,8 @@ Liens : [Règles](05-regles.md) · [Tests](06-tests.md) · [Décisions](03-decis
 | L5 | **Pi-hole non placé** | Le DNS par zone n'est pas défini ; aucune règle DNS écrite | `05-regles.md` | Décision 4 : probablement le serveur de services, à confirmer |
 | L6 | **Adressage figé, non confronté à la box** | Plan figé pour la maquette, à confronter à l'adresse réelle de la box ; ports de plusieurs règles encore à compléter | `04-adressage.md`, `05-regles.md`, S3 à S10 | Relever l'adresse de la box, appliquer la règle de bloc de `04-adressage.md` |
 | L7 | **Packet Tracer ne remplace pas le matériel réel** | La maquette (routeur 2911, switch 2960, box simulée par un HomeRouter) valide la logique des VLAN, pas les fonctions de RouterOS, Suricata, WireGuard, Cowrie, Restic ni les performances | Tous | Maquette d'abord, puis matériel, puis remplacer « non testé » par des sorties réelles |
-| L8 | **VLAN 50 et 99 sans machine en maquette** | Les règles d'isolation du vestibule et de la gestion ne sont pas vérifiables en maquette. Le VLAN 50 a maintenant un port physique prévu (port 7 du switch réel) ; le VLAN 99 passe par le trunk du point d'accès | S5, S6 | Ajouter une machine par VLAN dans la maquette ; brancher la machine du vestibule sur le port 7 |
+| L8 | **VLAN 50 et 99 sans machine en maquette ; VLAN 40 : machine prévue sur Fa0/8, pas encore branchée** | Les règles d'isolation du vestibule et de la gestion ne sont pas vérifiables en maquette ; la chambre forte (VLAN 40) attend sa machine sur Fa0/8. Le VLAN 50 a maintenant un port physique prévu (port 7 du switch réel) ; le VLAN 99 passe par le trunk du point d'accès | S5, S6 | Ajouter une machine par VLAN dans la maquette ; brancher la machine du vestibule sur le port 7 |
+| L9 | **VLAN natif 999 configuré mais non testé dans Packet Tracer** | Le trunk Fa0/1 et le ping routeur-switch peuvent changer de comportement | S9 | Vérifier que le trunk reste up et que le ping routeur-switch passe toujours |
 
 ## Autres points ouverts
 
@@ -28,11 +29,11 @@ Liens : [Règles](05-regles.md) · [Tests](06-tests.md) · [Décisions](03-decis
 
 Points non corrigés, à vérifier lors des tests (liste V1 à V10 de l'audit).
 
-- **V1** : switch (ligne `crypto key generate rsa modulus 2048`) et routeur. Packet Tracer peut poser la question du nombre de bits et avaler la ligne suivante au collage. Vérifier ; sinon `general-keys modulus 2048`.
-- **V2** : switch (`switchport nonegotiate`). Reconnu par Packet Tracer 2960 à confirmer.
+- **V1** : switch (ligne `crypto key generate rsa modulus 2048`) seulement ; le routeur est corrigé par `general-keys`. Packet Tracer peut poser la question du nombre de bits et avaler la ligne suivante au collage. Vérifier ; sinon `general-keys modulus 2048`.
+- **V2** : switch (`switchport nonegotiate`). Confirmé (capture `S9-switch-fa0-4` : Negotiation of Trunking: Off) (avec natif 1, à refaire avec natif 999).
 - **V3** : routeur 2911 (`ip nat inside source static udp ... interface Gi0/1 51820`). Correct en IOS réel, prise en charge par Packet Tracer à confirmer.
-- **V4** : routeur 2911 (compteurs `show access-lists` et messages `%SEC-6-IPACCESSLOGP`). Packet Tracer ne les produit peut-être pas sans un Server-PT en syslog.
-- **V5** : switch et `02-architecture.md`. `AccessPoint-PT` n'étiquette pas les VLAN : Wi-Fi vers VLAN 20 et 30 non testable en maquette. `show interfaces trunk` ne liste Fa0/4 qu'avec un équipement relié ; `Vlan99` n'est « up » qu'avec un port actif dans le VLAN 99.
+- **V4** : routeur 2911 (messages `%SEC-6-IPACCESSLOGP`). Packet Tracer ne les produit peut-être pas sans un Server-PT en syslog. Les compteurs `show access-lists` sont confirmés (S2, S3).
+- **V5** : switch et `02-architecture.md`. `AccessPoint-PT` n'étiquette pas les VLAN : Wi-Fi vers VLAN 20 et 30 non testable en maquette. `show interfaces trunk` ne liste Fa0/4 qu'avec un équipement relié (confirmé pour `show interfaces trunk`, capture `S9-switch-trunk`, avec natif 1, à refaire avec natif 999) ; `Vlan99` n'est « up » qu'avec un port actif dans le VLAN 99.
 - **V6** : routeur 2911 (`ip dns server`). Pas de relais vers le DNS de la box dans Packet Tracer ; tester avec des adresses IP.
 - **V7** : routeur 2911 (réservations `host` dans les plages exclues). OK en IOS réel, à confirmer en Packet Tracer.
 - **V8** : `.rsc` (`connection-nat-state=dstnat`, `discover-interface-list=none`, `mac-server ... allowed-interface-list=none`). Valides en RouterOS 7 ; comportement de l'import après une erreur à confirmer sur le matériel.

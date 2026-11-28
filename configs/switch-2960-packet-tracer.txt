@@ -6,7 +6,7 @@
 !
 ! Vérifications à lancer après application :
 !   show vlan brief            -> VLAN 10, 20, 30, 40, 50, 99 présents ; ports 2 (10), 3 (20), 5-6 (30), 7 (50), 8 (40)
-!   show interfaces trunk      -> Fa0/1 (10,20,30,40,50,99) et Fa0/4 (20,30,99)
+!   show interfaces trunk      -> Fa0/1 (10,20,30,40,50,99) et Fa0/4 (20,30,99), natif 999 sur les deux
 !   show interfaces status     -> ports libres en disabled
 !   show ip interface brief    -> Vlan99 up avec 10.0.99.2
 !   show port-security         -> ports access protégés (ports 2 et 7 : maximum 2 adresses MAC)
@@ -30,6 +30,9 @@ vlan 50
  name VESTIBULE-DMZ
 vlan 99
  name GESTION
+! VLAN natif dédié et inutilisé (évite le VLAN 1 par défaut et le VLAN hopping).
+vlan 999
+ name NATIF-INUTILISE
 exit
 !
 ! --- Port 1 : trunk vers le routeur ---
@@ -39,6 +42,8 @@ interface FastEthernet0/1
  switchport mode trunk
  ! CHOIX : VLAN listés > tous les VLAN (limite ce que le trunk transporte)
  switchport trunk allowed vlan 10,20,30,40,50,99
+ ! VLAN natif dédié et inutilisé (évite le VLAN 1 par défaut et le VLAN hopping) ; 999 hors de la liste autorisée.
+ switchport trunk native vlan 999
  ! CHOIX : DTP coupé > négociation automatique (aucun trunk imposé par un tiers)
  switchport nonegotiate
  no shutdown
@@ -76,6 +81,8 @@ interface FastEthernet0/4
  switchport mode trunk
  ! CHOIX : VLAN 20, 30, 99 > tous les VLAN (le point d'accès n'a besoin que des postes, du salon et de sa gestion)
  switchport trunk allowed vlan 20,30,99
+ ! VLAN natif dédié et inutilisé (évite le VLAN 1 par défaut et le VLAN hopping) ; 999 hors de la liste autorisée.
+ switchport trunk native vlan 999
  switchport nonegotiate
  no shutdown
 !

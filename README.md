@@ -52,9 +52,10 @@ Les choix retenus et leurs raisons : [docs/03-decisions.md](docs/03-decisions.md
 - [x] Périmètre et objectifs définis
 - [x] Analogie maison et tableau de conception
 - [ ] Schéma réseau validé
-- [ ] Plan d'adressage (`04-adressage.md`) : en cours (figé, non testé)
+- [ ] Plan d'adressage (`04-adressage.md`) : en cours (figé ; tests en maquette en cours, voir `docs/06-tests.md`)
 - [ ] Règles pare-feu (`05-regles.md`) : en cours
-- [ ] Tests et preuves (`06-tests.md`) : non faits
+- [x] Maquette Packet Tracer : faite (partielle)
+- [ ] Tests et preuves (`06-tests.md`) : en cours : maquette Packet Tracer (S2, S3, S9 partiels ; config avec natif 999 à retester) ; matériel réel non fait
 - [ ] Détection (Suricata, logs)
 
 ## Limites connues

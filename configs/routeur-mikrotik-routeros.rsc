@@ -26,6 +26,7 @@
 #   /ip service print                         -> ssh et winbox limités à 10.0.10.0/24, le reste désactivé
 
 # --- Interfaces VLAN sur le trunk (ether2) ---
+# NOTE : VLAN natif à aligner sur 999 si le hEX est utilisé en trunk (switch : natif 999 ; ici aucun trafic sans étiquette n'est configuré sur ether2).
 # CHOIX : sous-interfaces VLAN sur ether2 > bridge avec VLAN filtering (un seul lien, routage simple)
 /interface vlan
 add name=vlan10-admin    vlan-id=10 interface=ether2

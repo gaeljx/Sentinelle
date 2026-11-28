@@ -1,6 +1,6 @@
 # 06 - Tests et critères de validation
 
-Statut : **Tests exécutés en maquette : mise en place, S2 (partiel), S3 (partiel), S9 (partiel). Tous les autres : non testé. Rien sur matériel réel.** Un test ne change de statut qu'avec une sortie réelle collée dans ce fichier.
+Statut : **Tests exécutés en maquette : mise en place, S2 (partiel), S3 (partiel), S9 (partiel ; configs avec natif 999 à retester après recollage). Tous les autres : non testé. Rien sur matériel réel.** Un test ne change de statut qu'avec une sortie réelle collée dans ce fichier.
 
 Liens : [Règles](05-regles.md) · [Adressage](04-adressage.md) · [Limites](07-limites.md)
 
@@ -69,7 +69,7 @@ IP address       Client-ID/              Lease expiration        Type
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| S1 | Une seule entrée depuis Internet : le port VPN (WireGuard). La box redirige 51820/UDP vers l'adresse WAN du routeur ; le routeur redirige vers 10.0.50.10 | Lecture des redirections de la box ; vérification depuis une source extérieure, sur sa propre IP seulement ; lecture de la redirection du routeur | Page de redirections de la box (lecture) ; sur le routeur : `show ip nat translations` (2911) ou `/ip firewall nat print` (RouterOS) ; test depuis l'extérieur vers sa propre IP seulement, jamais vers une IP tierce | Une seule redirection sur la box ; une seule traduction statique 51820/UDP vers 10.0.50.10 sur le routeur ; aucun autre port ouvert | non testé |
+| S1 | Une seule entrée depuis Internet : le port VPN (WireGuard). La box redirige 51820/UDP vers l'adresse WAN du routeur ; le routeur redirige vers 10.0.50.10 | Lecture des redirections de la box ; vérification depuis une source extérieure, sur sa propre IP seulement ; lecture de la redirection du routeur | Page de redirections de la box (lecture) ; sur le routeur : `show ip nat translations` (2911) ou `/ip firewall nat print` (RouterOS) ; test depuis l'extérieur vers sa propre IP seulement, jamais vers une IP tierce | Une seule redirection sur la box ; une seule traduction statique 51820/UDP vers 10.0.50.10 sur le routeur ; aucun autre port ouvert | non testé (maquette : redirection NAT non posée, commentée dans la config ; S1 testable seulement sur matériel) |
 | S2 | Deny by default : tout flux non autorisé est bloqué et journalisé | Dernière règle de refus avec journalisation | Lecture de la config du pare-feu ; refus volontaire depuis une zone du lab, puis lecture des logs | Règle de refus finale présente ; le refus apparaît dans les logs | partiel (journalisation non disponible en maquette, V4 ; voir sortie réelle ci-dessous) |
 | S3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | partiel (« Internet répond » non testable en maquette : pas de box ni de serveur extérieur ; voir sortie réelle ci-dessous) |
 | S4 | Les postes (VLAN 20) n'atteignent que les services utiles ; la liste est vide par défaut (règle 9, à trancher) | Test depuis le portable | Ping et connexion vers VLAN 10, 40, 99 ; connexion aux services listés (aucun tant que la liste est vide) | Aucun service joignable tant que la liste n'est pas remplie ; VLAN 10, 40, 99 refusés | non testé |
@@ -82,7 +82,7 @@ IP address       Client-ID/              Lease expiration        Type
 | S6 | Le VLAN 99 n'est jamais accessible depuis le Wi-Fi, le salon ou les postes | Depuis VLAN 20 et 30, puis depuis VLAN 10 | SSH, Winbox et web vers le routeur et le switch | Échec depuis 20 et 30 ; réussite depuis VLAN 10 seulement | non testé |
 | S7 | Chambre forte (VLAN 40) accessible depuis l'admin uniquement | Depuis VLAN 10, puis 20, 30, 50 | Connexion aux services de la chambre forte | Joignable depuis 10 ; refus depuis 20, 30, 50 | non testé |
 | S8 | Admin (VLAN 10) atteint le routeur et le serveur de services | Depuis le PC fixe | Ping et connexion de service | Réussite | non testé |
-| S9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 2 access VLAN 10, 2 adresses MAC maximum ; port 3 access VLAN 20 ; port 4 trunk (VLAN 20, 30 et 99) ; ports 5 et 6 access VLAN 30 ; port 7 access VLAN 50 (2 adresses MAC maximum) ; port 8 access VLAN 40 ; côté point d'accès : VLAN 99 en trunk, gestion 10.0.99.3 ; ports libres de la maquette désactivés (le switch réel de 8 ports n'en a pas) | partiel (maquette : VLAN et trunk Fa0/1 vérifiés ; Fa0/4 avec l'AP, port-security et ports 9-24 non vérifiés) |
+| S9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 2 access VLAN 10, 2 adresses MAC maximum ; port 3 access VLAN 20 ; port 4 trunk (VLAN 20, 30 et 99) ; ports 5 et 6 access VLAN 30 ; port 7 access VLAN 50 (2 adresses MAC maximum) ; port 8 access VLAN 40 ; côté point d'accès : VLAN 99 en trunk, gestion 10.0.99.3 ; ports libres de la maquette désactivés (le switch réel de 8 ports n'en a pas) | partiel (maquette, natif 1, avant la décision 10 : VLAN et trunk Fa0/1 vérifiés ; natif 999 configuré, à retester après recollage ; Fa0/4 non validé ; port-security et ports 9-24 non vérifiés) |
 | S10 | La maison (hors VLAN) n'a aucune route vers les VLAN Sentinelle | Depuis le réseau familial, dans le lab si possible | Tentative de joindre chaque zone | Aucune zone joignable ; seul le port VPN est visible | non testé |
 
 ### Identité, confidentialité et intégrité
@@ -217,13 +217,17 @@ Captures : [S3-ping-refuse](../captures/S3-ping-refuse.png) · [S3-access-lists]
 
 Conclusion : les trois réseaux internes sont refusés ; le compteur compte 12 = 3 pings × 4 paquets ; la vérification « Internet répond » est à faire sur matériel avec une box ; statut S3 partiel.
 
-### Captures : S9 (switch SW1, maquette)
+### Captures : S9 (switch SW1, maquette, natif 1, avant la décision 10)
 
 Captures : [S9-switch-vlan-brief](../captures/S9-switch-vlan-brief.png) (`show vlan brief`) · [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png) (`show interfaces FastEthernet0/4 switchport`).
 
-Trunk : [S9-switch-trunk](../captures/S9-switch-trunk.png) : **validé pour Fa0/1**. Fa0/4 : configuration vérifiée (mode trunk administratif, VLAN 20, 30, 99 autorisés, capture [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png)), mais trunk opérationnel non testé (« Operational Mode: down ») tant que l'AP n'est pas branché ; non validé.
+Trunk : [S9-switch-trunk](../captures/S9-switch-trunk.png) : **validé avec le natif 1 (captures historiques, avant la décision 10) ; natif 999 configuré, à retester après recollage**. Fa0/4 : configuration vérifiée (mode trunk administratif, VLAN 20, 30, 99 autorisés, capture [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png)), mais trunk opérationnel non testé (« Operational Mode: down ») tant que l'AP n'est pas branché ; non validé.
 
-Commande tapée sur le switch :
+Note : le VLAN natif a changé (999, décision 10) : les captures S9 et le trunk sont à reprendre après recollage. Les anciennes captures (natif 1, avant la décision 10) sont conservées.
+
+Recollage natif 999 : à faire. Tests à refaire : S9 (trunk et natif), S2, S3, ping routeur-switch.
+
+Commande tapée sur le switch (natif 1, avant la décision 10) :
 
 ```
 show interfaces trunk
@@ -250,14 +254,14 @@ Fa0/1       10,20,30,40,50,99
 - Les tests S3 à S10 dépendent du plan d'adressage (plan figé, voir `04-adressage.md`) et de la liste des services ouverts au salon (à trancher).
 - S1 et S10 : le double NAT de la box complique la vérification (voir `07-limites.md`).
 - S12 : le sniffer n'est pas branché ; capture limitée au lab pour l'instant.
-- S5, S6, S7 en maquette : les VLAN 50 et 99 n'ont pas de machine, il faudra en ajouter. Sur le matériel réel, le VLAN 50 a le port 7.
+- S5, S6, S7 en maquette : les VLAN 50 et 99 n'ont pas de machine, il faudra en ajouter ; VLAN 40 : machine prévue sur Fa0/8, à brancher. Sur le matériel réel, le VLAN 50 a le port 7.
 - S19 et S20 : le disque dédié à la sauvegarde n'est pas choisi.
 - Les critères S1 à S22 restent à valider par l'utilisateur.
 
 ## 4. Ce qui manque dans la maquette Packet Tracer
 
-- PC en VLAN 50 : absent, les règles du vestibule (S5) ne se vérifient pas sans lui.
-- Serveur en VLAN 40 : absent, la chambre forte (S7, S14, S16) ne se vérifie pas sans lui.
+- PC en VLAN 50 : à ajouter (Fa0/7), les règles du vestibule (S5) ne se vérifient pas sans lui.
+- Serveur en VLAN 40 : machine prévue sur Fa0/8, à brancher ; la chambre forte (S7, S14, S16) ne se vérifie pas sans elle.
 - Serveur côté Internet : absent, S1 et la sortie Internet se vérifient avec le HomeRouter seulement.
 - Point d'accès EAP225 : non testable en Packet Tracer (menus et multi-SSID propres au matériel).
 - Wi-Fi VLAN : pas de test des SSID vers VLAN 20 et 30 (limite L2 de `07-limites.md`).

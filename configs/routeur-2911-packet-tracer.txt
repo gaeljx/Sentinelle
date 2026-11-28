@@ -41,6 +41,8 @@ ip domain-name sentinelle.example
 interface GigabitEthernet0/0
  description TRUNK-VERS-SWITCH-PORT1
  no ip address
+ ! natif 999 : doit correspondre au switch
+ encapsulation dot1Q 999 native
  no shutdown
 !
 ! --- Sous-interfaces 802.1Q : une par VLAN, passerelle = .1 de chaque plage ---
