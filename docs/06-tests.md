@@ -223,7 +223,7 @@ Captures : [S9-switch-vlan-brief](../captures/S9-switch-vlan-brief.png) (`show v
 
 Trunk : capture à refaire après recollage (natif 999) ; la capture prise avec le natif 1 a été supprimée, seule la sortie historique ci-dessous est conservée : **validé avec le natif 1 (avant la décision 10) ; natif 999 configuré, à retester après recollage**. Fa0/4 : configuration vérifiée (mode trunk administratif, VLAN 20, 30, 99 autorisés, capture [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png)), mais trunk opérationnel non testé (« Operational Mode: down ») tant que l'AP n'est pas branché ; non validé.
 
-Note : le VLAN natif a changé (999, décision 10) : les captures S9 et le trunk sont à reprendre après recollage. Les anciennes captures (natif 1, avant la décision 10) sont conservées.
+Note : le VLAN natif a changé (999, décision 10) : les captures S9 et le trunk sont à reprendre après recollage. Les captures vlan-brief et fa0-4 (natif 1, avant la décision 10) sont conservées ; la capture trunk est supprimée.
 
 Recollage natif 999 : à faire. Tests à refaire : S9 (trunk et natif), S2, S3, ping routeur-switch.
 
