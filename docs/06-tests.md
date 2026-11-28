@@ -8,6 +8,12 @@ Liens : [Règles](05-regles.md) · [Adressage](04-adressage.md) · [Limites](07-
 
 Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel, routeur 2911 et switch 2960 en maquette Packet Tracer. Les critères S1 à S22 sont à valider par l'utilisateur (conserver, modifier, supprimer).
 
+## Captures de mise en place
+
+Captures : [routeur-interfaces](../captures/routeur-interfaces.png) (`show ip interface brief`) · [routeur-acl-v30-config](../captures/routeur-acl-v30-config.png) (`show access-lists ACL-V30-IN`, avant test) · [PC-invite-dhcp](../captures/PC-invite-dhcp.png) (PC invité, adresse DHCP du VLAN 30).
+
+Binding DHCP (`show ip dhcp binding`) : capture à faire.
+
 ## 1. Un test par objectif de sécurité
 
 | Objectif | Critères liés | Test | Méthode | Résultat attendu | Résultat |
@@ -29,7 +35,7 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 |---|---|---|---|---|---|
 | S1 | Une seule entrée depuis Internet : le port VPN (WireGuard). La box redirige 51820/UDP vers l'adresse WAN du routeur ; le routeur redirige vers 10.0.50.10 | Lecture des redirections de la box ; vérification depuis une source extérieure, sur sa propre IP seulement ; lecture de la redirection du routeur | Page de redirections de la box (lecture) ; sur le routeur : `show ip nat translations` (2911) ou `/ip firewall nat print` (RouterOS) ; test depuis l'extérieur vers sa propre IP seulement, jamais vers une IP tierce | Une seule redirection sur la box ; une seule traduction statique 51820/UDP vers 10.0.50.10 sur le routeur ; aucun autre port ouvert | non testé |
 | S2 | Deny by default : tout flux non autorisé est bloqué et journalisé | Dernière règle de refus avec journalisation | Lecture de la config du pare-feu ; refus volontaire depuis une zone du lab, puis lecture des logs | Règle de refus finale présente ; le refus apparaît dans les logs | partiel (journalisation non disponible en maquette, V4 ; voir sortie réelle ci-dessous) |
-| S3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | non testé |
+| S3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | partiel (« Internet répond » non testable en maquette : pas de box ni de serveur extérieur ; voir sortie réelle ci-dessous) |
 | S4 | Les postes (VLAN 20) n'atteignent que les services utiles ; la liste est vide par défaut (règle 9, à trancher) | Test depuis le portable | Ping et connexion vers VLAN 10, 40, 99 ; connexion aux services listés (aucun tant que la liste est vide) | Aucun service joignable tant que la liste n'est pas remplie ; VLAN 10, 40, 99 refusés | non testé |
 
 ### Isolation et accès
@@ -79,13 +85,32 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 
 Statut : **partiel**. Le refus fonctionne ; la journalisation n'est pas disponible en maquette (V4) et reste à tester sur matériel.
 
-Commande tapée, depuis le PC invité (VLAN 30, DHCP 10.0.30.100) :
+Deux pings refusés ont été faits depuis le PC invité (VLAN 30, DHCP 10.0.30.100) : `ping 10.0.10.10` (première série, compteur à 4 matches) et `ping 10.0.10.1` (série capturée, `S2-ping-refuse.png`).
+
+Première série, commande tapée :
 
 ```
 ping 10.0.10.10
 ```
 
 Sortie :
+
+```
+Reply from 10.0.30.1: Destination host unreachable.
+Reply from 10.0.30.1: Destination host unreachable.
+Reply from 10.0.30.1: Destination host unreachable.
+Reply from 10.0.30.1: Destination host unreachable.
+
+Packets: Sent = 4, Received = 0, Lost = 4 (100% loss)
+```
+
+Série capturée, commande tapée sur le PC invité :
+
+```
+ping 10.0.10.1
+```
+
+Sortie (même résultat, voir `S2-ping-refuse.png`) :
 
 ```
 Reply from 10.0.30.1: Destination host unreachable.
@@ -111,7 +136,56 @@ permit ip 10.0.30.0 0.0.0.255 any
 deny ip any any
 ```
 
+Captures : [S2-ping-refuse](../captures/S2-ping-refuse.png) · [S2-access-lists](../captures/S2-access-lists.png)
+
 Conclusion : la règle de refus vers le bloc interne compte les 4 pings ; le refus final est présent ; la journalisation est non vérifiable en maquette (V4). Le statut reste « partiel » tant que la journalisation n'est pas testée sur matériel.
+
+### Sortie réelle : S3 (Packet Tracer, routeur 2911, maquette)
+
+Statut : **partiel**. Les réseaux internes sont refusés ; le point « Internet répond » n'est pas testable en maquette (pas de box ni de serveur côté extérieur).
+
+Commandes tapées sur le PC invité (10.0.30.100, DHCP), chacune avec la même sortie :
+
+```
+ping 10.0.20.1
+ping 10.0.40.1
+ping 10.0.50.1
+```
+
+Sortie de chacun :
+
+```
+Reply from 10.0.30.1: Destination host unreachable.
+Reply from 10.0.30.1: Destination host unreachable.
+Reply from 10.0.30.1: Destination host unreachable.
+Reply from 10.0.30.1: Destination host unreachable.
+
+Packets: Sent = 4, Received = 0, Lost = 4 (100% loss)
+```
+
+Commandes tapées sur le routeur, après `clear access-list counters ACL-V30-IN` :
+
+```
+show access-lists ACL-V30-IN
+```
+
+Sortie (extrait) :
+
+```
+deny ip 10.0.30.0 0.0.0.255 10.0.0.0 0.0.255.255 (12 match(es))
+permit ip 10.0.30.0 0.0.0.255 any
+deny ip any any
+```
+
+Captures : [S3-ping-refuse](../captures/S3-ping-refuse.png) · [S3-access-lists](../captures/S3-access-lists.png)
+
+Conclusion : les trois réseaux internes sont refusés ; le compteur compte 12 = 3 pings × 4 paquets ; la vérification « Internet répond » est à faire sur matériel avec une box ; statut S3 partiel.
+
+### Captures : S9 (switch SW1, maquette)
+
+Captures : [S9-switch-vlan-brief](../captures/S9-switch-vlan-brief.png) (`show vlan brief`) · [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png) (`show interfaces FastEthernet0/4 switchport`).
+
+Trunk (`show interfaces trunk`, S9-switch-trunk) : capture à faire.
 
 ## 3. Dépendances et limites des tests
 
