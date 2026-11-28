@@ -5,7 +5,7 @@
 ! AVANT APPLICATION : remplacer chaque CHANGE-ME (enable secret, username admin) sur l'équipement ou dans une copie locale hors dépôt ; ne jamais enregistrer la valeur dans le dépôt.
 !
 ! Vérifications à lancer après application :
-!   show vlan brief            -> VLAN 10, 20, 30, 40, 50, 99 présents ; ports 2 (10), 3 (20), 5-6 (30), 7 (50), 8 (40)
+!   show vlan brief            -> VLAN 10, 20, 30, 40, 50, 99 présents et 999 NATIF-INUTILISE (sans port) ; ports 2 (10), 3 (20), 5-6 (30), 7 (50), 8 (40)
 !   show interfaces trunk      -> Fa0/1 (10,20,30,40,50,99) et Fa0/4 (20,30,99), natif 999 sur les deux
 !   show interfaces status     -> ports libres en disabled
 !   show ip interface brief    -> Vlan99 up avec 10.0.99.2

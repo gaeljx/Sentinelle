@@ -14,6 +14,7 @@ Liens : [Architecture](02-architecture.md) · [Décisions](03-decisions.md) · [
 | Chambre forte | 40 | 10.0.40.0/24 | 10.0.40.1 | Mots de passe, sauvegardes, journaux, supervision |
 | Vestibule | 50 | 10.0.50.0/24 | 10.0.50.1 | VPN (seule entrée depuis Internet), leurre honeypot |
 | Gestion | 99 | 10.0.99.0/24 | 10.0.99.1 | Routeur, switch, point d'accès |
+| Natif des trunks | 999 | aucune | aucune | VLAN 999 : VLAN natif des trunks, sans adresse, sans port (décision 10) |
 
 Le 3e chiffre de l'adresse est le numéro du VLAN : 10.0.**20**.15 est dans le VLAN 20. La passerelle est toujours en .1. Le bloc 10.0.0.0/16 est un choix simple.
 

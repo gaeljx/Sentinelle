@@ -54,6 +54,6 @@ Miroir pour Suricata : à trancher (port de miroir SPAN à prévoir ; les 8 port
 
 ![Schéma Packet Tracer avec VLAN (zones 10, 20, 30, 40, 50, 99)](../images/schema_vlans.png)
 
-Schéma Packet Tracer des zones VLAN. Le switch (2960) porte les VLAN 10, 20, 30, 40, 50 et 99. Le routeur 2911 est relié en fa0/1 (trunk). Le VLAN 99 et le VLAN 50 n'ont pas de machine en maquette (sur le switch réel, le port 7 est prévu pour le VLAN 50). Exemples dans `configs/` ; les fichiers Cisco sont appliqués en maquette (voir `06-tests.md`) ; rien sur matériel réel.
+Schéma Packet Tracer des zones VLAN. Le switch (2960) porte les VLAN 10, 20, 30, 40, 50 et 99. Le routeur 2911 est relié en fa0/1 (trunk). Le VLAN 50 et le VLAN 99 n'ont pas de machine en maquette ; le VLAN 40 a une machine prévue sur Fa0/8, pas encore branchée (sur le switch réel, le port 7 est prévu pour le VLAN 50). Exemples dans `configs/` ; les fichiers Cisco sont appliqués en maquette (voir `06-tests.md`) ; rien sur matériel réel.
 
 > Le schéma ne représente que la partie "Sentinelle". Le routeur 2911 représente le routeur Sentinelle, frontière de la zone.
