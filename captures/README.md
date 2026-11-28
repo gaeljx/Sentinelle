@@ -16,4 +16,4 @@ Captures de la maquette Packet Tracer. Une capture par test, prise au moment du 
 | `S9-switch-fa0-4.png` | `show interfaces FastEthernet0/4 switchport` | S9 |
 | `S9-switch-trunk.png` | `show interfaces trunk` (Fa0/1 trunking, 802.1q, VLAN 10, 20, 30, 40, 50, 99) | S9 |
 
-À valider : trunk de Fa0/4 avec l'AP.
+À valider : trunk de Fa0/4 avec l'AP ; port-security et ports 9 à 24 non vérifiés.

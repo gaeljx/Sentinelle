@@ -1,6 +1,6 @@
 # 06 - Tests et critères de validation
 
-Statut : **aucun test n'a été exécuté**. La colonne résultat vaut « non testé » partout, jusqu'à une sortie réelle collée dans ce fichier.
+Statut : **Tests exécutés en maquette : mise en place, S2 (partiel), S3 (partiel), S9 (partiel). Tous les autres : non testé. Rien sur matériel réel.** Un test ne change de statut qu'avec une sortie réelle collée dans ce fichier.
 
 Liens : [Règles](05-regles.md) · [Adressage](04-adressage.md) · [Limites](07-limites.md)
 
@@ -11,6 +11,28 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 ## Captures de mise en place
 
 Captures : [routeur-interfaces](../captures/routeur-interfaces.png) (`show ip interface brief`) · [routeur-acl-v30-config](../captures/routeur-acl-v30-config.png) (`show access-lists ACL-V30-IN`, avant test) · [PC-invite-dhcp](../captures/PC-invite-dhcp.png) (PC invité, adresse DHCP du VLAN 30).
+
+Interfaces du routeur (capture `routeur-interfaces.png`), commande tapée :
+
+```
+show ip interface brief
+```
+
+Sortie :
+
+```
+Interface                  IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0         unassigned      YES unset  up                    up
+GigabitEthernet0/0.10      10.0.10.1       YES manual up                    up
+GigabitEthernet0/0.20      10.0.20.1       YES manual up                    up
+GigabitEthernet0/0.30      10.0.30.1       YES manual up                    up
+GigabitEthernet0/0.40      10.0.40.1       YES manual up                    up
+GigabitEthernet0/0.50      10.0.50.1       YES manual up                    up
+GigabitEthernet0/0.99      10.0.99.1       YES manual up                    up
+GigabitEthernet0/1         unassigned      YES DHCP   down                  down
+GigabitEthernet0/2         unassigned      YES unset  administratively down down
+Vlan1                      unassigned      YES unset  administratively down down
+```
 
 Binding DHCP : [routeur-dhcp-binding](../captures/routeur-dhcp-binding.png)
 
@@ -60,7 +82,7 @@ IP address       Client-ID/              Lease expiration        Type
 | S6 | Le VLAN 99 n'est jamais accessible depuis le Wi-Fi, le salon ou les postes | Depuis VLAN 20 et 30, puis depuis VLAN 10 | SSH, Winbox et web vers le routeur et le switch | Échec depuis 20 et 30 ; réussite depuis VLAN 10 seulement | non testé |
 | S7 | Chambre forte (VLAN 40) accessible depuis l'admin uniquement | Depuis VLAN 10, puis 20, 30, 50 | Connexion aux services de la chambre forte | Joignable depuis 10 ; refus depuis 20, 30, 50 | non testé |
 | S8 | Admin (VLAN 10) atteint le routeur et le serveur de services | Depuis le PC fixe | Ping et connexion de service | Réussite | non testé |
-| S9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 2 access VLAN 10, 2 adresses MAC maximum ; port 3 access VLAN 20 ; port 4 trunk (VLAN 20, 30 et 99) ; ports 5 et 6 access VLAN 30 ; port 7 access VLAN 50 (2 adresses MAC maximum) ; port 8 access VLAN 40 ; côté point d'accès : VLAN 99 en trunk, gestion 10.0.99.3 ; ports libres de la maquette désactivés (le switch réel de 8 ports n'en a pas) | non testé |
+| S9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 2 access VLAN 10, 2 adresses MAC maximum ; port 3 access VLAN 20 ; port 4 trunk (VLAN 20, 30 et 99) ; ports 5 et 6 access VLAN 30 ; port 7 access VLAN 50 (2 adresses MAC maximum) ; port 8 access VLAN 40 ; côté point d'accès : VLAN 99 en trunk, gestion 10.0.99.3 ; ports libres de la maquette désactivés (le switch réel de 8 ports n'en a pas) | partiel (maquette : VLAN et trunk Fa0/1 vérifiés ; Fa0/4 avec l'AP, port-security et ports 9-24 non vérifiés) |
 | S10 | La maison (hors VLAN) n'a aucune route vers les VLAN Sentinelle | Depuis le réseau familial, dans le lab si possible | Tentative de joindre chaque zone | Aucune zone joignable ; seul le port VPN est visible | non testé |
 
 ### Identité, confidentialité et intégrité
@@ -99,7 +121,7 @@ IP address       Client-ID/              Lease expiration        Type
 
 Statut : **partiel**. Le refus fonctionne ; la journalisation n'est pas disponible en maquette (V4) et reste à tester sur matériel.
 
-Deux pings refusés ont été faits depuis le PC invité (VLAN 30, DHCP 10.0.30.100) : `ping 10.0.10.10` (première série, compteur à 4 matches) et `ping 10.0.10.1` (série capturée, `S2-ping-refuse.png`).
+Deux séries de pings refusés ont été faites depuis le PC invité (VLAN 30, DHCP 10.0.30.100) : `ping 10.0.10.10` (première série) et `ping 10.0.10.1` (série capturée, `S2-ping-refuse.png`). Prouvé : le ping `10.0.10.1` capturé (4 paquets perdus) et le compteur à 4 matches de `S2-access-lists.png`. À préciser : la remise à zéro du compteur (`clear access-list counters`) entre les deux séries n'est pas consignée ; si elle n'a pas eu lieu, 4 matches correspondent à une seule des deux séries.
 
 Première série, commande tapée :
 

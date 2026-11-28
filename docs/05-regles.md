@@ -1,6 +1,6 @@
 # 05 - Règles de pare-feu et de routage
 
-Statut : **conception, rien n'est configuré ni testé**. Les règles ci-dessous décrivent l'intention. Aucune n'a été appliquée sur le routeur.
+Statut : **conception, rien n'est configuré ni testé sur matériel réel ; maquette Packet Tracer partiellement testée, voir docs/06-tests.md**. Les règles ci-dessous décrivent l'intention. Dans la maquette Packet Tracer, les règles sont appliquées ; voir docs/06-tests.md. Sur matériel réel, rien n'est appliqué.
 
 Liens : [Architecture](02-architecture.md) · [Décisions](03-decisions.md) · [Adressage](04-adressage.md) · [Tests](06-tests.md) · [Limites](07-limites.md)
 

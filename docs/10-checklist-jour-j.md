@@ -26,7 +26,7 @@ Liens : [Adressage](04-adressage.md) · [Règles](05-regles.md) · [Tests](06-te
 - [ ] Choix d'exemple posés dans `05-regles.md` pour les règles 7, 8, 11, 16, 17 et 18 (CHOIX D'EXEMPLE) : à confirmer ou changer. Restent à trancher : Pi-hole et DNS par zone, services ouverts aux invités (salon). Samba et Jellyfin sont figés (D1, D4).
 - [ ] Critères S1 à S22 relus et validés par l'utilisateur (conserver, modifier ou supprimer), avec les modifications reportées dans `06-tests.md`.
 - [ ] Sniffer : noté comme non branché (limite L3, `07-limites.md`) ; les tests S12 et S17 se limitent au lab isolé jusque-là.
-- [ ] Maquette Packet Tracer (routeur 2911, switch 2960) relue et sans erreur de config, pour que la logique des VLAN soit déjà validée avant le matériel.
+- [x] Maquette Packet Tracer (routeur 2911, switch 2960) relue et sans erreur de config, pour que la logique des VLAN soit déjà validée avant le matériel : maquette faite : S2, S3, S9 partiels, voir 06-tests.md.
 
 ## 1. Avant de toucher au câblage
 

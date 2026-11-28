@@ -1,6 +1,6 @@
 # 07 - Limites connues
 
-Statut : **conception, rien n'est configuré ni testé**. Ce fichier liste ce qui limite le projet ou ses tests aujourd'hui.
+Statut : **conception, rien n'est configuré ni testé sur matériel réel ; maquette Packet Tracer partiellement testée, voir docs/06-tests.md**. Ce fichier liste ce qui limite le projet ou ses tests aujourd'hui.
 
 Liens : [Règles](05-regles.md) · [Tests](06-tests.md) · [Décisions](03-decisions.md) · [Adressage](04-adressage.md)
 
@@ -41,4 +41,4 @@ Points non corrigés, à vérifier lors des tests (liste V1 à V10 de l'audit).
 
 ## Rappel
 
-Aucun élément du projet n'est configuré ni testé à ce jour. Tout test d'intrusion reste limité à un lab isolé appartenant à l'utilisateur.
+Aucun élément du projet n'est configuré ni testé sur matériel réel à ce jour (maquette Packet Tracer partiellement testée, voir docs/06-tests.md). Tout test d'intrusion reste limité à un lab isolé appartenant à l'utilisateur.
