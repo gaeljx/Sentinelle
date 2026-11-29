@@ -157,6 +157,7 @@ ip ssh version 2
 no ip http server
 ip access-list standard MGMT-VTY
  permit 10.0.10.0 0.0.0.255
+ ! à vérifier au collage : retirer le mot « log » si Packet Tracer le refuse (ACL standard non testée)
  deny any log
 line vty 0 15
  login local

@@ -27,7 +27,7 @@
 
 # --- Interfaces VLAN sur le trunk (ether2) ---
 # NOTE : le switch a le natif 999 ; le hEX n'a aucun VLAN natif configuré, donc aucun trafic sans étiquette n'est attendu sur ether2. Rien à aligner tant que le trunk reste étiqueté.
-# CHOIX : sous-interfaces VLAN sur ether2 > bridge avec VLAN filtering (un seul lien, routage simple)
+# CHOIX : interfaces VLAN directement sur ether2, sans bridge (un seul lien, routage simple). Pas de VLAN filtering dans ce script.
 /interface vlan
 add name=vlan10-admin    vlan-id=10 interface=ether2
 add name=vlan20-postes   vlan-id=20 interface=ether2

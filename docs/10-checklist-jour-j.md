@@ -53,7 +53,7 @@ Switch, routeur et point d'accès se configurent **sans être reliés à la box*
 ## 3. Câblage, adresse WAN et redirection
 
 - [ ] Câbler selon le plan de branchement, **sans le point d'accès et sans la box** : `ether2` du routeur vers le port 1 du switch (trunk) ; PC fixe sur le port 2 (VLAN 10, 2 adresses MAC : PC fixe et VM Kali) ; poste filaire sur le port 3 (VLAN 20) ; ports 5 et 6 (VLAN 30, salon) ; port 7 (VLAN 50, vestibule : VPN et honeypot, 2 MAC) ; chambre forte sur le port 8 (VLAN 40).
-- [ ] Ports libres éventuels : désactivés (shutdown). Le switch réel de 8 ports n'en a aucun (ports 1 à 8 tous attribués, le port 4 reste libre jusqu'à la section 4) ; la maquette désactive les ports 9 à 24.
+- [ ] Ports libres éventuels : désactivés (shutdown). Le switch réel de 8 ports n'en a aucun (ports 1 à 8 tous attribués ; le port 4 est le trunk du point d'accès, branché à la section 4) ; la maquette désactive les ports 9 à 24.
 - [ ] Vérifier chaque lien physique (voyants).
 - [ ] PC fixe : adresses fixes 10.0.10.10, 10.0.10.20 (Samba) et 10.0.10.21 (Jellyfin), sans réservation DHCP.
 - [ ] Depuis le PC admin (VLAN 10) : `ping 10.0.99.1` (routeur) et `ping 10.0.99.2` (switch) répondent.
@@ -67,7 +67,7 @@ Switch, routeur et point d'accès se configurent **sans être reliés à la box*
 - [ ] **Seulement maintenant** : brancher le point d'accès (déjà configuré) sur le port 4 du switch.
 - [ ] SSID postes vers VLAN 20 : un appareil se connecte et obtient 10.0.20.x (aucun trafic sans étiquette ne passe sur le port 4).
 - [ ] SSID salon vers VLAN 30 : un appareil obtient 10.0.30.x.
-- [ ] Un poste filaire du VLAN 10 obtient une adresse du pool 10.0.10.100-199 et joint Internet.
+- [ ] Un poste filaire du VLAN 20 (port 3) obtient une adresse du pool 10.0.20.100-199 et joint Internet.
 
 ## 5. Tests de sécurité, dans l'ordre
 

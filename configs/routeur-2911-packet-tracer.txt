@@ -254,6 +254,7 @@ ip access-list extended ACL-WAN-IN
  deny ip 10.0.0.0 0.0.255.255 any
  ! retours sans état : aucune destination du bloc interne ne passe depuis la maison vers les VLAN
  deny ip any 10.0.0.0 0.0.255.255
+ ! à resserrer : viser l'adresse WAN du routeur une fois relevée (après branchement de la box)
  permit udp any any eq 51820
  permit tcp any any established
  permit udp any eq domain any

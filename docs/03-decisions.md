@@ -54,3 +54,9 @@ Détail et conséquences dans `04-adressage.md`.
 **Pourquoi** : éviter le VLAN 1 par défaut.
 **Alternative écartée** : VLAN 99 (gestion, déjà étiqueté) ; le natif 99 aurait mis la gestion sans étiquette.
 **Date** : 2026-11-28
+
+## 11. Adresse du Node Exporter
+**Choix** : 10.0.40.18, dans la chambre forte (VLAN 40), la première adresse libre après Suricata (10.0.40.17).
+**Pourquoi** : le serveur de services porte la supervision ; Prometheus (10.0.40.14) l'interroge sur le port 9100, dans le même VLAN, donc sans passage par le routeur.
+**Validé par** : l'utilisateur, le 29/11.
+**Date** : 2026-11-29

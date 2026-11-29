@@ -55,7 +55,7 @@ IP address       Client-ID/              Lease expiration        Type
 | Objectif | Critères liés | Test | Méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
 | 1. Confidentialité | S12 | Capture d'un échange sensible dans le lab isolé | Wireshark sur le lab : filtrer l'échange VPN, SSH, HTTPS | Aucun contenu lisible ; pas de Telnet ni de HTTP en clair pour l'administration | non testé |
-| 2. Accès | S3, S4, S5, S6, S7, S10 | Tentatives de connexion entre zones | Depuis chaque zone : ping et connexion vers les autres (voir S3 à S10) | Seuls les flux prévus dans `05-regles.md` passent | non testé |
+| 2. Accès | S3, S4, S5, S6, S7, S10 | Tentatives de connexion entre zones | Depuis chaque zone : ping et connexion vers les autres (voir S3 à S10) | Seuls les flux prévus dans `05-regles.md` passent | partiel (S3, S6, S7, S8 : voir sorties réelles) |
 | 3. Identité | S11 | Connexion sans second facteur ou sans clé | Tentative sur un service de la chambre forte dans le lab | Refus sans 2FA ou sans clé SSH sur les services de la chambre forte (routeur et switch : mot de passe seul accepté en exemple) | non testé |
 | 4. Entrées et sorties | S1, S2, S3 | Lecture des redirections de la box et des règles | Config de la box et du routeur ; refus volontaire dans le lab | Une seule entrée (port VPN) ; dernière règle de refus journalisée | non testé |
 | 5. Intégrité | S13 | Modification volontaire d'un fichier ou d'une config | Dans le lab isolé : modifier, puis relever l'alerte ou la différence | Modification détectée | non testé |
@@ -117,7 +117,7 @@ IP address       Client-ID/              Lease expiration        Type
 | S21 | Plan d'adressage, règles de pare-feu et tests écrits, à jour | Présence des fichiers dans le dépôt | Lecture de `04-adressage.md`, `05-regles.md`, `06-tests.md` | Trois fichiers présents ; adressage figé, voir `04-adressage.md` | non testé |
 | S22 | Aucun secret réel dans le dépôt ou le vault | Relecture avant publication | Relecture manuelle avant chaque publication | Aucun mot de passe, clé ou IP privée réelle | non testé |
 
-### Sortie réelle : S2 (Packet Tracer, routeur 2911, maquette)
+### Sortie réelle : S2 (historique, natif 1, avant décision 10)
 
 Statut : **partiel**. Le refus fonctionne ; la journalisation n'est pas disponible en maquette (V4) et reste à tester sur matériel.
 
@@ -176,7 +176,7 @@ Captures : [S2-ping-refuse](../captures/S2-ping-refuse.png) · [S2-access-lists]
 
 Conclusion : la règle de refus vers le bloc interne compte les 4 pings ; le refus final est présent ; la journalisation est non vérifiable en maquette (V4). Le statut reste « partiel » tant que la journalisation n'est pas testée sur matériel.
 
-### Sortie réelle : S3 (Packet Tracer, routeur 2911, maquette)
+### Sortie réelle : S3 (historique, natif 1, avant décision 10)
 
 Statut : **partiel**. Les réseaux internes sont refusés ; le point « Internet répond » n'est pas testable en maquette (pas de box ni de serveur côté extérieur).
 
@@ -309,9 +309,17 @@ Commande tapée sur le PC admin : `ipconfig`. Sortie (extrait) : `IPv4 Address 1
 Commandes tapées : `ping 10.0.10.1`, `ping 10.0.99.1`, `ping 10.0.99.2`. Sortie :
 
 ```
-ping 10.0.10.1   : 4 réponses, Lost = 0 (0% loss)
-ping 10.0.99.1   : 4 réponses, Lost = 0 (0% loss)
-ping 10.0.99.2   : 4 réponses, Lost = 0 (0% loss)
+C:\>ping 10.0.10.1
+Reply from 10.0.10.1: bytes=32 time<1ms TTL=255   (x4)
+Ping statistics for 10.0.10.1: Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\>ping 10.0.99.1
+Reply from 10.0.99.1: bytes=32 time<1ms TTL=255   (x3, une à 11 ms)
+Ping statistics for 10.0.99.1: Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\>ping 10.0.99.2
+Reply from 10.0.99.2: bytes=32 time<1ms TTL=254   (x4)
+Ping statistics for 10.0.99.2: Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
 ```
 
 Capture finale : [S8-pc-admin-ping-gestion](../captures/S8-pc-admin-ping-gestion.png).

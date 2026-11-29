@@ -40,7 +40,7 @@ Maquette Packet Tracer : elle montre la structure (frontière, zones, flux). Ell
 |---|---|---|---|
 | Box internet | Liaison Internet, mode routeur (double NAT), bridge envisagé plus tard | ✅ | en place |
 | Routeur Sentinelle | Pare-feu, frontière, VLAN | ✅ | à acheter |
-| Switch manageable 8 ports | VLAN, trunk, SSH ; modèle à choisir (8 ports, VLAN, trunk, SSH) | ✅ | à acheter |
+| Switch manageable 8 ports | VLAN, trunk, SSH ; modèle à choisir | ✅ | à acheter |
 | Point d'accès TP-Link EAP225 | Wi-Fi : SSID postes (VLAN 20) et salon (VLAN 30), gestion en VLAN 99 | ✅ | à acheter |
 | Hôte du VLAN 50 | VPN et honeypot ; à choisir (VM ou petit PC) | 🔁 | à trancher |
 | PC fixe (16 Go) | Zone admin, VM, Samba et Jellyfin | ✅ | en place |
@@ -50,8 +50,6 @@ Miroir pour Suricata : à trancher (port de miroir SPAN à prévoir ; les 8 port
 
 ### Zones et VLAN
 
-> Schéma des VLAN à refaire (image supprimée car fausse) : il étiquetait le salon « fa0/5-7 » (le salon est sur Fa0/5 et 6), dessinait le point d'accès en VLAN 20 (il est en trunk 20, 30, 99), nommait le port du routeur « fa0/1 » (le routeur utilise Gi0/0) et n'avait pas la box. La référence est le plan de ports du switch (`04-adressage.md`, `configs/switch-2960-packet-tracer.txt`).
 
 Zones VLAN (schéma à refaire). Le switch (2960) porte les VLAN 10, 20, 30, 40, 50 et 99. Le routeur 2911 est relié par sa Gi0/0 (trunk) au port Fa0/1 du switch. Le VLAN 50 et le VLAN 99 n'ont pas de machine en maquette ; le VLAN 40 a une machine prévue sur Fa0/8, pas encore branchée (sur le switch réel, le port 7 est prévu pour le VLAN 50). Exemples dans `configs/` ; les fichiers Cisco sont appliqués en maquette (voir `06-tests.md`) ; rien sur matériel réel.
-
-> Le schéma ne représente que la partie "Sentinelle". Le routeur 2911 représente le routeur Sentinelle, frontière de la zone.
+

@@ -84,7 +84,7 @@ Les plages .50 à .99 et .200 à .254 restent libres pour l'extension. Aucun DHC
 
 Notes (proposé, à valider) :
 - Si le serveur de services est un seul PC, il porte plusieurs adresses (une par service) : la règle « une adresse par service » est respectée au prix d'alias réseau à configurer. Grafana et Prometheus partagent une ligne et une adresse, avec deux ports.
-- windows_exporter (PC fixe, configuré sur le port 9100, voir `09-supervision.md`) et Node Exporter (serveur de services, port 9100) utilisent leurs adresses existantes, sans adresse dédiée.
+- windows_exporter (PC fixe, configuré sur le port 9100, voir `09-supervision.md`) utilise l'adresse du PC fixe. Node Exporter (serveur de services, port 9100) a l'adresse 10.0.40.18, validée le 29/11.
 - Note historique : l'alternative écartée (D1) était la zone postes, avec 10.0.20.20 et 10.0.20.21 en réservations DHCP.
 - Port du VPN : 51820/UDP, retenu (point fermé).
 

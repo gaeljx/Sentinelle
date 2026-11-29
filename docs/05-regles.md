@@ -70,7 +70,7 @@ Légende : **autoriser** (prévu par les sources), **refuser** (prévu par les s
 | 17 | Accès VPN établi | Zones internes accessibles après connexion | refuser : aucun accès (CHOIX D'EXEMPLE) | à trancher | non précisé |
 | 18 | VLAN 40 Chambre forte | Internet | refuser : aucun accès (CHOIX D'EXEMPLE) | à trancher | non précisé |
 | 19 | Routeur, pare-feu | Syslog (VLAN 40), journaux dont les refus | autoriser | sans objet | S16 |
-| 20 | Prometheus | PC fixe et serveur de services, port 9100 | autoriser, ces deux cibles seulement | à trancher | S14 |
+| 20 | Prometheus | PC fixe et serveur de services, port 9100 | autoriser : PC fixe par le routeur ; Node Exporter 10.0.40.18 dans le même VLAN, sans passage par le routeur | à trancher | S14 |
 | 21 | Toute autre zone | Port 9100 | refuser | oui (R1) | S14 |
 | 22 | Toute autre zone | Toute autre destination | refuser | oui (R1) | R1 |
 
