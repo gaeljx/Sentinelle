@@ -350,9 +350,25 @@ Le compteur de 16 correspond aux 4 pings × 4 paquets. Capture : [S2-S3-access-l
 
 Statut S2 : **partiel**, inchangé (journalisation non disponible en maquette). Statut S3 : **partiel**. Le refus vers 10.0.10.1, 10.0.20.1, 10.0.40.1 et 10.0.99.1 est vérifié. Le test vers 10.0.50.1 n'a pas été refait après le recollage. « Internet répond » n'est pas testable en maquette.
 
-### Non fourni : routeur après recollage
+### Routeur après recollage : natif 999 sur Gi0/0.999
 
-Les captures `show ip interface brief` et `show running-config interface GigabitEthernet0/0` après le recollage ne sont pas dans le dépôt. Les captures `routeur-interfaces.png` et `routeur-acl-v30-config.png` datent de la mise en place, avant le natif 999.
+Première tentative : `encapsulation dot1Q 999 native` sur l'interface physique `GigabitEthernet0/0`. Packet Tracer la refuse (`% Invalid input detected`). Le routeur est resté en natif 1 : le bloc `Gi0/0` ne contenait pas la ligne.
+
+Correction : le mot-clé `native` se met sur une sous-interface, ici `GigabitEthernet0/0.999`, sans adresse IP. Le fichier `configs/routeur-2911-packet-tracer.txt` est corrigé en conséquence.
+
+Commande tapée sur le routeur : `show ip interface brief`. Sortie (extrait) :
+
+```
+GigabitEthernet0/0       unassigned   YES unset  up   up
+GigabitEthernet0/0.10    10.0.10.1    YES manual up   up
+...
+GigabitEthernet0/0.99    10.0.99.1    YES manual up   up
+GigabitEthernet0/0.999   unassigned   YES unset  up   up
+```
+
+Capture : [routeur-interfaces-natif-999](../captures/routeur-interfaces-natif-999.png).
+
+Reste à faire : `show running-config` pour vérifier la ligne `encapsulation dot1Q 999 native` dans le bloc `Gi0/0.999`, puis `show interfaces trunk` sur le switch, qui ne doit pas signaler de différence de natif. Les captures `routeur-interfaces.png` et `routeur-acl-v30-config.png` datent de la mise en place, avant le natif 999.
 
 ## 3. Dépendances et limites des tests
 

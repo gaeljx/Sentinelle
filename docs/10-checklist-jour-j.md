@@ -43,7 +43,7 @@ Switch, routeur et point d'accès se configurent **sans être reliés à la box*
 
 - [ ] Switch : appliquer `switch-2960-packet-tracer.txt` (ou équivalent sur le switch réel), en remplaçant `CHANGE-ME` sur l'équipement (enable secret, mot de passe de l'utilisateur `admin`).
 - [ ] Switch : `show vlan brief` et `show interfaces trunk` conformes au plan.
-- [ ] Vérifier VLAN natif 999 sur Fa0/1 et Fa0/4 (`show interfaces trunk`) et sur Gi0/0 du routeur.
+- [ ] Vérifier VLAN natif 999 sur Fa0/1 et Fa0/4 (`show interfaces trunk`) et sur la sous-interface Gi0/0.999 du routeur (`encapsulation dot1Q 999 native`, pas sur Gi0/0).
 - [ ] Routeur : appliquer `routeur-mikrotik-routeros.rsc` (matériel réel) ou `routeur-2911-packet-tracer.txt` (maquette), en remplaçant `CHANGE-ME` sur l'équipement. MikroTik : suivre la procédure d'installation et de secours en tête du `.rsc` (remise à zéro à la main, import depuis ether3 ou depuis le port 2 du switch).
 - [ ] Routeur 2911 (maquette) : taper d'abord le bloc « À taper avant de recoller » en tête du fichier (suppression des listes d'accès, pour éviter les doublons), puis coller le reste. Packet Tracer refuse le mot-clé `log` : les refus ne sont pas journalisés dans la maquette (V4).
 - [ ] Routeur : ne pas désactiver ether3 à ether5 ni le MAC-Winbox avant d'avoir validé l'accès SSH ou Winbox depuis le VLAN 10.
