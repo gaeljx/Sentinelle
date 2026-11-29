@@ -24,6 +24,7 @@ Captures de la maquette Packet Tracer. Une capture par test, prise au moment du 
 | `S3-pc-salon-ipconfig.png` | PC salon, 10.0.30.100 (DHCP), passerelle 10.0.30.1 | S3 |
 | `S2-S3-pc-salon-ping-refuse-vlan10-20.png` | pings refusés vers 10.0.10.1 et 10.0.20.1 | S2, S3 |
 | `S2-S3-pc-salon-ping-refuse-vlan40-99.png` | pings refusés vers 10.0.40.1 et 10.0.99.1 | S2, S3 |
-| `S2-S3-access-lists-v30-natif-999.png` | compteurs de `ACL-V30-IN` : 16 match(es) sur le bloc 10.0.0.0/16 | S2, S3 (natif 999) |
+| `routeur-running-config-gi0-0-999.png` | `show running-config` : bloc `Gi0/0.999`, native 999, sans adresse | S9 (routeur, natif 999) |
+| `routeur-interfaces-natif-999.png` | `show ip interface brief` : Gi0/0.999 up/up | S9 (routeur, natif 999) || `S2-S3-access-lists-v30-natif-999.png` | compteurs de `ACL-V30-IN` : 16 match(es) sur le bloc 10.0.0.0/16 | S2, S3 (natif 999) |
 
 Le trunk de Fa0/4 avec l'AP reste à valider. Port-security et ports 9 à 24 non vérifiés.

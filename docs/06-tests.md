@@ -368,7 +368,9 @@ GigabitEthernet0/0.999   unassigned   YES unset  up   up
 
 Capture : [routeur-interfaces-natif-999](../captures/routeur-interfaces-natif-999.png).
 
-Reste à faire : `show running-config` pour vérifier la ligne `encapsulation dot1Q 999 native` dans le bloc `Gi0/0.999`, puis `show interfaces trunk` sur le switch, qui ne doit pas signaler de différence de natif. Les captures `routeur-interfaces.png` et `routeur-acl-v30-config.png` datent de la mise en place, avant le natif 999.
+Vérification de la config : `show running-config` affiche le bloc `Gi0/0.999` avec `encapsulation dot1Q 999 native` et `no ip address`. Capture : [routeur-running-config-gi0-0-999](../captures/routeur-running-config-gi0-0-999.png).
+
+Côté switch, `show interfaces trunk` (Fa0/1) confirme le trunk en natif 999, sans différence de natif. Le natif 999 est donc testé des deux côtés du lien Fa0/1 ↔ Gi0/0. Les captures `routeur-interfaces.png` et `routeur-acl-v30-config.png` datent de la mise en place, avant le natif 999.
 
 ## 3. Dépendances et limites des tests
 
