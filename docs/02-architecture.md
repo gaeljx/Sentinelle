@@ -8,7 +8,7 @@
 
 Maquette Packet Tracer : elle montre la structure (frontière, zones, flux). Elle ne montre ni la configuration des VLAN ni les règles, qui sont dans les autres fichiers.
 
-> Le HomeRouter représente la box réelle (routeur Wi-Fi). Le routeur 2911 représente le routeur Sentinelle, frontière de la zone.
+> La box réelle n'est pas dans le fichier de maquette actuel (pas de HomeRouter dans `maquette-sentinelle.pkt`) : l'image ci-dessus est à revérifier. Le routeur 2911 représente le routeur Sentinelle, frontière de la zone.
 
 ## Flux principaux
 
@@ -52,6 +52,6 @@ Miroir pour Suricata : à trancher (port de miroir SPAN à prévoir ; les 8 port
 
 > Schéma des VLAN à refaire (image supprimée car fausse) : il étiquetait le salon « fa0/5-7 » (le salon est sur Fa0/5 et 6), dessinait le point d'accès en VLAN 20 (il est en trunk 20, 30, 99), nommait le port du routeur « fa0/1 » (le routeur utilise Gi0/0) et n'avait pas la box. La référence est le plan de ports du switch (`04-adressage.md`, `configs/switch-2960-packet-tracer.txt`).
 
-Zones VLAN (schéma à refaire). Le switch (2960) porte les VLAN 10, 20, 30, 40, 50 et 99. Le routeur 2911 est relié en fa0/1 (trunk). Le VLAN 50 et le VLAN 99 n'ont pas de machine en maquette ; le VLAN 40 a une machine prévue sur Fa0/8, pas encore branchée (sur le switch réel, le port 7 est prévu pour le VLAN 50). Exemples dans `configs/` ; les fichiers Cisco sont appliqués en maquette (voir `06-tests.md`) ; rien sur matériel réel.
+Zones VLAN (schéma à refaire). Le switch (2960) porte les VLAN 10, 20, 30, 40, 50 et 99. Le routeur 2911 est relié par sa Gi0/0 (trunk) au port Fa0/1 du switch. Le VLAN 50 et le VLAN 99 n'ont pas de machine en maquette ; le VLAN 40 a une machine prévue sur Fa0/8, pas encore branchée (sur le switch réel, le port 7 est prévu pour le VLAN 50). Exemples dans `configs/` ; les fichiers Cisco sont appliqués en maquette (voir `06-tests.md`) ; rien sur matériel réel.
 
 > Le schéma ne représente que la partie "Sentinelle". Le routeur 2911 représente le routeur Sentinelle, frontière de la zone.

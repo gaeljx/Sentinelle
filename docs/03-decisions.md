@@ -50,7 +50,7 @@ Détail et conséquences dans `04-adressage.md`.
 **Date** : 2026-11-28
 
 ## 10. VLAN natif des trunks
-**Choix** : VLAN natif des trunks = 999 (VLAN dédié, inutilisé), sur Fa0/1 et Fa0/4 du switch et sur Gi0/0 du routeur.
+**Choix** : VLAN natif des trunks = 999 (VLAN dédié, inutilisé), sur Fa0/1 et Fa0/4 du switch et sur la sous-interface Gi0/0.999 du routeur (le mot-clé `native` se met sur une sous-interface, pas sur Gi0/0 : 2911 de Packet Tracer).
 **Pourquoi** : éviter le VLAN 1 par défaut.
 **Alternative écartée** : VLAN 99 (gestion, déjà étiqueté) ; le natif 99 aurait mis la gestion sans étiquette.
 **Date** : 2026-11-28

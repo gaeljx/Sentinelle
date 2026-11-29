@@ -56,7 +56,7 @@ Côté WAN, le routeur Sentinelle reçoit son adresse de la box (client DHCP) : 
 |---|---|---|---|---|
 | 99 | .1 | .1 à .49 (routeur .1, switch .2, AP .3) | aucune | aucun |
 | 10 | .1 | .2 à .9 (réservé infrastructure), .10 PC fixe, .20 Samba et .21 Jellyfin (adresses fixes sur le PC fixe) | .11 Kali (par adresse MAC) | .100 à .199 |
-| 20 | .1 | aucune | .10 à .49 (portable, téléphone si besoin) | .100 à .199 |
+| 20 | .1 | aucune | à définir (aucune en maquette) | .100 à .199 |
 | 30 | .1 | aucune | aucune | .100 à .199 |
 | 40 | .1 | .10 à .49 | aucune | aucun |
 | 50 | .1 | .10 à .49 | aucune | aucun |
@@ -72,6 +72,7 @@ Les plages .50 à .99 et .200 à .254 restent libres pour l'extension. Aucun DHC
 | Vaultwarden | Chambre forte | 10.0.40.11 | 443/TCP (proposé, à valider) |
 | Restic (sauvegardes) | Chambre forte | 10.0.40.12 | 8000/TCP (serveur REST Restic, proposé, à valider) |
 | Syslog | Chambre forte | 10.0.40.13 | 514/UDP (proposé, à valider) |
+| Node Exporter (serveur de services) | Chambre forte | adresse à fixer (absente du plan) | 9100/TCP (cible Prometheus, règle 20) |
 | Grafana / Prometheus | Chambre forte | 10.0.40.14 | 3000/TCP (Grafana) et 9090/TCP (Prometheus), proposé, à valider |
 | ntfy (alertes) | Chambre forte (proposé, à trancher) | 10.0.40.15 (proposé, à trancher) | port à trancher (ntfy doit être joignable depuis les clients d'alerte : règle à trancher) |
 | CrowdSec | Chambre forte (proposé, à trancher) | 10.0.40.16 (proposé, à trancher) | port à trancher |

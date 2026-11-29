@@ -55,7 +55,7 @@ Les choix retenus et leurs raisons : [docs/03-decisions.md](docs/03-decisions.md
 - [ ] Plan d'adressage (`04-adressage.md`) : en cours (figé ; tests en maquette en cours, voir `docs/06-tests.md`)
 - [ ] Règles pare-feu (`05-regles.md`) : en cours
 - [x] Maquette Packet Tracer : faite (partielle)
-- [ ] Tests et preuves (`06-tests.md`) : en cours : maquette Packet Tracer (S2, S3, S9 partiels ; config avec natif 999 à retester) ; matériel réel non fait
+- [ ] Tests et preuves (`06-tests.md`) : en cours : maquette Packet Tracer (S2, S3, S6, S7, S8, S9 partiels ; natif 999 validé sur Fa0/1) ; matériel réel non fait
 - [ ] Détection (Suricata, logs)
 
 ## Limites connues

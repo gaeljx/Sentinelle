@@ -26,7 +26,7 @@
 #   /ip service print                         -> ssh et winbox limités à 10.0.10.0/24, le reste désactivé
 
 # --- Interfaces VLAN sur le trunk (ether2) ---
-# NOTE : VLAN natif à aligner sur 999 si le hEX est utilisé en trunk (switch : natif 999 ; ici aucun trafic sans étiquette n'est configuré sur ether2).
+# NOTE : le switch a le natif 999 ; le hEX n'a aucun VLAN natif configuré, donc aucun trafic sans étiquette n'est attendu sur ether2. Rien à aligner tant que le trunk reste étiqueté.
 # CHOIX : sous-interfaces VLAN sur ether2 > bridge avec VLAN filtering (un seul lien, routage simple)
 /interface vlan
 add name=vlan10-admin    vlan-id=10 interface=ether2
@@ -154,6 +154,7 @@ add chain=forward action=accept protocol=tcp dst-port=22,2222 src-address-list=n
 add chain=forward action=accept src-address-list=net-admin out-interface-list=WAN comment="fwd: admin vers Internet (regle 7, CHOIX D'EXEMPLE)"
 # Règle 20 : Prometheus vers le PC fixe, port 9100 seulement
 add chain=forward action=accept protocol=tcp src-address=10.0.40.14 dst-address=10.0.10.10 dst-port=9100 comment="fwd: supervision 9100"
+# TODO règle 20 : serveur de services (Node Exporter) à ajouter, adresse à fixer dans 04-adressage.md
 # Postes (règles 9 à 11) : services utiles à compléter, Internet (règle 11, CHOIX D'EXEMPLE)
 # add chain=forward action=accept protocol=tcp src-address-list=net-postes dst-address=<service> dst-port=<port> comment="fwd: services utiles postes"
 add chain=forward action=accept src-address-list=net-postes out-interface-list=WAN comment="fwd: postes vers Internet (regle 11, CHOIX D'EXEMPLE)"
