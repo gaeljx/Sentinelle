@@ -32,16 +32,16 @@ Quatre statuts seulement, partout dans le projet :
 
 ### Numérotations
 
+Quatre familles seulement :
+
 | Préfixe | Ce que c'est | Où le trouver |
 |---|---|---|
-| S1 à S22 | critères de validation | [06-tests](docs/06-tests.md) |
-| R1 à R7 | principes du pare-feu | [05-règles](docs/05-regles.md), section 1 |
-| règle 1 à 22 | lignes du tableau du pare-feu | [05-règles](docs/05-regles.md), section 3 |
-| décision 1 à 11 | choix retenus | [03-décisions](docs/03-decisions.md) |
-| D1 à D4 | décisions du plan d'adressage | [04-adressage](docs/04-adressage.md) |
-| C1 à C9 | choix comparés, avec les alternatives | [04-adressage](docs/04-adressage.md) |
-| L1 à L9 | limites connues | [07-limites](docs/07-limites.md) |
-| V1 à V10 | points à vérifier sur Packet Tracer | [07-limites](docs/07-limites.md) |
+| T1 à T22 | critères de test (ce qu'on veut prouver) | [06-tests](docs/06-tests.md) |
+| R1 à R22 | lignes du tableau du pare-feu | [05-règles](docs/05-regles.md), section 3 |
+| D1 à D11 | décisions retenues, avec leur raison (D8.1 à D8.4 : plan d'adressage) | [03-décisions](docs/03-decisions.md) |
+| L1 à L19 | limites connues (L1 à L9) et points à vérifier sur Packet Tracer (L10 à L19) | [07-limites](docs/07-limites.md) |
+
+Sans numéro : les principes du pare-feu (section 1 de [05-règles](docs/05-regles.md)) et les choix comparés (fin de [04-adressage](docs/04-adressage.md)).
 
 ## En bref
 - **Problème** : un réseau domestique est plat, tout le monde se voit, rien n'est contrôlé.
@@ -76,7 +76,7 @@ Toutes les valeurs sensibles ou précises de ce projet ont été choisies au has
 | Adresses MAC | placeholders `<MAC-...>`, à saisir sur les équipements | `configs/` |
 | Serveur DNS | celui de la box, à relever ; DNS des zones à trancher (Pi-hole) | `configs/`, `docs/05-regles.md` |
 | Baux DHCP et plages dynamiques | valeurs de convention | `configs/`, `docs/04-adressage.md` |
-| Choix d'exemple des règles 7, 8, 11, 16, 17 et 18 | signalés « choix d'exemple » dans les configs | `configs/`, `docs/05-regles.md` |
+| Choix d'exemple des R7, R8, R11, R16, R17 et R18 | signalés « choix d'exemple » dans les configs | `configs/`, `docs/05-regles.md` |
 
 
 Schéma détaillé et analogie maison : [docs/02-architecture.md](docs/02-architecture.md) et [docs/00-conception.md](docs/00-conception.md)
@@ -95,7 +95,7 @@ Les choix retenus et leurs raisons : [docs/03-decisions.md](docs/03-decisions.md
 - [ ] Plan d'adressage (`04-adressage.md`) : en cours (validé ; tests en maquette en cours, voir `docs/06-tests.md`)
 - [ ] Règles pare-feu (`05-regles.md`) : en cours
 - [ ] Maquette Packet Tracer : en cours
-- [ ] Tests et preuves (`06-tests.md`) : en cours : maquette Packet Tracer (S2, S3, S6, S7, S8, S9 en cours ; natif 999 validé sur Fa0/1) ; matériel réel non fait
+- [ ] Tests et preuves (`06-tests.md`) : en cours : maquette Packet Tracer (T2, T3, T6, T7, T8, T9 en cours ; natif 999 validé sur Fa0/1) ; matériel réel non fait
 - [ ] Détection (Suricata, logs)
 
 ## Limites connues

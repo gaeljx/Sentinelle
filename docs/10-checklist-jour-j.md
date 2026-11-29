@@ -22,11 +22,11 @@ Liens : [Adressage](04-adressage.md) · [Règles](05-regles.md) · [Tests](06-te
   - [ ] Kali (VM, 10.0.10.11)
   - [ ] Samba et Jellyfin (10.0.10.20 et 10.0.10.21, PC fixe)
   - [ ] Pi-hole (à trancher)
-- [ ] Disque de sauvegarde Restic choisi et branché (S19 et S20 en dépendent).
-- [ ] Choix d'exemple posés dans `05-regles.md` pour les règles 7, 8, 11, 16, 17 et 18 (CHOIX D'EXEMPLE) : à confirmer ou changer. Restent à trancher : Pi-hole et DNS par zone, services ouverts aux invités (salon). Samba et Jellyfin sont figés (D1, D4).
-- [ ] Critères S1 à S22 relus et validés par l'utilisateur (conserver, modifier ou supprimer), avec les modifications reportées dans `06-tests.md`.
-- [ ] Sniffer : noté comme non branché (limite L3, `07-limites.md`) ; les tests S12 et S17 se limitent au lab isolé jusque-là.
-- [ ] Maquette Packet Tracer (routeur 2911, switch 2960) : configs appliquées, tests en cours (S2, S3, S6, S7, S8, S9), voir 06-tests.md. Non cochée : S5 et S7 complets, Fa0/4 avec l'AP (voir L9).
+- [ ] Disque de sauvegarde Restic choisi et branché (T19 et T20 en dépendent).
+- [ ] Choix d'exemple posés dans `05-regles.md` pour les R7, R8, R11, R16, R17 et R18 (CHOIX D'EXEMPLE) : à confirmer ou changer. Restent à trancher : Pi-hole et DNS par zone, services ouverts aux invités (salon). Samba et Jellyfin sont figés (D8.1, D8.4).
+- [ ] Critères T1 à T22 relus et validés par l'utilisateur (conserver, modifier ou supprimer), avec les modifications reportées dans `06-tests.md`.
+- [ ] Sniffer : noté comme non branché (limite L3, `07-limites.md`) ; les tests T12 et T17 se limitent au lab isolé jusque-là.
+- [ ] Maquette Packet Tracer (routeur 2911, switch 2960) : configs appliquées, tests en cours (T2, T3, T6, T7, T8, T9), voir 06-tests.md. Non cochée : T5 et T7 complets, Fa0/4 avec l'AP (voir L9).
 
 ## 1. Avant de toucher au câblage
 
@@ -34,7 +34,7 @@ Liens : [Adressage](04-adressage.md) · [Règles](05-regles.md) · [Tests](06-te
 - [ ] Sauvegarder la configuration existante : box (export ou captures d'écran des redirections et du DHCP), routeur et switch s'ils ont déjà une config (`show running-config`, `/export`).
 - [ ] Relever l'adresse de la box avec `ipconfig` : adresse, masque et passerelle d'un poste branché sur le réseau familial.
 - [ ] Règle de bloc : Le bloc par défaut est 10.0.0.0/16. Si l'adresse de la box est dans 10.0.0.0/8, on choisit un autre bloc 10.y.0.0/16 qui ne contient pas l'adresse de la box (par exemple 10.77.0.0/16), on remplace 10.0 partout par 10.y, et on refait les listes de refus. Une seule règle, pas d'exception. Reporter le changement dans `04-adressage.md` avant de continuer.
-- [ ] Noter l'adresse relevée **hors dépôt** (jamais dans les fichiers publiés, S22).
+- [ ] Noter l'adresse relevée **hors dépôt** (jamais dans les fichiers publiés, T22).
 - [ ] Prévoir le retour arrière (section 7) : câble ou poste de secours, config de départ à portée de main.
 
 ## 2. Configurations (hors branchement à la box)
@@ -45,7 +45,7 @@ Switch, routeur et point d'accès se configurent **sans être reliés à la box*
 - [ ] Switch : `show vlan brief` et `show interfaces trunk` conformes au plan.
 - [ ] Vérifier VLAN natif 999 sur Fa0/1 et Fa0/4 (`show interfaces trunk`) et sur la sous-interface Gi0/0.999 du routeur (`encapsulation dot1Q 999 native`, pas sur Gi0/0).
 - [ ] Routeur : appliquer `routeur-mikrotik-routeros.rsc` (matériel réel) ou `routeur-2911-packet-tracer.txt` (maquette), en remplaçant `CHANGE-ME` sur l'équipement. MikroTik : suivre la procédure d'installation et de secours en tête du `.rsc` (remise à zéro à la main, import depuis ether3 ou depuis le port 2 du switch).
-- [ ] Routeur 2911 (maquette) : taper d'abord le bloc « À taper avant de recoller » en tête du fichier (suppression des listes d'accès, pour éviter les doublons), puis coller le reste. Packet Tracer refuse le mot-clé `log` : les refus ne sont pas journalisés dans la maquette (V4).
+- [ ] Routeur 2911 (maquette) : taper d'abord le bloc « À taper avant de recoller » en tête du fichier (suppression des listes d'accès, pour éviter les doublons), puis coller le reste. Packet Tracer refuse le mot-clé `log` : les refus ne sont pas journalisés dans la maquette (L13).
 - [ ] Routeur : ne pas désactiver ether3 à ether5 ni le MAC-Winbox avant d'avoir validé l'accès SSH ou Winbox depuis le VLAN 10.
 - [ ] Routeur : adresses .1 présentes (`/ip address print` ou `show ip interface brief`) ; l'adresse WAN n'est pas encore attendue.
 - [ ] Point d'accès : configuré **en direct sur un PC** (adresse d'usine, SSID postes vers VLAN 20, SSID salon vers VLAN 30, adresse de gestion 10.0.99.3 en VLAN 99), avant tout branchement sur le switch (voir `point-acces-tl-ea225.md`, menus à confirmer).
@@ -73,28 +73,28 @@ Switch, routeur et point d'accès se configurent **sans être reliés à la box*
 
 Pour chaque test : lancer, copier la **sortie réelle** dans `06-tests.md`, puis changer le statut.
 
-- [ ] S1 : une seule redirection sur la box (port VPN), posée à la section 3
-- [ ] S2 : règle de refus finale présente, refus visible dans les logs
-- [ ] S3 : salon, Internet seulement
-- [ ] S4 : postes, services utiles seulement
-- [ ] S5 : vestibule, aucun accès interne
-- [ ] S6 : VLAN 99 inaccessible depuis 20 et 30, accessible depuis 10
-- [ ] S7 : chambre forte, admin seulement
-- [ ] S8 : admin atteint le routeur et le serveur de services
-- [ ] S9 : trunk et ports du switch conformes (port 2 VLAN 10 avec 2 MAC, port 4 en trunk VLAN 20, 30, 99, ports 5 et 6 VLAN 30, port 7 VLAN 50 avec 2 MAC)
-- [ ] S10 : la maison n'a aucune route vers les VLAN
-- [ ] S11 : accès vérifié (2FA, clé SSH)
-- [ ] S12 : trafic sensible chiffré
-- [ ] S13 : modification détectée
-- [ ] S14 : supervision limitée aux deux cibles (windows_exporter configuré sur 9100), port 9100 fermé ailleurs
-- [ ] S15 : alerte ntfy reçue
-- [ ] S16 : refus reçus sur Syslog
-- [ ] S17 : intrusion de test détectée (lab isolé)
-- [ ] S18 : services annoncés joignables
-- [ ] S19 : sauvegarde planifiée visible
-- [ ] S20 : restauration vérifiée (hash identiques)
-- [ ] S21 : documents à jour
-- [ ] S22 : aucun secret réel dans le dépôt ni dans le vault
+- [ ] T1 : une seule redirection sur la box (port VPN), posée à la section 3
+- [ ] T2 : règle de refus finale présente, refus visible dans les logs
+- [ ] T3 : salon, Internet seulement
+- [ ] T4 : postes, services utiles seulement
+- [ ] T5 : vestibule, aucun accès interne
+- [ ] T6 : VLAN 99 inaccessible depuis 20 et 30, accessible depuis 10
+- [ ] T7 : chambre forte, admin seulement
+- [ ] T8 : admin atteint le routeur et le serveur de services
+- [ ] T9 : trunk et ports du switch conformes (port 2 VLAN 10 avec 2 MAC, port 4 en trunk VLAN 20, 30, 99, ports 5 et 6 VLAN 30, port 7 VLAN 50 avec 2 MAC)
+- [ ] T10 : la maison n'a aucune route vers les VLAN
+- [ ] T11 : accès vérifié (2FA, clé SSH)
+- [ ] T12 : trafic sensible chiffré
+- [ ] T13 : modification détectée
+- [ ] T14 : supervision limitée aux deux cibles (windows_exporter configuré sur 9100), port 9100 fermé ailleurs
+- [ ] T15 : alerte ntfy reçue
+- [ ] T16 : refus reçus sur Syslog
+- [ ] T17 : intrusion de test détectée (lab isolé)
+- [ ] T18 : services annoncés joignables
+- [ ] T19 : sauvegarde planifiée visible
+- [ ] T20 : restauration vérifiée (hash identiques)
+- [ ] T21 : documents à jour
+- [ ] T22 : aucun secret réel dans le dépôt ni dans le vault
 
 ## 6. Consigner et conclure
 

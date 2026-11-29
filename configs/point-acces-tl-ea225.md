@@ -11,10 +11,10 @@ Plan d'adressage : [`../docs/04-adressage.md`](../docs/04-adressage.md). Port du
 | Réseau (SSID d'exemple) | VLAN | Plage | Sécurité | Isolation des clients |
 |---|---|---|---|---|
 | SENTINELLE-POSTES | 20 | 10.0.20.0/24 | WPA2-PSK ou WPA3 (selon prise en charge), phrase `CHANGE-ME` | non |
-| SENTINELLE-SALON | 30 | 10.0.30.0/24 | WPA2-PSK ou WPA3, phrase `CHANGE-ME` (différente de la précédente) | oui (invités gérés, Internet seulement, R2) |
+| SENTINELLE-SALON | 30 | 10.0.30.0/24 | WPA2-PSK ou WPA3, phrase `CHANGE-ME` (différente de la précédente) | oui (invités gérés, Internet seulement, invités) |
 
 - Le DHCP est fourni par le routeur (pools 20 et 30), pas par le point d'accès.
-- Pas de SSID pour les VLAN 10, 40, 50 et 99 : jamais de Wi-Fi vers l'admin, la chambre forte, le vestibule ou la gestion (R5).
+- Pas de SSID pour les VLAN 10, 40, 50 et 99 : jamais de Wi-Fi vers l'admin, la chambre forte, le vestibule ou la gestion (gestion).
 - Les noms de réseau sont des exemples : ne pas y mettre d'information personnelle.
 
 ## Gestion du point d'accès
@@ -25,7 +25,7 @@ Plan d'adressage : [`../docs/04-adressage.md`](../docs/04-adressage.md). Port du
 | Adresse IP | 10.0.99.3 (fixe) |
 | Masque | 255.255.255.0 |
 | Passerelle | 10.0.99.1 |
-| Accès à l'administration | depuis le VLAN 10 seulement (le routeur bloque 20, 30 et le reste, R5) |
+| Accès à l'administration | depuis le VLAN 10 seulement (le routeur bloque 20, 30 et le reste, gestion) |
 | Compte administrateur | nom à choisir, mot de passe `CHANGE-ME` (à saisir sur l'équipement) |
 
 Le point d'accès se configure **en direct sur un PC**, avant d'être branché sur le switch : PC relié directement au point d'accès, adresse IP d'usine du point d'accès (voir sa notice), sans switch ni VLAN.
@@ -49,8 +49,8 @@ Le point d'accès se configure **en direct sur un PC**, avant d'être branché s
 |---|---|
 | SSID postes vers VLAN 20 | Un appareil se connecte au SSID postes et obtient 10.0.20.x |
 | Connexion à SENTINELLE-POSTES | Adresse 10.0.20.100 à .199, passerelle 10.0.20.1 |
-| Connexion à SENTINELLE-SALON | Adresse 10.0.30.100 à .199, passerelle 10.0.30.1 ; Internet oui, VLAN 10, 20, 40, 50, 99 non (S3) |
+| Connexion à SENTINELLE-SALON | Adresse 10.0.30.100 à .199, passerelle 10.0.30.1 ; Internet oui, VLAN 10, 20, 40, 50, 99 non (T3) |
 | Ping de 10.0.99.3 depuis le VLAN 10 | Réponse |
-| Ping de 10.0.99.3 depuis le salon ou les postes | Pas de réponse (S6) |
+| Ping de 10.0.99.3 depuis le salon ou les postes | Pas de réponse (T6) |
 
 Rien de cela n'a été testé : à consigner dans `../docs/06-tests.md` après essai.
