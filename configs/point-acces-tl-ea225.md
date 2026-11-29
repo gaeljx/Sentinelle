@@ -1,6 +1,6 @@
 # Point d'accès TP-Link EAP225 : réglages d'exemple
 
-Exemple pédagogique, non testé sur matériel réel.
+Exemple pédagogique, pas encore testé sur matériel réel.
 
 > **Réserve importante** : ces réglages décrivent l'**intention**. Les noms exacts des menus et des champs dépendent de l'interface graphique du TP-Link EAP225 (mode autonome ou contrôleur Omada) et de la version du micrologiciel. **À confirmer sur le matériel** au jour J. Ce point est le seul de la chaîne qui ne peut pas être validé en Packet Tracer (voir `../docs/07-limites.md`, L2).
 

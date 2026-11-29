@@ -1,6 +1,6 @@
 # Supervision
 
-Statut : **conception, rien n'est déployé ni testé**.
+Statut : **en cours, rien n'est déployé ni testé**.
 
 Liens : [Architecture](02-architecture.md) · [Adressage](04-adressage.md) · [Règles](05-regles.md) (règles 20 et 21) · [Tests](06-tests.md) (S14) · [Limites](07-limites.md)
 

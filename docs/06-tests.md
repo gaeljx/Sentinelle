@@ -1,6 +1,6 @@
 # 06 - Tests et critères de validation
 
-Statut : **Tests exécutés en maquette : mise en place, S2 (partiel), S3 (partiel), S8 (partiel), S9 (partiel : natif 999 validé sur Fa0/1 le 29/11, Fa0/4 non testé), S6 et S7 (partiel). Tous les autres : non testé. Rien sur matériel réel.** Un test ne change de statut qu'avec une sortie réelle collée dans ce fichier.
+Statut : **Tests exécutés en maquette : mise en place, S2 (en cours), S3 (en cours), S8 (en cours), S9 (en cours : natif 999 validé sur Fa0/1 le 2026-11-29, Fa0/4 pas touché), S6 et S7 (en cours). Tous les autres : pas touché. Rien sur matériel réel.** Un test ne change de statut qu'avec une sortie réelle collée dans ce fichier.
 
 Liens : [Règles](05-regles.md) · [Adressage](04-adressage.md) · [Limites](07-limites.md)
 
@@ -54,14 +54,14 @@ IP address       Client-ID/              Lease expiration        Type
 
 | Objectif | Critères liés | Test | Méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| 1. Confidentialité | S12 | Capture d'un échange sensible dans le lab isolé | Wireshark sur le lab : filtrer l'échange VPN, SSH, HTTPS | Aucun contenu lisible ; pas de Telnet ni de HTTP en clair pour l'administration | non testé |
-| 2. Accès | S3, S4, S5, S6, S7, S10 | Tentatives de connexion entre zones | Depuis chaque zone : ping et connexion vers les autres (voir S3 à S10) | Seuls les flux prévus dans `05-regles.md` passent | partiel (S3, S6, S7, S8 : voir sorties réelles) |
-| 3. Identité | S11 | Connexion sans second facteur ou sans clé | Tentative sur un service de la chambre forte dans le lab | Refus sans 2FA ou sans clé SSH sur les services de la chambre forte (routeur et switch : mot de passe seul accepté en exemple) | non testé |
-| 4. Entrées et sorties | S1, S2, S3 | Lecture des redirections de la box et des règles | Config de la box et du routeur ; refus volontaire dans le lab | Une seule entrée (port VPN) ; dernière règle de refus journalisée | non testé |
-| 5. Intégrité | S13 | Modification volontaire d'un fichier ou d'une config | Dans le lab isolé : modifier, puis relever l'alerte ou la différence | Modification détectée | non testé |
-| 6. Disponibilité | S18 | Lecture de l'état des services | Tableau Grafana, état des services en haut | Services annoncés joignables | non testé |
-| 7. Récupération | S19, S20 | Restauration d'un échantillon | `restic snapshots`, restauration dans un dossier de test, comparaison de hash | Fichier restauré identique à l'original | non testé |
-| 8. Détection | S17, S15, S16 | Intrusion de test dans le lab isolé | Connexion de test vers le honeypot (Cowrie) ; surveillance Suricata | Alerte générée et reçue | non testé |
+| 1. Confidentialité | S12 | Capture d'un échange sensible dans le lab isolé | Wireshark sur le lab : filtrer l'échange VPN, SSH, HTTPS | Aucun contenu lisible ; pas de Telnet ni de HTTP en clair pour l'administration | pas touché |
+| 2. Accès | S3, S4, S5, S6, S7, S10 | Tentatives de connexion entre zones | Depuis chaque zone : ping et connexion vers les autres (voir S3 à S10) | Seuls les flux prévus dans `05-regles.md` passent | en cours (S3, S6, S7, S8 : voir sorties réelles) |
+| 3. Identité | S11 | Connexion sans second facteur ou sans clé | Tentative sur un service de la chambre forte dans le lab | Refus sans 2FA ou sans clé SSH sur les services de la chambre forte (routeur et switch : mot de passe seul accepté en exemple) | pas touché |
+| 4. Entrées et sorties | S1, S2, S3 | Lecture des redirections de la box et des règles | Config de la box et du routeur ; refus volontaire dans le lab | Une seule entrée (port VPN) ; dernière règle de refus journalisée | pas touché |
+| 5. Intégrité | S13 | Modification volontaire d'un fichier ou d'une config | Dans le lab isolé : modifier, puis relever l'alerte ou la différence | Modification détectée | pas touché |
+| 6. Disponibilité | S18 | Lecture de l'état des services | Tableau Grafana, état des services en haut | Services annoncés joignables | pas touché |
+| 7. Récupération | S19, S20 | Restauration d'un échantillon | `restic snapshots`, restauration dans un dossier de test, comparaison de hash | Fichier restauré identique à l'original | pas touché |
+| 8. Détection | S17, S15, S16 | Intrusion de test dans le lab isolé | Connexion de test vers le honeypot (Cowrie) ; surveillance Suricata | Alerte générée et reçue | pas touché |
 
 ## 2. Critères S1 à S22
 
@@ -69,57 +69,57 @@ IP address       Client-ID/              Lease expiration        Type
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| S1 | Une seule entrée depuis Internet : le port VPN (WireGuard). La box redirige 51820/UDP vers l'adresse WAN du routeur ; le routeur redirige vers 10.0.50.10 | Lecture des redirections de la box ; vérification depuis une source extérieure, sur sa propre IP seulement ; lecture de la redirection du routeur | Page de redirections de la box (lecture) ; sur le routeur : `show ip nat translations` (2911) ou `/ip firewall nat print` (RouterOS) ; test depuis l'extérieur vers sa propre IP seulement, jamais vers une IP tierce | Une seule redirection sur la box ; une seule traduction statique 51820/UDP vers 10.0.50.10 sur le routeur ; aucun autre port ouvert | non testé (maquette : redirection NAT non posée, commentée dans la config ; S1 testable seulement sur matériel) |
-| S2 | Deny by default : tout flux non autorisé est bloqué et journalisé | Dernière règle de refus avec journalisation | Lecture de la config du pare-feu ; refus volontaire depuis une zone du lab, puis lecture des logs | Règle de refus finale présente ; le refus apparaît dans les logs | partiel (journalisation non disponible en maquette, V4 ; voir sortie réelle ci-dessous) |
-| S3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | partiel (refus vers 10.0.10.1, 10.0.20.1, 10.0.40.1, 10.0.50.1 et 10.0.99.1 vérifié après natif 999 le 29/11 ; réseau de la maison (192.168.0.0/16) refusé, compteur propre de 4 matches (test du 29/11) ; « Internet répond » non testable en maquette : pas de box ni de serveur extérieur ; voir sorties réelles ci-dessous) |
-| S4 | Les postes (VLAN 20) n'atteignent que les services utiles ; la liste est vide par défaut (règle 9, à trancher) | Test depuis le portable | Ping et connexion vers VLAN 10, 40, 99 ; connexion aux services listés (aucun tant que la liste est vide) | Aucun service joignable tant que la liste n'est pas remplie ; VLAN 10, 40, 99 refusés | non testé |
+| S1 | Une seule entrée depuis Internet : le port VPN (WireGuard). La box redirige 51820/UDP vers l'adresse WAN du routeur ; le routeur redirige vers 10.0.50.10 | Lecture des redirections de la box ; vérification depuis une source extérieure, sur sa propre IP seulement ; lecture de la redirection du routeur | Page de redirections de la box (lecture) ; sur le routeur : `show ip nat translations` (2911) ou `/ip firewall nat print` (RouterOS) ; test depuis l'extérieur vers sa propre IP seulement, jamais vers une IP tierce | Une seule redirection sur la box ; une seule traduction statique 51820/UDP vers 10.0.50.10 sur le routeur ; aucun autre port ouvert | pas touché (maquette : redirection NAT non posée, commentée dans la config ; S1 testable seulement sur matériel) |
+| S2 | Deny by default : tout flux non autorisé est bloqué et journalisé | Dernière règle de refus avec journalisation | Lecture de la config du pare-feu ; refus volontaire depuis une zone du lab, puis lecture des logs | Règle de refus finale présente ; le refus apparaît dans les logs | en cours (journalisation non disponible en maquette, V4 ; voir sortie réelle ci-dessous) |
+| S3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | en cours (refus vers 10.0.10.1, 10.0.20.1, 10.0.40.1, 10.0.50.1 et 10.0.99.1 vérifié après natif 999 le 2026-11-29 ; réseau de la maison (192.168.0.0/16) refusé, compteur propre de 4 matches (test du 2026-11-29) ; « Internet répond » non testable en maquette : pas de box ni de serveur extérieur ; voir sorties réelles ci-dessous) |
+| S4 | Les postes (VLAN 20) n'atteignent que les services utiles ; la liste est vide par défaut (règle 9, à trancher) | Test depuis le portable | Ping et connexion vers VLAN 10, 40, 99 ; connexion aux services listés (aucun tant que la liste est vide) | Aucun service joignable tant que la liste n'est pas remplie ; VLAN 10, 40, 99 refusés | pas touché |
 
 ### Isolation et accès
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| S5 | Le vestibule (VLAN 50) n'a aucun accès vers les zones internes | Depuis le honeypot ou l'hôte VPN (port 7 du switch) | Ping et connexion vers VLAN 10, 20, 30, 40, 99 ; lecture des compteurs de refus | Tout échoue ; compteur de refus qui augmente | non testé |
-| S6 | Le VLAN 99 n'est jamais accessible depuis le Wi-Fi, le salon ou les postes | Depuis VLAN 20 et 30, puis depuis VLAN 10 | SSH, Winbox et web vers le routeur et le switch | Échec depuis 20 et 30 ; réussite depuis VLAN 10 seulement | partiel (ping seulement, pas SSH ni Winbox ni web : depuis 30, `ping 10.0.99.1` refusé ; depuis 10, `ping 10.0.99.1` et `10.0.99.2` réussis, voir section « Sorties réelles après natif 999 ») |
-| S7 | Chambre forte (VLAN 40) accessible depuis l'admin uniquement | Depuis VLAN 10, puis 20, 30, 50 | Connexion aux services de la chambre forte | Joignable depuis 10 ; refus depuis 20, 30, 50 | partiel (refus depuis 30 vérifié : `ping 10.0.40.1` refusé ; joignable depuis 10 non testé, pas de service sur la chambre forte) |
-| S8 | Admin (VLAN 10) atteint le routeur et le serveur de services | Depuis le PC fixe | Ping et connexion de service | Réussite | partiel (routeur joignable depuis 10 : `ping 10.0.10.1` réussi ; gestion joignable depuis 10 : `ping 10.0.99.1` et `10.0.99.2` réussis ; serveur de services absent de la maquette) |
-| S9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 2 access VLAN 10, 2 adresses MAC maximum ; port 3 access VLAN 20 ; port 4 trunk (VLAN 20, 30 et 99) ; ports 5 et 6 access VLAN 30 ; port 7 access VLAN 50 (2 adresses MAC maximum) ; port 8 access VLAN 40 ; côté point d'accès : VLAN 99 en trunk, gestion 10.0.99.3 ; ports libres de la maquette désactivés (le switch réel de 8 ports n'en a pas) ; natif 999 sur Fa0/1 et Fa0/4 | partiel (maquette, natif 999 : VLAN et trunk Fa0/1 vérifiés le 29/11 ; port-security et ports 9-24 vérifiés le 29/11 ; Fa0/4 non validé, AP absent) |
-| S10 | La maison (hors VLAN) n'a aucune route vers les VLAN Sentinelle | Depuis le réseau familial, dans le lab si possible | Tentative de joindre chaque zone | Aucune zone joignable ; seul le port VPN est visible | non testé |
+| S5 | Le vestibule (VLAN 50) n'a aucun accès vers les zones internes | Depuis le honeypot ou l'hôte VPN (port 7 du switch) | Ping et connexion vers VLAN 10, 20, 30, 40, 99 ; lecture des compteurs de refus | Tout échoue ; compteur de refus qui augmente | pas touché |
+| S6 | Le VLAN 99 n'est jamais accessible depuis le Wi-Fi, le salon ou les postes | Depuis VLAN 20 et 30, puis depuis VLAN 10 | SSH, Winbox et web vers le routeur et le switch | Échec depuis 20 et 30 ; réussite depuis VLAN 10 seulement | en cours (ping seulement, pas SSH ni Winbox ni web : depuis 30, `ping 10.0.99.1` refusé ; depuis 10, `ping 10.0.99.1` et `10.0.99.2` réussis, voir section « Sorties réelles après natif 999 ») |
+| S7 | Chambre forte (VLAN 40) accessible depuis l'admin uniquement | Depuis VLAN 10, puis 20, 30, 50 | Connexion aux services de la chambre forte | Joignable depuis 10 ; refus depuis 20, 30, 50 | en cours (refus depuis 30 vérifié : `ping 10.0.40.1` refusé ; joignable depuis 10 pas touché, pas de service sur la chambre forte) |
+| S8 | Admin (VLAN 10) atteint le routeur et le serveur de services | Depuis le PC fixe | Ping et connexion de service | Réussite | en cours (routeur joignable depuis 10 : `ping 10.0.10.1` réussi ; gestion joignable depuis 10 : `ping 10.0.99.1` et `10.0.99.2` réussis ; serveur de services absent de la maquette) |
+| S9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 2 access VLAN 10, 2 adresses MAC maximum ; port 3 access VLAN 20 ; port 4 trunk (VLAN 20, 30 et 99) ; ports 5 et 6 access VLAN 30 ; port 7 access VLAN 50 (2 adresses MAC maximum) ; port 8 access VLAN 40 ; côté point d'accès : VLAN 99 en trunk, gestion 10.0.99.3 ; ports libres de la maquette désactivés (le switch réel de 8 ports n'en a pas) ; natif 999 sur Fa0/1 et Fa0/4 | en cours (maquette, natif 999 : VLAN et trunk Fa0/1 vérifiés le 2026-11-29 ; port-security et ports 9-24 vérifiés le 2026-11-29 ; Fa0/4 non validé, AP absent) |
+| S10 | La maison (hors VLAN) n'a aucune route vers les VLAN Sentinelle | Depuis le réseau familial, dans le lab si possible | Tentative de joindre chaque zone | Aucune zone joignable ; seul le port VPN est visible | pas touché |
 
 ### Identité, confidentialité et intégrité
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| S11 | Accès vérifié : mot de passe seul accepté en exemple pour le routeur et le switch ; 2FA (SSO) et clé SSH à mettre en place sur les services de la chambre forte | Connexion sans second facteur ou sans clé | Tentative sur un service de la chambre forte (lab) | Connexion refusée sur les services de la chambre forte ; routeur et switch : accès par mot de passe (exemple) | non testé |
-| S12 | Le trafic sensible est chiffré (VPN, SSH, HTTPS) | Capture dans le lab isolé | Wireshark ; recherche de Telnet et HTTP en clair | Aucun contenu lisible ; pas de Telnet ni HTTP en clair pour l'administration | non testé |
-| S13 | Une modification de fichier ou de config est détectée | Modification volontaire dans le lab isolé | Modifier un fichier ou une config, puis lire l'alerte ou la différence | Alerte ou différence visible | non testé |
+| S11 | Accès vérifié : mot de passe seul accepté en exemple pour le routeur et le switch ; 2FA (SSO) et clé SSH à mettre en place sur les services de la chambre forte | Connexion sans second facteur ou sans clé | Tentative sur un service de la chambre forte (lab) | Connexion refusée sur les services de la chambre forte ; routeur et switch : accès par mot de passe (exemple) | pas touché |
+| S12 | Le trafic sensible est chiffré (VPN, SSH, HTTPS) | Capture dans le lab isolé | Wireshark ; recherche de Telnet et HTTP en clair | Aucun contenu lisible ; pas de Telnet ni HTTP en clair pour l'administration | pas touché |
+| S13 | Une modification de fichier ou de config est détectée | Modification volontaire dans le lab isolé | Modifier un fichier ou une config, puis lire l'alerte ou la différence | Alerte ou différence visible | pas touché |
 
 ### Supervision et détection
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| S14 | Supervision limitée au PC fixe (windows_exporter configuré sur 9100) et au serveur de services (Node Exporter), port 9100 | Cibles Prometheus | Page des cibles Prometheus ; test du port 9100 depuis les autres zones | Deux cibles « up » seulement ; 9100 non joignable depuis les zones 20, 30, 50 et 99 (la zone 10 est exclue : R6, l'admin atteint la chambre forte) | non testé |
-| S15 | Les alertes arrivent sur le téléphone via ntfy. Condition : ntfy doit être joignable depuis le VLAN 20 (règle à trancher) | Arrêt volontaire d'un service dans le lab | Arrêter un service, attendre l'alerte | Notification reçue | non testé |
-| S16 | Les logs du routeur et du pare-feu (refus inclus) arrivent sur Syslog (VLAN 40) | Refus volontaire | Provoquer un refus, puis lire Syslog ou Grafana | Le refus apparaît | non testé |
-| S17 | Une intrusion de test génère une alerte (Suricata, honeypot Cowrie) | Connexion de test dans le lab isolé | Connexion vers le honeypot depuis le lab | Alerte reçue | non testé |
-| S18 | Disponibilité : les services annoncés sont joignables | Tableau de bord | État des services en haut du tableau Grafana | Services annoncés à l'état joignable | non testé |
+| S14 | Supervision limitée au PC fixe (windows_exporter configuré sur 9100) et au serveur de services (Node Exporter), port 9100 | Cibles Prometheus | Page des cibles Prometheus ; test du port 9100 depuis les autres zones | Deux cibles « up » seulement ; 9100 non joignable depuis les zones 20, 30, 50 et 99 (la zone 10 est exclue : R6, l'admin atteint la chambre forte) | pas touché |
+| S15 | Les alertes arrivent sur le téléphone via ntfy. Condition : ntfy doit être joignable depuis le VLAN 20 (règle à trancher) | Arrêt volontaire d'un service dans le lab | Arrêter un service, attendre l'alerte | Notification reçue | pas touché |
+| S16 | Les logs du routeur et du pare-feu (refus inclus) arrivent sur Syslog (VLAN 40) | Refus volontaire | Provoquer un refus, puis lire Syslog ou Grafana | Le refus apparaît | pas touché |
+| S17 | Une intrusion de test génère une alerte (Suricata, honeypot Cowrie) | Connexion de test dans le lab isolé | Connexion vers le honeypot depuis le lab | Alerte reçue | pas touché |
+| S18 | Disponibilité : les services annoncés sont joignables | Tableau de bord | État des services en haut du tableau Grafana | Services annoncés à l'état joignable | pas touché |
 
 ### Sauvegarde
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| S19 | Sauvegarde Restic planifiée vers le disque dédié | Statut de la dernière sauvegarde | Grafana ; `restic snapshots` | Instantanés listés ; statut visible | non testé |
-| S20 | Restauration vérifiée : un fichier restauré est identique à l'original | Restauration d'un échantillon | Restauration dans un dossier de test, puis comparaison de hash | Hash identiques | non testé |
+| S19 | Sauvegarde Restic planifiée vers le disque dédié | Statut de la dernière sauvegarde | Grafana ; `restic snapshots` | Instantanés listés ; statut visible | pas touché |
+| S20 | Restauration vérifiée : un fichier restauré est identique à l'original | Restauration d'un échantillon | Restauration dans un dossier de test, puis comparaison de hash | Hash identiques | pas touché |
 
 ### Documentation
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| S21 | Plan d'adressage, règles de pare-feu et tests écrits, à jour | Présence des fichiers dans le dépôt | Lecture de `04-adressage.md`, `05-regles.md`, `06-tests.md` | Trois fichiers présents ; adressage figé, voir `04-adressage.md` | non testé |
-| S22 | Aucun secret réel dans le dépôt ou le vault | Relecture avant publication | Relecture manuelle avant chaque publication | Aucun mot de passe, clé ou IP privée réelle | non testé |
+| S21 | Plan d'adressage, règles de pare-feu et tests écrits, à jour | Présence des fichiers dans le dépôt | Lecture de `04-adressage.md`, `05-regles.md`, `06-tests.md` | Trois fichiers présents ; adressage validé, voir `04-adressage.md` | pas touché |
+| S22 | Aucun secret réel dans le dépôt ou le vault | Relecture avant publication | Relecture manuelle avant chaque publication | Aucun mot de passe, clé ou IP privée réelle | pas touché |
 
 ### Sortie réelle : S2 (historique, natif 1, avant décision 10)
 
-Statut : **partiel**. Le refus fonctionne ; la journalisation n'est pas disponible en maquette (V4) et reste à tester sur matériel.
+Statut : **en cours**. Le refus fonctionne ; la journalisation n'est pas disponible en maquette (V4) et reste à tester sur matériel.
 
 Deux séries de pings refusés ont été faites depuis le PC invité (VLAN 30, DHCP 10.0.30.100) : `ping 10.0.10.10` (première série) et `ping 10.0.10.1` (série capturée, `S2-ping-refuse.png`). Compteur remis à zéro après la première série (10.0.10.10), avant la série 10.0.10.1 : le compteur à 4 matches correspond à cette série, capturée (S2-ping-refuse.png et S2-access-lists.png).
 
@@ -174,11 +174,11 @@ deny ip any any
 
 Captures : [S2-ping-refuse](../captures/S2-ping-refuse.png) · [S2-access-lists](../captures/S2-access-lists.png)
 
-Conclusion : la règle de refus vers le bloc interne compte les 4 pings ; le refus final est présent ; la journalisation est non vérifiable en maquette (V4). Le statut reste « partiel » tant que la journalisation n'est pas testée sur matériel.
+Conclusion : la règle de refus vers le bloc interne compte les 4 pings ; le refus final est présent ; la journalisation est non vérifiable en maquette (V4). Le statut reste « en cours » tant que la journalisation n'est pas testée sur matériel.
 
 ### Sortie réelle : S3 (historique, natif 1, avant décision 10)
 
-Statut : **partiel**. Les réseaux internes sont refusés ; le point « Internet répond » n'est pas testable en maquette (pas de box ni de serveur côté extérieur).
+Statut : **en cours**. Les réseaux internes sont refusés ; le point « Internet répond » n'est pas testable en maquette (pas de box ni de serveur côté extérieur).
 
 Commandes tapées sur le PC invité (10.0.30.100, DHCP), chacune avec la même sortie :
 
@@ -215,17 +215,17 @@ deny ip any any
 
 Captures : [S3-ping-refuse](../captures/S3-ping-refuse.png) · [S3-access-lists](../captures/S3-access-lists.png)
 
-Conclusion : les trois réseaux internes sont refusés ; le compteur compte 12 = 3 pings × 4 paquets ; la vérification « Internet répond » est à faire sur matériel avec une box ; statut S3 partiel.
+Conclusion : les trois réseaux internes sont refusés ; le compteur compte 12 = 3 pings × 4 paquets ; la vérification « Internet répond » est à faire sur matériel avec une box ; statut S3 en cours.
 
 ### Captures : S9 (switch SW1, maquette, natif 1, avant la décision 10)
 
 Captures : [S9-switch-vlan-brief](../captures/S9-switch-vlan-brief.png) (`show vlan brief`) · [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png) (`show interfaces FastEthernet0/4 switchport`).
 
-Trunk : **historique**, pris avec le natif 1 (avant la décision 10). Le natif 999 est validé sur Fa0/1 depuis le 29/11 (voir « Sorties réelles après natif 999 »). Fa0/4 : configuration vérifiée (mode trunk administratif, VLAN 20, 30, 99 autorisés, capture [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png)), mais trunk opérationnel non testé (« Operational Mode: down ») tant que l'AP n'est pas branché ; non validé.
+Trunk : **historique**, pris avec le natif 1 (avant la décision 10). Le natif 999 est validé sur Fa0/1 depuis le 2026-11-29 (voir « Sorties réelles après natif 999 »). Fa0/4 : configuration vérifiée (mode trunk administratif, VLAN 20, 30, 99 autorisés, capture [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png)), mais trunk opérationnel pas touché (« Operational Mode: down ») tant que l'AP n'est pas branché ; non validé.
 
 Note : les captures vlan-brief et fa0-4 ci-dessus datent du natif 1. Elles sont conservées comme historique ; les preuves du natif 999 sont dans la section « Sorties réelles après natif 999 ».
 
-Recollage natif 999 : **fait le 29/11**, voir la section « Sorties réelles après natif 999 ». Reste à faire : Fa0/4 avec l'AP. Le ping du switch vers le routeur est bloqué par l'ACL du VLAN 99, c'est voulu (le test se fait depuis le PC admin).
+Recollage natif 999 : **fait le 2026-11-29**, voir la section « Sorties réelles après natif 999 ». Reste à faire : Fa0/4 avec l'AP. Le ping du switch vers le routeur est bloqué par l'ACL du VLAN 99, c'est voulu (le test se fait depuis le PC admin).
 
 Commande tapée sur le switch (natif 1, avant la décision 10) :
 
@@ -249,7 +249,7 @@ Port        Vlans in spanning tree forwarding state and not pruned
 Fa0/1       10,20,30,40,50,99
 ```
 
-## Sorties réelles après natif 999 (maquette, 29/11/2026)
+## Sorties réelles après natif 999 (maquette, 2026-11-29)
 
 Le switch et le routeur ont été recollés en natif 999 (configs du dépôt, commits `0fbabb5` et suivants). Le PC admin est sur Fa0/2 (VLAN 10), le PC salon sur Fa0/5 (VLAN 30).
 
@@ -300,7 +300,7 @@ Fa0/1       10,20,30,40,50,99
 
 Capture : [S9-switch-trunk-fa0-1-natif-999](../captures/S9-switch-trunk-fa0-1-natif-999.png). La sortie vide prise avant le routeur est conservée : [S9-switch-trunk-avant-routeur](../captures/S9-switch-trunk-avant-routeur.png).
 
-Statut : **partiel**. Fa0/1 est validé (trunk, natif 999, VLAN autorisés). Fa0/4 n'est pas testé : pas d'AP en maquette.
+Statut : **en cours**. Fa0/1 est validé (trunk, natif 999, VLAN autorisés). Fa0/4 n'est pas testé : pas d'AP en maquette.
 
 ### S8 : PC admin (VLAN 10)
 
@@ -325,7 +325,7 @@ Ping statistics for 10.0.99.2: Packets: Sent = 4, Received = 4, Lost = 0 (0% los
 Capture finale : [S8-pc-admin-ping-gestion](../captures/S8-pc-admin-ping-gestion.png).
 
 
-Statut : **partiel**. Routeur et gestion joignables depuis le VLAN 10. Le serveur de services n'existe pas encore en maquette.
+Statut : **en cours**. Routeur et gestion joignables depuis le VLAN 10. Le serveur de services n'existe pas encore en maquette.
 
 ### S2 et S3 : PC salon (VLAN 30)
 
@@ -355,7 +355,7 @@ deny ip any any
 
 Le compteur de 16 correspond aux 4 pings × 4 paquets. Capture : [S2-S3-access-lists-v30-natif-999](../captures/S2-S3-access-lists-v30-natif-999.png).
 
-Statut S2 : **partiel**, inchangé (journalisation non disponible en maquette). Statut S3 : **partiel**. Le refus vers les VLAN 10, 20, 40, 50 et 99 est vérifié après le recollage. Le refus vers le réseau de la maison est vérifié pour `192.168.0.0/16` : `ping 192.168.0.1` depuis le salon, compteur propre de 4 matches sur la ligne `deny` correspondante, les autres lignes à 0. « Internet répond » n'est pas testable en maquette.
+Statut S2 : **en cours**, inchangé (journalisation non disponible en maquette). Statut S3 : **en cours**. Le refus vers les VLAN 10, 20, 40, 50 et 99 est vérifié après le recollage. Le refus vers le réseau de la maison est vérifié pour `192.168.0.0/16` : `ping 192.168.0.1` depuis le salon, compteur propre de 4 matches sur la ligne `deny` correspondante, les autres lignes à 0. « Internet répond » n'est pas testable en maquette.
 
 Pings lancés précédemment vers `172.16.0.1` : refusés, mais les compteurs de ce test ne sont pas propres (8 matches sur 192.168 et 172.16, +4 sur le bloc 10.0.0.0/16). Un test propre sur `172.16.0.0/12` reste à faire pour fermer ce point.
 
@@ -383,7 +383,7 @@ Vérification de la config : `show running-config` affiche le bloc `Gi0/0.999` a
 
 Côté switch, `show interfaces trunk` (Fa0/1) confirme le trunk en natif 999, sans différence de natif. Le natif 999 est donc testé des deux côtés du lien Fa0/1 ↔ Gi0/0. Les captures `routeur-interfaces.png` et `routeur-acl-v30-config.png` datent de la mise en place, avant le natif 999.
 
-### Ports du switch : port-security et états (29/11/2026)
+### Ports du switch : port-security et états (2026-11-29)
 
 Commande tapée sur le switch : `show port-security`. Sortie :
 
@@ -415,7 +415,7 @@ Fa0/9 à Fa0/24, Gig0/1, Gig0/2   LIBRE   disabled   1
 
 Les ports libres sont désactivés, comme prévu. Capture : [S9-switch-interfaces-status](../captures/S9-switch-interfaces-status.png).
 
-### S3 : ping vers le VLAN 50 (29/11/2026)
+### S3 : ping vers le VLAN 50 (2026-11-29)
 
 Commande tapée sur le PC salon : `ping 10.0.50.1`. Sortie :
 
@@ -429,7 +429,7 @@ Capture : [S3-pc-salon-ping-refuse-vlan50](../captures/S3-pc-salon-ping-refuse-v
 
 ## 3. Dépendances et limites des tests
 
-- Les tests S3 à S10 dépendent du plan d'adressage (plan figé, voir `04-adressage.md`) et de la liste des services ouverts au salon (à trancher).
+- Les tests S3 à S10 dépendent du plan d'adressage (plan validé, voir `04-adressage.md`) et de la liste des services ouverts au salon (à trancher).
 - S1 et S10 : le double NAT de la box complique la vérification (voir `07-limites.md`).
 - S12 : le sniffer n'est pas branché ; capture limitée au lab pour l'instant.
 - S5, S6, S7 en maquette : les VLAN 50 et 99 n'ont pas de machine, il faudra en ajouter ; VLAN 40 : machine prévue sur Fa0/8, à brancher. Sur le matériel réel, le VLAN 50 a le port 7.

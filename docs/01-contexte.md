@@ -37,19 +37,19 @@ Les critères de validation de chaque objectif sont dans `06-tests.md`.
 
 | Service | Rôle | Zone | Retenu |
 |---|---|---|---|
-| VPN (WireGuard) | Accès à distance, seule entrée depuis l'extérieur | Vestibule (DMZ) | ✅ |
-| SSO / 2FA | Identité centralisée pour les autres services | Chambre forte | ✅ |
-| Gestionnaire de mots de passe (Vaultwarden) | Mots de passe, en local | Chambre forte | ✅ |
-| Sauvegardes chiffrées (Restic) | Copie des données critiques (objectif : copie testée) | Chambre forte | ✅ |
-| Partage de fichiers (Samba) | Dossiers partagés, droits par utilisateur | Zone admin (VLAN 10) | ✅ |
-| Streaming (Jellyfin) | Médias en local | Zone admin (VLAN 10) | ✅ |
-| DNS (Pi-hole) | Filtrage des domaines malveillants | Zone admin ou serveur | 🔁 |
-| DHCP | Adresses IP par zone | Routeur Sentinelle | ✅ |
-| Pare-feu / routage | Filtrage entrant et sortant | Routeur Sentinelle | ✅ |
-| Logs centralisés (Syslog) | Journaux, la « caméra » | Chambre forte | ✅ |
-| Détection (Suricata) | Alertes sur le trafic | À trancher (port de miroir SPAN à prévoir) | ✅ |
-| Supervision (Grafana, Prometheus, CrowdSec, ntfy) | État des machines, IP bannies (CrowdSec), alertes sur le téléphone (ntfy) | Chambre forte ou admin | ✅ |
-| Honeypot (Cowrie) | Leurre pour observer les attaques | Fausse chambre forte (vestibule) | ✅ |
-| Machine d'attaque (Kali) | Tests de défense | Zone admin | ✅ |
+| VPN (WireGuard) | Accès à distance, seule entrée depuis l'extérieur | Vestibule (DMZ) | validé |
+| SSO / 2FA | Identité centralisée pour les autres services | Chambre forte | validé |
+| Gestionnaire de mots de passe (Vaultwarden) | Mots de passe, en local | Chambre forte | validé |
+| Sauvegardes chiffrées (Restic) | Copie des données critiques (objectif : copie testée) | Chambre forte | validé |
+| Partage de fichiers (Samba) | Dossiers partagés, droits par utilisateur | Zone admin (VLAN 10) | validé |
+| Streaming (Jellyfin) | Médias en local | Zone admin (VLAN 10) | validé |
+| DNS (Pi-hole) | Filtrage des domaines malveillants | Zone admin ou serveur | à trancher |
+| DHCP | Adresses IP par zone | Routeur Sentinelle | validé |
+| Pare-feu / routage | Filtrage entrant et sortant | Routeur Sentinelle | validé |
+| Logs centralisés (Syslog) | Journaux, la « caméra » | Chambre forte | validé |
+| Détection (Suricata) | Alertes sur le trafic | À trancher (port de miroir SPAN à prévoir) | validé |
+| Supervision (Grafana, Prometheus, CrowdSec, ntfy) | État des machines, IP bannies (CrowdSec), alertes sur le téléphone (ntfy) | Chambre forte ou admin | validé |
+| Honeypot (Cowrie) | Leurre pour observer les attaques | Fausse chambre forte (vestibule) | validé |
+| Machine d'attaque (Kali) | Tests de défense | Zone admin | validé |
 
 **Règle par défaut** : les invités (salon, VLAN 30) n'ont qu'Internet. Tout autre service s'ouvre au cas par cas.

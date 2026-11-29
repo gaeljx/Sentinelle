@@ -19,7 +19,7 @@
 
 ## 4. Pi-hole : emplacement
 **Choix** : à trancher. Probablement sur le serveur de services, pas sur le routeur.
-**Statut** : 🔁 à revoir.
+**Statut** : à trancher.
 **Date** : 2026-11-07
 
 ## 5. Routeur et serveur de services séparés
@@ -34,7 +34,7 @@
 
 ## 7. Rôle du vieux PC et choix du serveur
 **Choix** : le vieux PC (8 Go) est probablement le serveur de services. Un mini PC (2 ports Ethernet, 16 Go) reste une option si le vieux PC est trop juste.
-**Statut** : 🔁 à confirmer quand les ports Ethernet et la RAM seront vérifiés.
+**Statut** : à trancher : à confirmer quand les ports Ethernet et la RAM seront vérifiés.
 **Date** : 2026-11-07
 
 ## 8. Plan d'adressage : décisions D1 à D4
@@ -58,5 +58,5 @@ Détail et conséquences dans `04-adressage.md`.
 ## 11. Adresse du Node Exporter
 **Choix** : 10.0.40.18, dans la chambre forte (VLAN 40), la première adresse libre après Suricata (10.0.40.17).
 **Pourquoi** : le serveur de services porte la supervision ; Prometheus (10.0.40.14) l'interroge sur le port 9100, dans le même VLAN, donc sans passage par le routeur.
-**Validé par** : l'utilisateur, le 29/11.
+**Validé par** : l'utilisateur, le 2026-11-29.
 **Date** : 2026-11-29

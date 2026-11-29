@@ -1,4 +1,4 @@
-# Exemple pédagogique, non testé sur matériel réel.
+# Exemple pédagogique, pas encore testé sur matériel réel.
 # MikroTik hEX (RB750Gr3), RouterOS 7. Plan : docs/04-adressage.md, règles : docs/05-regles.md
 # ether1 = WAN (vers la box, client DHCP). ether2 = trunk 802.1Q vers le switch (port 1).
 # Secrets = espaces réservés (CHANGE-ME) : à saisir sur l'équipement, jamais dans ce fichier.

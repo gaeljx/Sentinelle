@@ -1,10 +1,10 @@
 # 05 - Règles de pare-feu et de routage
 
-Statut : **conception, rien n'est configuré ni testé sur matériel réel ; maquette Packet Tracer partiellement testée, voir docs/06-tests.md**. Les règles ci-dessous décrivent l'intention. Dans la maquette Packet Tracer, les règles sont appliquées ; voir docs/06-tests.md. Sur matériel réel, rien n'est appliqué.
+Statut : **en cours, rien n'est configuré ni testé sur matériel réel ; maquette Packet Tracer en cours de test, voir docs/06-tests.md**. Les règles ci-dessous décrivent l'intention. Dans la maquette Packet Tracer, les règles sont appliquées ; voir docs/06-tests.md. Sur matériel réel, rien n'est appliqué.
 
 Liens : [Architecture](02-architecture.md) · [Décisions](03-decisions.md) · [Adressage](04-adressage.md) · [Tests](06-tests.md) · [Limites](07-limites.md)
 
-## 0. Correspondance zone, plage (plan figé, voir `04-adressage.md`)
+## 0. Correspondance zone, plage (plan validé, voir `04-adressage.md`)
 
 | Zone | VLAN | Plage | Passerelle | Adresses citées dans les règles |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ Liens : [Architecture](02-architecture.md) · [Décisions](03-decisions.md) · [
 | Vestibule (DMZ) | 50 | 10.0.50.0/24 | 10.0.50.1 | VPN WireGuard .10 (51820/UDP), honeypot .20 ; port 7 du switch (2 MAC) |
 | Maison | aucun | hors plan (non gérée) | box | adresse WAN du routeur reçue de la box, hors du bloc interne |
 
-Les règles R1 à R7 ci-dessous ne changent pas : les adresses du tableau ci-dessus s'y appliquent. Port VPN retenu : 51820/UDP (valeur proposée et retenue). Valeurs figées pour la maquette, à reporter après relevé de la box.
+Les règles R1 à R7 ci-dessous ne changent pas : les adresses du tableau ci-dessus s'y appliquent. Port VPN retenu : 51820/UDP (valeur proposée et retenue). Valeurs validées pour la maquette, à reporter après relevé de la box.
 
 **Règle de bloc** : Le bloc par défaut est 10.0.0.0/16. Si l'adresse de la box est dans 10.0.0.0/8, on choisit un autre bloc 10.y.0.0/16 qui ne contient pas l'adresse de la box (par exemple 10.77.0.0/16), on remplace 10.0 partout par 10.y, et on refait les listes de refus. Une seule règle, pas d'exception.
 
@@ -24,13 +24,13 @@ Les règles R1 à R7 ci-dessous ne changent pas : les adresses du tableau ci-des
 
 | # | Règle | Statut |
 |---|---|---|
-| R1 | **Deny by default** : tout flux non autorisé est bloqué et journalisé. | partiel (maquette : S2, S3 ; refus des VLAN 10, 20, 40, 50, 99 et de 192.168.0.0/16 vérifié après natif 999) |
-| R2 | **Invités (VLAN 30)** : Internet uniquement, donc aussi **aucun accès au réseau de la maison** (réseaux privés de la box : 192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8 hors du bloc interne). Le reste s'ouvre au cas par cas, documenté. | partiel (maquette : S2, S3 ; refus des VLAN 10, 20, 40, 50, 99 et de 192.168.0.0/16 vérifié après natif 999) |
-| R3 | **Entrée unique** : seul le port VPN est ouvert depuis Internet. La box redirige 51820/UDP vers l'adresse WAN du routeur Sentinelle ; le routeur redirige ensuite vers 10.0.50.10 (vestibule, VLAN 50). | non testé |
-| R4 | **Vestibule (VLAN 50)** : aucun accès vers les zones internes. | non testé |
-| R5 | **Gestion (VLAN 99)** : jamais accessible depuis le Wi-Fi, le salon (30) ou les postes (20). Accès depuis l'admin (VLAN 10) uniquement. | non testé |
-| R6 | **Chambre forte (VLAN 40)** : accessible depuis l'admin (VLAN 10) uniquement. | non testé |
-| R7 | **Maison (hors VLAN)** : réseau familial non géré par Sentinelle. Aucune route de la maison vers les VLAN Sentinelle. | non testé |
+| R1 | **Deny by default** : tout flux non autorisé est bloqué et journalisé. | en cours (maquette : S2, S3 ; refus des VLAN 10, 20, 40, 50, 99 et de 192.168.0.0/16 vérifié après natif 999) |
+| R2 | **Invités (VLAN 30)** : Internet uniquement, donc aussi **aucun accès au réseau de la maison** (réseaux privés de la box : 192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8 hors du bloc interne). Le reste s'ouvre au cas par cas, documenté. | en cours (maquette : S2, S3 ; refus des VLAN 10, 20, 40, 50, 99 et de 192.168.0.0/16 vérifié après natif 999) |
+| R3 | **Entrée unique** : seul le port VPN est ouvert depuis Internet. La box redirige 51820/UDP vers l'adresse WAN du routeur Sentinelle ; le routeur redirige ensuite vers 10.0.50.10 (vestibule, VLAN 50). | pas touché |
+| R4 | **Vestibule (VLAN 50)** : aucun accès vers les zones internes. | pas touché |
+| R5 | **Gestion (VLAN 99)** : jamais accessible depuis le Wi-Fi, le salon (30) ou les postes (20). Accès depuis l'admin (VLAN 10) uniquement. | pas touché |
+| R6 | **Chambre forte (VLAN 40)** : accessible depuis l'admin (VLAN 10) uniquement. | pas touché |
+| R7 | **Maison (hors VLAN)** : réseau familial non géré par Sentinelle. Aucune route de la maison vers les VLAN Sentinelle. | pas touché |
 
 ## 2. Zones
 
@@ -46,7 +46,7 @@ Les règles R1 à R7 ci-dessous ne changent pas : les adresses du tableau ci-des
 
 ## 3. Tableau source, destination, action, journalisation
 
-Légende : **autoriser** (prévu par les sources), **refuser** (prévu par les sources), **à trancher** (les sources ne disent rien), **CHOIX D'EXEMPLE** (valeur la plus sûre posée pour le test, à confirmer ou changer). Les ports sont à compléter ; plan d'adressage figé, voir `04-adressage.md`.
+Légende : **autoriser** (prévu par les sources), **refuser** (prévu par les sources), **à trancher** (les sources ne disent rien), **CHOIX D'EXEMPLE** (valeur la plus sûre posée pour le test, à confirmer ou changer). Les ports sont à compléter ; plan d'adressage validé, voir `04-adressage.md`.
 
 | # | Source | Destination | Action | Journalisation | Origine |
 |---|---|---|---|---|---|
@@ -88,7 +88,7 @@ La règle 22 est la dernière de la chaîne : refus avec journalisation (S2).
 
 ## 5. Ce qui reste à compléter
 
-- Plages figées (voir section 0) ; reste à compléter : adresses MAC des réservations, Pi-hole.
+- Plages validées (voir section 0) ; reste à compléter : adresses MAC des réservations, Pi-hole.
 - Liste des « services utiles » du VLAN 20 et des exceptions du VLAN 30.
 - Journalisation des flux autorisés (volume de logs, niveau).
 - Lignes marquées « à trancher » du tableau ci-dessus.

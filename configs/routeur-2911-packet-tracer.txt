@@ -13,7 +13,7 @@ no ip access-list standard MGMT-VTY
 no ip access-list standard NAT-INSIDE
 ! === FIN DU BLOC : coller ensuite le reste du fichier (déjà en mode configure terminal) ===
 !
-! Exemple pédagogique, non testé sur matériel réel.
+! Exemple pédagogique, pas encore testé sur matériel réel.
 ! Routeur Cisco 2911 (maquette Packet Tracer). Plan : docs/04-adressage.md, règles : docs/05-regles.md
 ! Gi0/0 = trunk 802.1Q vers le switch (port 1). Gi0/1 = WAN vers la box (client DHCP).
 ! Secrets = espaces réservés (CHANGE-ME).

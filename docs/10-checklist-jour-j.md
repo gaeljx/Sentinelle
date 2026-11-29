@@ -1,6 +1,6 @@
 # 10 - Checklist du jour du branchement
 
-Statut : **non appliquée**. À suivre dans l'ordre, case par case. Les valeurs de [Adressage](04-adressage.md) sont figées pour la maquette ; ce jour sert à les confronter au réseau réel.
+Statut : **pas touché**. À suivre dans l'ordre, case par case. Les valeurs de [Adressage](04-adressage.md) sont validées pour la maquette ; ce jour sert à les confronter au réseau réel.
 
 Liens : [Adressage](04-adressage.md) · [Règles](05-regles.md) · [Tests](06-tests.md) · [Limites](07-limites.md) · [Exemples de configuration](../configs/README.md)
 
@@ -26,7 +26,7 @@ Liens : [Adressage](04-adressage.md) · [Règles](05-regles.md) · [Tests](06-te
 - [ ] Choix d'exemple posés dans `05-regles.md` pour les règles 7, 8, 11, 16, 17 et 18 (CHOIX D'EXEMPLE) : à confirmer ou changer. Restent à trancher : Pi-hole et DNS par zone, services ouverts aux invités (salon). Samba et Jellyfin sont figés (D1, D4).
 - [ ] Critères S1 à S22 relus et validés par l'utilisateur (conserver, modifier ou supprimer), avec les modifications reportées dans `06-tests.md`.
 - [ ] Sniffer : noté comme non branché (limite L3, `07-limites.md`) ; les tests S12 et S17 se limitent au lab isolé jusque-là.
-- [ ] Maquette Packet Tracer (routeur 2911, switch 2960) : configs appliquées, tests partiels (S2, S3, S6, S7, S8, S9), voir 06-tests.md. Non cochée : S5 et S7 complets, Fa0/4 avec l'AP (voir L9).
+- [ ] Maquette Packet Tracer (routeur 2911, switch 2960) : configs appliquées, tests en cours (S2, S3, S6, S7, S8, S9), voir 06-tests.md. Non cochée : S5 et S7 complets, Fa0/4 avec l'AP (voir L9).
 
 ## 1. Avant de toucher au câblage
 
@@ -99,7 +99,7 @@ Pour chaque test : lancer, copier la **sortie réelle** dans `06-tests.md`, puis
 ## 6. Consigner et conclure
 
 - [ ] Coller chaque sortie réelle dans `06-tests.md` (commande tapée et résultat).
-- [ ] Remplacer « non testé » par « réussi », « partiel » ou « échec » uniquement pour les tests réellement exécutés.
+- [ ] Remplacer « pas touché » par « réussi », « en cours » ou « échec » uniquement pour les tests réellement exécutés.
 - [ ] Reporter les valeurs réelles retenues (relevé de la box) dans `04-adressage.md`, sans publier l'adresse de la box.
 - [ ] Mettre à jour `05-regles.md` pour les lignes « à trancher » décidées.
 - [ ] Sauvegarder les configurations finales **hors dépôt** (elles contiennent des secrets).

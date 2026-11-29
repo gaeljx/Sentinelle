@@ -1,4 +1,4 @@
-! Exemple pédagogique, non testé sur matériel réel.
+! Exemple pédagogique, pas encore testé sur matériel réel.
 ! Switch Cisco 2960 (maquette Packet Tracer). Plan : docs/04-adressage.md
 ! La maquette est un 2960 à 24 ports (+ 2 Gigabit) ; le matériel réel a 8 ports : seuls les ports 1 à 8 existent, les ports 9 à 24 sont propres à la maquette.
 ! Port n du plan = FastEthernet0/n. Secrets = espaces réservés (CHANGE-ME).

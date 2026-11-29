@@ -29,8 +29,8 @@ Maquette Packet Tracer : elle montre la structure (frontière, zones, flux). Ell
 | Admin | 10 | Administration | PC fixe, Kali, Samba, Jellyfin (sur le PC fixe) |
 | Postes | 20 | Usage quotidien | PC portable, téléphone |
 | Salon (invités gérés) | 30 | Invités, accès accordé par toi, surveillé | Appareils invités |
-| Vestibule (DMZ) | 50 (figé) | Services exposés | VPN, honeypot |
-| Chambre forte | 40 (figé) | Données et services critiques | SSO, Vaultwarden, Restic, Syslog, Grafana |
+| Vestibule (DMZ) | 50 (validé) | Services exposés | VPN, honeypot |
+| Chambre forte | 40 (validé) | Données et services critiques | SSO, Vaultwarden, Restic, Syslog, Grafana |
 | Gestion | 99 | Administration des équipements | Routeur, switch, point d'accès |
 | Maison (hors Sentinelle) | aucun | Réseau familial, non géré | Appareils de la famille |
 
@@ -38,13 +38,13 @@ Maquette Packet Tracer : elle montre la structure (frontière, zones, flux). Ell
 
 | Équipement | Rôle | Retenu | État |
 |---|---|---|---|
-| Box internet | Liaison Internet, mode routeur (double NAT), bridge envisagé plus tard | ✅ | en place |
-| Routeur Sentinelle | Pare-feu, frontière, VLAN | ✅ | à acheter |
-| Switch manageable 8 ports | VLAN, trunk, SSH ; modèle à choisir | ✅ | à acheter |
-| Point d'accès TP-Link EAP225 | Wi-Fi : SSID postes (VLAN 20) et salon (VLAN 30), gestion en VLAN 99 | ✅ | à acheter |
-| Hôte du VLAN 50 | VPN et honeypot ; à choisir (VM ou petit PC) | 🔁 | à trancher |
-| PC fixe (16 Go) | Zone admin, VM, Samba et Jellyfin | ✅ | en place |
-| Vieux PC (8 Go) | Rôle à définir | 🔁 | à trancher |
+| Box internet | Liaison Internet, mode routeur (double NAT), bridge envisagé plus tard | validé | validé |
+| Routeur Sentinelle | Pare-feu, frontière, VLAN | validé | pas touché |
+| Switch manageable 8 ports | VLAN, trunk, SSH ; modèle à choisir | validé | pas touché |
+| Point d'accès TP-Link EAP225 | Wi-Fi : SSID postes (VLAN 20) et salon (VLAN 30), gestion en VLAN 99 | validé | pas touché |
+| Hôte du VLAN 50 | VPN et honeypot ; à choisir (VM ou petit PC) | à trancher | à trancher |
+| PC fixe (16 Go) | Zone admin, VM, Samba et Jellyfin | validé | validé |
+| Vieux PC (8 Go) | Rôle à définir | à trancher | à trancher |
 
 Miroir pour Suricata : à trancher (port de miroir SPAN à prévoir ; les 8 ports du switch sont déjà tous attribués).
 
