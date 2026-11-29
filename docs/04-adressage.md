@@ -1,6 +1,6 @@
 # Plan d'adressage
 
-Statut : **plan validé pour la maquette et les exemples (décision de l'utilisateur, 2026-11-28). Valeurs réelles à reporter après relevé de la box.** Rien n'est configuré ni testé sur matériel. L'adresse réelle de la box est inconnue (à relever avec `ipconfig`) : le plan doit être confronté à cette adresse avant toute configuration réelle. Les mentions « à trancher » plus bas sont conservées pour mémoire : les valeurs sont validées pour la maquette, pas encore confirmées sur le réseau réel.
+Statut : **plan validé pour la maquette et les exemples (décision de l'utilisateur, 2026-11-28). Valeurs réelles à reporter après relevé de la box.** Rien n'est configuré ni testé sur matériel. L'adresse réelle de la box est inconnue (à relever avec `ipconfig`) : le plan doit être confronté à cette adresse avant toute configuration réelle. Les valeurs validées ici ne sont pas encore confirmées sur le réseau réel : c'est le rôle de la checklist. Les points « à trancher » sont ceux qui ne sont pas encore décidés (ntfy, CrowdSec, Suricata, Pi-hole, ports associés).
 
 Liens : [Architecture](02-architecture.md) · [Décisions](03-decisions.md) · [Règles](05-regles.md) · [Limites](07-limites.md) · [Exemples de configuration](../configs/README.md) · [Checklist du jour J](10-checklist-jour-j.md)
 
@@ -33,13 +33,13 @@ Les propositions sont gardées : elles deviennent les décisions pour la maquett
 
 ### Plage retenue
 
-Bloc **10.0.0.0/16** pour tout Sentinelle (à trancher). Une zone = un /24, dont le **3e octet est le numéro du VLAN** : VLAN 20 donne 10.0.20.0/24. Les box utilisent en général 192.168.x.x, parfois 10.x.x.x.
+Bloc **10.0.0.0/16** pour tout Sentinelle (validé). Une zone = un /24, dont le **3e octet est le numéro du VLAN** : VLAN 20 donne 10.0.20.0/24. Les box utilisent en général 192.168.x.x, parfois 10.x.x.x.
 
 **Règle de bloc** : Le bloc par défaut est 10.0.0.0/16. Si l'adresse de la box est dans 10.0.0.0/8, on choisit un autre bloc 10.y.0.0/16 qui ne contient pas l'adresse de la box (par exemple 10.77.0.0/16), on remplace 10.0 partout par 10.y, et on refait les listes de refus. Une seule règle, pas d'exception.
 
 ### Plages par zone
 
-| Zone | VLAN | Plage (à trancher) | Passerelle (à trancher) | Attribution |
+| Zone | VLAN | Plage | Passerelle | Attribution |
 |---|---|---|---|---|
 | Gestion (équipements réseau) | 99 | 10.0.99.0/24 | 10.0.99.1 (routeur) | Fixe |
 | Admin | 10 | 10.0.10.0/24 | 10.0.10.1 | DHCP + réservation (Kali) ; adresses fixes pour le PC fixe, Samba et Jellyfin |
@@ -50,7 +50,7 @@ Bloc **10.0.0.0/16** pour tout Sentinelle (à trancher). Une zone = un /24, dont
 
 Côté WAN, le routeur Sentinelle reçoit son adresse de la box (client DHCP) : cette adresse dépend du réseau de la box, **inconnue à ce jour**. Elle n'appartient pas au bloc 10.0.0.0/16.
 
-### Découpage interne de chaque plage (à trancher)
+### Découpage interne de chaque plage (validé)
 
 | VLAN | Passerelle | Fixes (infrastructure, services) | Réservations DHCP | Pool DHCP dynamique |
 |---|---|---|---|---|
@@ -65,15 +65,15 @@ Les plages .50 à .99 et .200 à .254 restent libres pour l'extension. Aucun DHC
 
 ### Adresses fixes par service
 
-| Service | Zone | Adresse (à trancher) | Port |
+| Service | Zone | Adresse | Port |
 |---|---|---|---|
 | VPN (WireGuard) | Vestibule | 10.0.50.10 | 51820/UDP (port par défaut WireGuard, retenu) |
-| SSO / 2FA | Chambre forte | 10.0.40.10 | 443/TCP (à trancher) |
-| Vaultwarden | Chambre forte | 10.0.40.11 | 443/TCP (à trancher) |
-| Restic (sauvegardes) | Chambre forte | 10.0.40.12 | 8000/TCP (serveur REST Restic, à trancher) |
-| Syslog | Chambre forte | 10.0.40.13 | 514/UDP (à trancher) |
+| SSO / 2FA | Chambre forte | 10.0.40.10 | 443/TCP |
+| Vaultwarden | Chambre forte | 10.0.40.11 | 443/TCP |
+| Restic (sauvegardes) | Chambre forte | 10.0.40.12 | 8000/TCP (serveur REST Restic) |
+| Syslog | Chambre forte | 10.0.40.13 | 514/UDP |
 | Node Exporter (serveur de services) | Chambre forte | 10.0.40.18 (validé) | 9100/TCP (cible Prometheus, R20) |
-| Grafana / Prometheus | Chambre forte | 10.0.40.14 | 3000/TCP (Grafana) et 9090/TCP (Prometheus), à trancher |
+| Grafana / Prometheus | Chambre forte | 10.0.40.14 | 3000/TCP (Grafana) et 9090/TCP (Prometheus) |
 | ntfy (alertes) | Chambre forte (à trancher) | 10.0.40.15 (à trancher) | port à trancher (ntfy doit être joignable depuis les clients d'alerte : règle à trancher) |
 | CrowdSec | Chambre forte (à trancher) | 10.0.40.16 (à trancher) | port à trancher |
 | Suricata | Chambre forte, si le serveur de services porte le miroir (à trancher) | 10.0.40.17 (à trancher) | sans port (écoute du miroir SPAN) |
@@ -82,7 +82,7 @@ Les plages .50 à .99 et .200 à .254 restent libres pour l'extension. Aucun DHC
 | Jellyfin | PC fixe, zone admin (VLAN 10, décisions D8.1 et D8.4), adresse fixe | 10.0.10.21 | 8096 |
 | Honeypot (Cowrie) | Vestibule | 10.0.50.20 | 2222 |
 
-Notes (à trancher) :
+Notes :
 - Si le serveur de services est un seul PC, il porte plusieurs adresses (une par service) : la règle « une adresse par service » est respectée au prix d'alias réseau à configurer. Grafana et Prometheus partagent une ligne et une adresse, avec deux ports.
 - windows_exporter (PC fixe, configuré sur le port 9100, voir `09-supervision.md`) utilise l'adresse du PC fixe. Node Exporter (serveur de services, port 9100) a l'adresse 10.0.40.18, validée le 2026-11-29.
 - Note historique : l'alternative écartée (D8.1) était la zone postes, avec 10.0.20.20 et 10.0.20.21 en réservations DHCP.
