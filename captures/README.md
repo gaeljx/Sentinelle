@@ -30,5 +30,6 @@ Captures de la maquette Packet Tracer. Une capture par test, prise au moment du 
 | `S2-S3-access-lists-v30-natif-999.png` | compteurs de `ACL-V30-IN` : 16 match(es) sur le bloc 10.0.0.0/16 | S2, S3 (natif 999) |
 | `routeur-interfaces-natif-999.png` | `show ip interface brief` : Gi0/0.999 up/up | S9 (routeur, natif 999) |
 | `routeur-running-config-gi0-0-999.png` | `show running-config` : bloc `Gi0/0.999`, native 999, sans adresse | S9 (routeur, natif 999) |
+| `S3-access-lists-maison-propre.png` | `show access-lists ACL-V30-IN` après remise à zéro : 4 matches sur 192.168.0.0/16, autres lignes à 0 | S3 (maison, propre) |
 
 Le trunk de Fa0/4 avec l'AP reste à valider.
