@@ -23,7 +23,7 @@ Les principes de la section 1 ne changent pas : les adresses du tableau ci-dessu
 ## 1. Principes
 
 | Principe | Statut |
-|---|---|---|
+|---|---|
 | **Deny by default** : tout flux non autorisé est bloqué et journalisé. | en cours (maquette : T2, T3 ; refus des VLAN 10, 20, 40, 50, 99 et de 192.168.0.0/16 vérifié après natif 999) |
 | **Invités (VLAN 30)** : Internet uniquement, donc aussi **aucun accès au réseau de la maison** (réseaux privés de la box : 192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8 hors du bloc interne). Le reste s'ouvre au cas par cas, documenté. | en cours (maquette : T2, T3 ; refus des VLAN 10, 20, 40, 50, 99 et de 192.168.0.0/16 vérifié après natif 999) |
 | **Entrée unique** : seul le port VPN est ouvert depuis Internet. La box redirige 51820/UDP vers l'adresse WAN du routeur Sentinelle ; le routeur redirige ensuite vers 10.0.50.10 (vestibule, VLAN 50). | pas touché |
