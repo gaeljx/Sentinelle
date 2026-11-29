@@ -221,11 +221,11 @@ Conclusion : les trois réseaux internes sont refusés ; le compteur compte 12 =
 
 Captures : [S9-switch-vlan-brief](../captures/S9-switch-vlan-brief.png) (`show vlan brief`) · [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png) (`show interfaces FastEthernet0/4 switchport`).
 
-Trunk : capture à refaire après recollage (natif 999) ; la capture prise avec le natif 1 a été supprimée, seule la sortie historique ci-dessous est conservée : **validé avec le natif 1 (avant la décision 10) ; natif 999 configuré, à retester après recollage**. Fa0/4 : configuration vérifiée (mode trunk administratif, VLAN 20, 30, 99 autorisés, capture [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png)), mais trunk opérationnel non testé (« Operational Mode: down ») tant que l'AP n'est pas branché ; non validé.
+Trunk : **historique**, pris avec le natif 1 (avant la décision 10). Le natif 999 est validé sur Fa0/1 depuis le 29/11 (voir « Sorties réelles après natif 999 »). Fa0/4 : configuration vérifiée (mode trunk administratif, VLAN 20, 30, 99 autorisés, capture [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png)), mais trunk opérationnel non testé (« Operational Mode: down ») tant que l'AP n'est pas branché ; non validé.
 
-Note : le VLAN natif a changé (999, décision 10) : les captures S9 et le trunk sont à reprendre après recollage. Les captures vlan-brief et fa0-4 (natif 1, avant la décision 10) sont conservées ; la capture trunk est supprimée.
+Note : les captures vlan-brief et fa0-4 ci-dessus datent du natif 1. Elles sont conservées comme historique ; les preuves du natif 999 sont dans la section « Sorties réelles après natif 999 ».
 
-Recollage natif 999 : **fait le 29/11**, voir la section « Sorties réelles après natif 999 ». Restent à faire : Fa0/4 avec l'AP ; le ping du switch vers le routeur est bloqué par l'ACL du VLAN 99, c'est voulu (le test se fait depuis le PC admin).
+Recollage natif 999 : **fait le 29/11**, voir la section « Sorties réelles après natif 999 ». Reste à faire : Fa0/4 avec l'AP. Le ping du switch vers le routeur est bloqué par l'ACL du VLAN 99, c'est voulu (le test se fait depuis le PC admin).
 
 Commande tapée sur le switch (natif 1, avant la décision 10) :
 
