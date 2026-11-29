@@ -316,7 +316,6 @@ ping 10.0.99.2   : 4 réponses, Lost = 0 (0% loss)
 
 Capture finale : [S8-pc-admin-ping-gestion](../captures/S8-pc-admin-ping-gestion.png).
 
-Premier essai : `ping 10.0.99.2` a perdu les deux premières requêtes (50 % de perte), le temps que le routeur résolve l'adresse du switch en ARP. Le second essai est à 0 %. Capture : [S8-pc-admin-ping-premier-essai](../captures/S8-pc-admin-ping-premier-essai.png).
 
 Statut : **partiel**. Routeur et gestion joignables depuis le VLAN 10. Le serveur de services n'existe pas encore en maquette.
 
@@ -433,6 +432,6 @@ Capture : [S3-pc-salon-ping-refuse-vlan50](../captures/S3-pc-salon-ping-refuse-v
 
 - PC en VLAN 50 : à ajouter (Fa0/7), les règles du vestibule (S5) ne se vérifient pas sans lui.
 - Serveur en VLAN 40 : machine prévue sur Fa0/8, à brancher ; la chambre forte (S7, S14, S16) ne se vérifie pas sans elle.
-- Serveur côté Internet et box : absents du fichier de maquette ; S1 et la sortie Internet ne se vérifient pas en maquette.
+- Serveur côté Internet et box : hors maquette, volontairement (partie maison, hors Sentinelle) ; S1 et la sortie Internet ne se vérifient pas en maquette.
 - Point d'accès EAP225 : non testable en Packet Tracer (menus et multi-SSID propres au matériel).
 - Wi-Fi VLAN : pas de test des SSID vers VLAN 20 et 30 (limite L2 de `07-limites.md`).

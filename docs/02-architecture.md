@@ -8,7 +8,7 @@
 
 Maquette Packet Tracer : elle montre la structure (frontière, zones, flux). Elle ne montre ni la configuration des VLAN ni les règles, qui sont dans les autres fichiers.
 
-> La box réelle n'est pas dans le fichier de maquette actuel (pas de HomeRouter dans `maquette-sentinelle.pkt`) : l'image ci-dessus est à revérifier. Le routeur 2911 représente le routeur Sentinelle, frontière de la zone.
+> La partie maison (box et zone familiale) n'est pas dans la maquette : elle est hors Sentinelle, volontairement. L'image ci-dessus montre l'ensemble. Le routeur 2911 représente le routeur Sentinelle, frontière de la zone.
 
 ## Flux principaux
 
