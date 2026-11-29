@@ -71,7 +71,7 @@ IP address       Client-ID/              Lease expiration        Type
 |---|---|---|---|---|---|
 | S1 | Une seule entrée depuis Internet : le port VPN (WireGuard). La box redirige 51820/UDP vers l'adresse WAN du routeur ; le routeur redirige vers 10.0.50.10 | Lecture des redirections de la box ; vérification depuis une source extérieure, sur sa propre IP seulement ; lecture de la redirection du routeur | Page de redirections de la box (lecture) ; sur le routeur : `show ip nat translations` (2911) ou `/ip firewall nat print` (RouterOS) ; test depuis l'extérieur vers sa propre IP seulement, jamais vers une IP tierce | Une seule redirection sur la box ; une seule traduction statique 51820/UDP vers 10.0.50.10 sur le routeur ; aucun autre port ouvert | non testé (maquette : redirection NAT non posée, commentée dans la config ; S1 testable seulement sur matériel) |
 | S2 | Deny by default : tout flux non autorisé est bloqué et journalisé | Dernière règle de refus avec journalisation | Lecture de la config du pare-feu ; refus volontaire depuis une zone du lab, puis lecture des logs | Règle de refus finale présente ; le refus apparaît dans les logs | partiel (journalisation non disponible en maquette, V4 ; voir sortie réelle ci-dessous) |
-| S3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | partiel (refus vers 10.0.10.1, 10.0.20.1, 10.0.40.1 et 10.0.99.1 vérifié après natif 999 le 29/11 ; 10.0.50.1 non refait ; « Internet répond » non testable en maquette : pas de box ni de serveur extérieur ; voir sorties réelles ci-dessous) |
+| S3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | partiel (refus vers 10.0.10.1, 10.0.20.1, 10.0.40.1, 10.0.50.1 et 10.0.99.1 vérifié après natif 999 le 29/11 ; réseau de la maison non testé ; « Internet répond » non testable en maquette : pas de box ni de serveur extérieur ; voir sorties réelles ci-dessous) |
 | S4 | Les postes (VLAN 20) n'atteignent que les services utiles ; la liste est vide par défaut (règle 9, à trancher) | Test depuis le portable | Ping et connexion vers VLAN 10, 40, 99 ; connexion aux services listés (aucun tant que la liste est vide) | Aucun service joignable tant que la liste n'est pas remplie ; VLAN 10, 40, 99 refusés | non testé |
 
 ### Isolation et accès
@@ -82,7 +82,7 @@ IP address       Client-ID/              Lease expiration        Type
 | S6 | Le VLAN 99 n'est jamais accessible depuis le Wi-Fi, le salon ou les postes | Depuis VLAN 20 et 30, puis depuis VLAN 10 | SSH, Winbox et web vers le routeur et le switch | Échec depuis 20 et 30 ; réussite depuis VLAN 10 seulement | partiel (ping seulement, pas SSH ni Winbox ni web : depuis 30, `ping 10.0.99.1` refusé ; depuis 10, `ping 10.0.99.1` et `10.0.99.2` réussis, voir section « Sorties réelles après natif 999 ») |
 | S7 | Chambre forte (VLAN 40) accessible depuis l'admin uniquement | Depuis VLAN 10, puis 20, 30, 50 | Connexion aux services de la chambre forte | Joignable depuis 10 ; refus depuis 20, 30, 50 | partiel (refus depuis 30 vérifié : `ping 10.0.40.1` refusé ; joignable depuis 10 non testé, pas de service sur la chambre forte) |
 | S8 | Admin (VLAN 10) atteint le routeur et le serveur de services | Depuis le PC fixe | Ping et connexion de service | Réussite | partiel (routeur joignable depuis 10 : `ping 10.0.10.1` réussi ; gestion joignable depuis 10 : `ping 10.0.99.1` et `10.0.99.2` réussis ; serveur de services absent de la maquette) |
-| S9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 2 access VLAN 10, 2 adresses MAC maximum ; port 3 access VLAN 20 ; port 4 trunk (VLAN 20, 30 et 99) ; ports 5 et 6 access VLAN 30 ; port 7 access VLAN 50 (2 adresses MAC maximum) ; port 8 access VLAN 40 ; côté point d'accès : VLAN 99 en trunk, gestion 10.0.99.3 ; ports libres de la maquette désactivés (le switch réel de 8 ports n'en a pas) ; natif 999 sur Fa0/1 et Fa0/4 | partiel (maquette, natif 999 : VLAN et trunk Fa0/1 vérifiés le 29/11, voir section « Sorties réelles après natif 999 » ; Fa0/4 non validé, AP absent ; port-security et ports 9-24 non vérifiés) |
+| S9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 2 access VLAN 10, 2 adresses MAC maximum ; port 3 access VLAN 20 ; port 4 trunk (VLAN 20, 30 et 99) ; ports 5 et 6 access VLAN 30 ; port 7 access VLAN 50 (2 adresses MAC maximum) ; port 8 access VLAN 40 ; côté point d'accès : VLAN 99 en trunk, gestion 10.0.99.3 ; ports libres de la maquette désactivés (le switch réel de 8 ports n'en a pas) ; natif 999 sur Fa0/1 et Fa0/4 | partiel (maquette, natif 999 : VLAN et trunk Fa0/1 vérifiés le 29/11 ; port-security et ports 9-24 vérifiés le 29/11 ; Fa0/4 non validé, AP absent) |
 | S10 | La maison (hors VLAN) n'a aucune route vers les VLAN Sentinelle | Depuis le réseau familial, dans le lab si possible | Tentative de joindre chaque zone | Aucune zone joignable ; seul le port VPN est visible | non testé |
 
 ### Identité, confidentialité et intégrité
@@ -348,7 +348,7 @@ deny ip any any
 
 Le compteur de 16 correspond aux 4 pings × 4 paquets. Capture : [S2-S3-access-lists-v30-natif-999](../captures/S2-S3-access-lists-v30-natif-999.png).
 
-Statut S2 : **partiel**, inchangé (journalisation non disponible en maquette). Statut S3 : **partiel**. Le refus vers 10.0.10.1, 10.0.20.1, 10.0.40.1 et 10.0.99.1 est vérifié. Le test vers 10.0.50.1 n'a pas été refait après le recollage. « Internet répond » n'est pas testable en maquette.
+Statut S2 : **partiel**, inchangé (journalisation non disponible en maquette). Statut S3 : **partiel**. Le refus vers les VLAN 10, 20, 40, 50 et 99 est vérifié après le recollage. Le refus vers le réseau de la maison (par exemple `192.168.0.1`) n'est pas encore testé. « Internet répond » n'est pas testable en maquette.
 
 ### Routeur après recollage : natif 999 sur Gi0/0.999
 
@@ -371,6 +371,50 @@ Capture : [routeur-interfaces-natif-999](../captures/routeur-interfaces-natif-99
 Vérification de la config : `show running-config` affiche le bloc `Gi0/0.999` avec `encapsulation dot1Q 999 native` et `no ip address`. Capture : [routeur-running-config-gi0-0-999](../captures/routeur-running-config-gi0-0-999.png).
 
 Côté switch, `show interfaces trunk` (Fa0/1) confirme le trunk en natif 999, sans différence de natif. Le natif 999 est donc testé des deux côtés du lien Fa0/1 ↔ Gi0/0. Les captures `routeur-interfaces.png` et `routeur-acl-v30-config.png` datent de la mise en place, avant le natif 999.
+
+### Ports du switch : port-security et états (29/11/2026)
+
+Commande tapée sur le switch : `show port-security`. Sortie :
+
+```
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+Fa0/2        2              1            0                  Restrict
+Fa0/3        1              0            0                  Restrict
+Fa0/5        1              1            0                  Restrict
+Fa0/6        1              0            0                  Restrict
+Fa0/7        2              0            0                  Restrict
+Fa0/8        1              0            0                  Restrict
+```
+
+Les limites correspondent à la config : 2 adresses sur les ports 2 et 7, 1 sur les autres. Capture : [S9-switch-port-security](../captures/S9-switch-port-security.png).
+
+Commande tapée : `show interfaces status`. Sortie (extrait) :
+
+```
+Fa0/1    TRUNK-ROUTEUR      connected     trunk
+Fa0/2    PC-FIXE-ADMIN      connected     10
+Fa0/3    POSTE-FILAIRE      notconnect    20
+Fa0/4    TRUNK-POINT-ACCES  notconnect    trunk
+Fa0/5    SALON              connected     30
+Fa0/6    SALON              notconnect    30
+Fa0/7    VESTIBULE-DMZ      notconnect    50
+Fa0/8    CHAMBRE-FORTE      notconnect    40
+Fa0/9 à Fa0/24, Gig0/1, Gig0/2   LIBRE   disabled   1
+```
+
+Les ports libres sont désactivés, comme prévu. Capture : [S9-switch-interfaces-status](../captures/S9-switch-interfaces-status.png).
+
+### S3 : ping vers le VLAN 50 (29/11/2026)
+
+Commande tapée sur le PC salon : `ping 10.0.50.1`. Sortie :
+
+```
+Reply from 10.0.30.1: Destination host unreachable.   (x4)
+
+Packets: Sent = 4, Received = 0, Lost = 4 (100% loss)
+```
+
+Capture : [S3-pc-salon-ping-refuse-vlan50](../captures/S3-pc-salon-ping-refuse-vlan50.png).
 
 ## 3. Dépendances et limites des tests
 
