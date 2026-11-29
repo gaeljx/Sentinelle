@@ -71,7 +71,7 @@ IP address       Client-ID/              Lease expiration        Type
 |---|---|---|---|---|---|
 | S1 | Une seule entrée depuis Internet : le port VPN (WireGuard). La box redirige 51820/UDP vers l'adresse WAN du routeur ; le routeur redirige vers 10.0.50.10 | Lecture des redirections de la box ; vérification depuis une source extérieure, sur sa propre IP seulement ; lecture de la redirection du routeur | Page de redirections de la box (lecture) ; sur le routeur : `show ip nat translations` (2911) ou `/ip firewall nat print` (RouterOS) ; test depuis l'extérieur vers sa propre IP seulement, jamais vers une IP tierce | Une seule redirection sur la box ; une seule traduction statique 51820/UDP vers 10.0.50.10 sur le routeur ; aucun autre port ouvert | non testé (maquette : redirection NAT non posée, commentée dans la config ; S1 testable seulement sur matériel) |
 | S2 | Deny by default : tout flux non autorisé est bloqué et journalisé | Dernière règle de refus avec journalisation | Lecture de la config du pare-feu ; refus volontaire depuis une zone du lab, puis lecture des logs | Règle de refus finale présente ; le refus apparaît dans les logs | partiel (journalisation non disponible en maquette, V4 ; voir sortie réelle ci-dessous) |
-| S3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | partiel (refus vers 10.0.10.1, 10.0.20.1, 10.0.40.1, 10.0.50.1 et 10.0.99.1 vérifié après natif 999 le 29/11 ; réseau de la maison non testé ; « Internet répond » non testable en maquette : pas de box ni de serveur extérieur ; voir sorties réelles ci-dessous) |
+| S3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | partiel (refus vers 10.0.10.1, 10.0.20.1, 10.0.40.1, 10.0.50.1 et 10.0.99.1 vérifié après natif 999 le 29/11 ; réseau de la maison (192.168.0.0/16) refusé, compteur propre de 4 matches (test du 29/11) ; « Internet répond » non testable en maquette : pas de box ni de serveur extérieur ; voir sorties réelles ci-dessous) |
 | S4 | Les postes (VLAN 20) n'atteignent que les services utiles ; la liste est vide par défaut (règle 9, à trancher) | Test depuis le portable | Ping et connexion vers VLAN 10, 40, 99 ; connexion aux services listés (aucun tant que la liste est vide) | Aucun service joignable tant que la liste n'est pas remplie ; VLAN 10, 40, 99 refusés | non testé |
 
 ### Isolation et accès
@@ -348,7 +348,11 @@ deny ip any any
 
 Le compteur de 16 correspond aux 4 pings × 4 paquets. Capture : [S2-S3-access-lists-v30-natif-999](../captures/S2-S3-access-lists-v30-natif-999.png).
 
-Statut S2 : **partiel**, inchangé (journalisation non disponible en maquette). Statut S3 : **partiel**. Le refus vers les VLAN 10, 20, 40, 50 et 99 est vérifié après le recollage. Le refus vers le réseau de la maison (par exemple `192.168.0.1`) n'est pas encore testé. « Internet répond » n'est pas testable en maquette.
+Statut S2 : **partiel**, inchangé (journalisation non disponible en maquette). Statut S3 : **partiel**. Le refus vers les VLAN 10, 20, 40, 50 et 99 est vérifié après le recollage. Le refus vers le réseau de la maison est vérifié pour `192.168.0.0/16` : `ping 192.168.0.1` depuis le salon, compteur propre de 4 matches sur la ligne `deny` correspondante, les autres lignes à 0. « Internet répond » n'est pas testable en maquette.
+
+Pings lancés précédemment vers `172.16.0.1` : refusés, mais les compteurs de ce test ne sont pas propres (8 matches sur 192.168 et 172.16, +4 sur le bloc 10.0.0.0/16). Un test propre sur `172.16.0.0/12` reste à faire pour fermer ce point.
+
+Capture de la sortie propre : `show access-lists ACL-V30-IN` après `clear access-list counters ACL-V30-IN` et un seul `ping 192.168.0.1`.
 
 ### Routeur après recollage : natif 999 sur Gi0/0.999
 
