@@ -223,8 +223,7 @@ ip access-list extended ACL-V40-IN
  permit icmp 10.0.40.0 0.0.0.255 10.0.10.0 0.0.0.255 echo-reply
  ! règle 20 : Prometheus (.14) vers le PC fixe (.10), port 9100 seulement
  permit tcp host 10.0.40.14 host 10.0.10.10 eq 9100
- ! règle 20 : serveur de services (Node Exporter) à ajouter ici, adresse à fixer dans 04-adressage.md
- ! permit tcp host 10.0.40.14 host <ADRESSE-SERVEUR> eq 9100
+ ! règle 20 : Prometheus (10.0.40.14) vers Node Exporter (10.0.40.18) reste dans le VLAN 40 : pas de passage par le routeur, aucune ligne ACL nécessaire.
  permit udp 10.0.40.0 0.0.0.255 host 10.0.40.1 eq domain
  ! règle 18 : CHOIX D'EXEMPLE aucun accès Internet depuis la chambre forte
  deny ip any any

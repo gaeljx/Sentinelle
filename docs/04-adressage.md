@@ -72,7 +72,7 @@ Les plages .50 à .99 et .200 à .254 restent libres pour l'extension. Aucun DHC
 | Vaultwarden | Chambre forte | 10.0.40.11 | 443/TCP (proposé, à valider) |
 | Restic (sauvegardes) | Chambre forte | 10.0.40.12 | 8000/TCP (serveur REST Restic, proposé, à valider) |
 | Syslog | Chambre forte | 10.0.40.13 | 514/UDP (proposé, à valider) |
-| Node Exporter (serveur de services) | Chambre forte | adresse à fixer (absente du plan) | 9100/TCP (cible Prometheus, règle 20) |
+| Node Exporter (serveur de services) | Chambre forte | 10.0.40.18 (validé) | 9100/TCP (cible Prometheus, règle 20) |
 | Grafana / Prometheus | Chambre forte | 10.0.40.14 | 3000/TCP (Grafana) et 9090/TCP (Prometheus), proposé, à valider |
 | ntfy (alertes) | Chambre forte (proposé, à trancher) | 10.0.40.15 (proposé, à trancher) | port à trancher (ntfy doit être joignable depuis les clients d'alerte : règle à trancher) |
 | CrowdSec | Chambre forte (proposé, à trancher) | 10.0.40.16 (proposé, à trancher) | port à trancher |

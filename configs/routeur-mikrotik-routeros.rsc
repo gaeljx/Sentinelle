@@ -154,7 +154,7 @@ add chain=forward action=accept protocol=tcp dst-port=22,2222 src-address-list=n
 add chain=forward action=accept src-address-list=net-admin out-interface-list=WAN comment="fwd: admin vers Internet (regle 7, CHOIX D'EXEMPLE)"
 # Règle 20 : Prometheus vers le PC fixe, port 9100 seulement
 add chain=forward action=accept protocol=tcp src-address=10.0.40.14 dst-address=10.0.10.10 dst-port=9100 comment="fwd: supervision 9100"
-# TODO règle 20 : serveur de services (Node Exporter) à ajouter, adresse à fixer dans 04-adressage.md
+# Règle 20 : Prometheus (10.0.40.14) vers Node Exporter (10.0.40.18) reste dans le VLAN 40 : pas de passage par le routeur, aucune règle forward nécessaire.
 # Postes (règles 9 à 11) : services utiles à compléter, Internet (règle 11, CHOIX D'EXEMPLE)
 # add chain=forward action=accept protocol=tcp src-address-list=net-postes dst-address=<service> dst-port=<port> comment="fwd: services utiles postes"
 add chain=forward action=accept src-address-list=net-postes out-interface-list=WAN comment="fwd: postes vers Internet (regle 11, CHOIX D'EXEMPLE)"

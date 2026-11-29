@@ -6,7 +6,7 @@ Liens : [Architecture](02-architecture.md) · [Adressage](04-adressage.md) · [R
 
 ## Périmètre
 - PC fixe (Windows, VLAN 10) : windows_exporter, configuré sur le port 9100
-- Second PC (Linux, chambre forte) : Node Exporter, port 9100
+- Second PC (Linux, chambre forte, 10.0.40.18) : Node Exporter, port 9100
 - Hors supervision : portable, téléphone, appareils de la famille
 
 ## Port 9100

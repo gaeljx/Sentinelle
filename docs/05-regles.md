@@ -12,7 +12,7 @@ Liens : [Architecture](02-architecture.md) · [Décisions](03-decisions.md) · [
 | Admin | 10 | 10.0.10.0/24 | 10.0.10.1 | PC fixe .10, Samba .20 et Jellyfin .21 en adresses fixes (PC fixe, port 2 du switch, 2 MAC) ; Kali .11 en réservation par adresse MAC |
 | Postes | 20 | 10.0.20.0/24 | 10.0.20.1 | portable et téléphone : réservations à définir (aucune en maquette) |
 | Salon (invités gérés) | 30 | 10.0.30.0/24 | 10.0.30.1 | DHCP .100 à .199 |
-| Chambre forte | 40 | 10.0.40.0/24 | 10.0.40.1 | SSO .10, Vaultwarden .11, Restic .12, Syslog .13, Grafana et Prometheus .14, ntfy .15, CrowdSec .16, Suricata .17 (à trancher) |
+| Chambre forte | 40 | 10.0.40.0/24 | 10.0.40.1 | SSO .10, Vaultwarden .11, Restic .12, Syslog .13, Grafana et Prometheus .14, ntfy .15, CrowdSec .16, Suricata .17 (à trancher), Node Exporter .18 (validé) |
 | Vestibule (DMZ) | 50 | 10.0.50.0/24 | 10.0.50.1 | VPN WireGuard .10 (51820/UDP), honeypot .20 ; port 7 du switch (2 MAC) |
 | Maison | aucun | hors plan (non gérée) | box | adresse WAN du routeur reçue de la box, hors du bloc interne |
 
