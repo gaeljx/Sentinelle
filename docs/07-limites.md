@@ -14,7 +14,7 @@ Liens : [Règles](05-regles.md) · [Tests](06-tests.md) · [Décisions](03-decis
 | L6 | **Adressage figé, non confronté à la box** | Plan figé pour la maquette, à confronter à l'adresse réelle de la box ; ports de plusieurs règles encore à compléter | `04-adressage.md`, `05-regles.md`, S3 à S10 | Relever l'adresse de la box, appliquer la règle de bloc de `04-adressage.md` |
 | L7 | **Packet Tracer ne remplace pas le matériel réel** | La maquette (routeur 2911, switch 2960, box simulée par un HomeRouter) valide la logique des VLAN, pas les fonctions de RouterOS, Suricata, WireGuard, Cowrie, Restic ni les performances | Tous | Maquette d'abord, puis matériel, puis remplacer « non testé » par des sorties réelles |
 | L8 | **VLAN 50 et 99 sans machine en maquette ; VLAN 40 : machine prévue sur Fa0/8, pas encore branchée** | Les règles d'isolation du vestibule et de la gestion ne sont pas vérifiables en maquette ; la chambre forte (VLAN 40) attend sa machine sur Fa0/8. Le VLAN 50 a maintenant un port physique prévu (port 7 du switch réel) ; le VLAN 99 passe par le trunk du point d'accès | S5, S6 | Ajouter une machine par VLAN dans la maquette ; brancher la machine du vestibule sur le port 7 |
-| L9 | **VLAN natif 999 configuré mais non testé dans Packet Tracer** | Le trunk Fa0/1 et le ping routeur-switch peuvent changer de comportement | S9 | Vérifier que le trunk reste up et que le ping routeur-switch passe toujours |
+| L9 | **VLAN natif 999 : testé sur Fa0/1 en maquette (29/11), pas sur Fa0/4** | Fa0/4 (point d'accès) n'est pas testé : pas d'AP en maquette | S9 | Brancher l'AP sur Fa0/4 et vérifier `show interfaces trunk` ; le ping routeur-switch passe (voir `06-tests.md`) |
 
 ## Autres points ouverts
 
