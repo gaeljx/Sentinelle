@@ -427,6 +427,20 @@ Packets: Sent = 4, Received = 0, Lost = 4 (100% loss)
 
 Capture : [S3-pc-salon-ping-refuse-vlan50](../captures/S3-pc-salon-ping-refuse-vlan50.png).
 
+Compteur propre (2026-12-01) : après `clear access-list counters ACL-V30-IN`, un seul `ping 10.0.50.1` depuis le PC salon, puis :
+
+```
+show access-lists ACL-V30-IN
+```
+
+Sortie (extrait) :
+
+```
+deny ip 10.0.30.0 0.0.0.255 10.0.0.0 0.0.255.255 (4 match(es))
+```
+
+Les autres lignes restent à 0 : un seul ping de 4 paquets, refusé. Conclusion : le refus vers le VLAN 50 est confirmé sur un compteur propre.
+
 ## 3. Dépendances et limites des tests
 
 - Les tests T3 à T10 dépendent du plan d'adressage (plan validé, voir `04-adressage.md`) et de la liste des services ouverts au salon (à trancher).
