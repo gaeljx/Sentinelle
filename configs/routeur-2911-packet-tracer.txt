@@ -32,7 +32,7 @@ no ip access-list standard NAT-INSIDE
 ! LIMITE : les ACL Cisco classiques sont sans état. Les retours sont autorisés à la main
 ! (established, echo-reply). Sur le matériel réel, RouterOS suit les connexions : voir le fichier .rsc.
 !
-hostname deny by default
+hostname sentinelle-routeur
 ! CHOIX : résolution de noms activée > désactivée (le routeur relaie le DNS appris de la box)
 ip domain-lookup
 ip domain-name sentinelle.example

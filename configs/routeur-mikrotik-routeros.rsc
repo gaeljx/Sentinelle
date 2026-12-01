@@ -202,7 +202,7 @@ set discover-interface-list=none
 /ipv6 settings
 set disable-ipv6=yes
 /system identity
-set name=deny by default
+set name=sentinelle-routeur
 # Mot de passe : à saisir sur l'équipement (valeur CHANGE-ME non conservée dans ce fichier)
 # /user set admin password="CHANGE-ME"
 

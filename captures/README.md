@@ -20,7 +20,7 @@ Captures de la maquette Packet Tracer. Une capture par test, prise au moment du 
 | `S9-switch-trunk-fa0-1-natif-999.png` | `show interfaces trunk`, Fa0/1 trunking, natif 999 | T9 (natif 999) |
 | `S9-switch-port-security.png` | `show port-security` : limites 1 ou 2 par port, violations 0 | T9 (ports) |
 | `S9-switch-interfaces-status.png` | `show interfaces status` : VLAN par port, ports 9 à 24 et Gig0/1-2 disabled | T9 (ports) |
-| `S8-pc-admin-ipconfig.png` | PC admin, 10.0.10.100 (DHCP) | T8 |
+| `S8-pc-admin-ipconfig.png` | PC admin, 10.0.10.100 (DHCP en maquette ; écart avec D8.4) | T8 |
 | `S8-pc-admin-ping-gestion.png` | pings vers 10.0.10.1, 10.0.99.1, 10.0.99.2 : 0 % de perte | T8 |
 | `S3-pc-salon-ipconfig.png` | PC salon, 10.0.30.100 (DHCP), passerelle 10.0.30.1 | T3 |
 | `S2-S3-pc-salon-ping-refuse-vlan10-20.png` | pings refusés vers 10.0.10.1 et 10.0.20.1 | T2, T3 |

@@ -20,7 +20,7 @@ Liens : [Règles](05-regles.md) · [Tests](06-tests.md) · [Décisions](03-decis
 
 - Services ouverts aux invités (salon) : à trancher.
 - Samba et Jellyfin : sur le PC fixe, zone admin (VLAN 10), adresses fixes, décisions D8.1 et D8.4.
-- Nom du VLAN 40 (« Chambre forte » ou « Services ») et contenu définitif du VLAN 50 (VPN, honeypot) : à trancher.
+- Nom du VLAN 40 : « CHAMBRE-FORTE » dans le switch et la maquette, à confirmer. Contenu définitif du VLAN 50 (VPN, honeypot) : à trancher.
 - Disque dédié à la sauvegarde : à choisir (T19, T20).
 - Supervision limitée au PC fixe et au serveur de services : le reste est hors périmètre, par choix.
 - Appareils de la famille et réseau familial : hors périmètre, non gérés.

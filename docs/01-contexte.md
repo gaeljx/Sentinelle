@@ -47,8 +47,8 @@ Les critères de validation de chaque objectif sont dans `06-tests.md`.
 | DHCP | Adresses IP par zone | Routeur Sentinelle | validé |
 | Pare-feu / routage | Filtrage entrant et sortant | Routeur Sentinelle | validé |
 | Logs centralisés (Syslog) | Journaux, la « caméra » | Chambre forte | validé |
-| Détection (Suricata) | Alertes sur le trafic | À trancher (port de miroir SPAN à prévoir) | validé |
-| Supervision (Grafana, Prometheus, CrowdSec, ntfy) | État des machines, IP bannies (CrowdSec), alertes sur le téléphone (ntfy) | Chambre forte ou admin | validé |
+| Détection (Suricata) | Alertes sur le trafic | À trancher (port de miroir SPAN à prévoir) | à trancher |
+| Supervision (Grafana, Prometheus, CrowdSec, ntfy) | État des machines, IP bannies (CrowdSec), alertes sur le téléphone (ntfy) | Chambre forte ou admin | validé (ntfy et CrowdSec à trancher, voir 04-adressage) |
 | Honeypot (Cowrie) | Leurre pour observer les attaques | Fausse chambre forte (vestibule) | validé |
 | Machine d'attaque (Kali) | Tests de défense | Zone admin | validé |
 

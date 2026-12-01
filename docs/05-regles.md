@@ -58,11 +58,11 @@ Légende : **autoriser** (prévu par les sources), **refuser** (prévu par les s
 | R6 | VLAN 10 Admin | VLAN 99 (routeur, switch) | autoriser | à trancher | T6 |
 | R7 | VLAN 10 Admin | Internet | autoriser (CHOIX D'EXEMPLE) | à trancher | non précisé |
 | R8 | VLAN 10 Admin | VLAN 20, 30, 50 | refuser, sauf SSH (22) et port 2222 vers le VLAN 50 (CHOIX D'EXEMPLE) | à trancher | non précisé |
-| R9 | VLAN 20 Postes | Services utiles | à trancher : liste vide par défaut (aucun service) | à trancher | T4 |
+| R9 | VLAN 20 Postes | Services utiles | à trancher : liste vide par défaut (aucun service). Exception en place : DNS (53) vers le routeur (`ACL-V20-IN`) | à trancher | T4 |
 | R10 | VLAN 20 Postes | VLAN 10, 40, 99 | refuser | oui (deny by default) | T4, T6, T7 |
 | R11 | VLAN 20 Postes | Internet | autoriser (CHOIX D'EXEMPLE) | à trancher | non précisé |
 | R12 | VLAN 30 Salon | Internet | autoriser | à trancher | invités, T3 |
-| R13 | VLAN 30 Salon | Services ouverts au cas par cas | à trancher (aucun par défaut) | à trancher | invités, T3 |
+| R13 | VLAN 30 Salon | Services ouverts au cas par cas | à trancher (aucun par défaut). Exception en place : DNS (53) vers le routeur (`ACL-V30-IN`) | à trancher | invités, T3 |
 | R14 | VLAN 30 Salon | VLAN 10, 20, 40, 50, 99 | refuser | oui (deny by default) | T3, T6, T7 |
 | R14 bis | VLAN 30 Salon (et VLAN 20 Postes) | Réseaux privés de la box : 192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8 hors du bloc interne | refuser, placé en tête des listes, avant la règle d'accès à Internet | oui (deny by default) | invités |
 | R15 | VLAN 50 Vestibule | VLAN 10, 20, 30, 40, 99 | refuser | oui (deny by default) | vestibule, T5 |
@@ -93,4 +93,4 @@ La R22 est la dernière de la chaîne : refus avec journalisation (T2).
 - Journalisation des flux autorisés (volume de logs, niveau).
 - Lignes marquées « à trancher » du tableau ci-dessus.
 
-Tests associés : `06-tests.md` (T1 à T10). Tout test se fait dans un lab isolé appartenant à l'utilisateur.
+Tests associés : `06-tests.md` (T1 à T22). Tout test se fait dans un lab isolé appartenant à l'utilisateur.

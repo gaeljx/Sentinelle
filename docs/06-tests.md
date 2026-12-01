@@ -72,7 +72,7 @@ IP address       Client-ID/              Lease expiration        Type
 | T1 | Une seule entrée depuis Internet : le port VPN (WireGuard). La box redirige 51820/UDP vers l'adresse WAN du routeur ; le routeur redirige vers 10.0.50.10 | Lecture des redirections de la box ; vérification depuis une source extérieure, sur sa propre IP seulement ; lecture de la redirection du routeur | Page de redirections de la box (lecture) ; sur le routeur : `show ip nat translations` (2911) ou `/ip firewall nat print` (RouterOS) ; test depuis l'extérieur vers sa propre IP seulement, jamais vers une IP tierce | Une seule redirection sur la box ; une seule traduction statique 51820/UDP vers 10.0.50.10 sur le routeur ; aucun autre port ouvert | pas touché (maquette : redirection NAT non posée, commentée dans la config ; T1 testable seulement sur matériel) |
 | T2 | Deny by default : tout flux non autorisé est bloqué et journalisé | Dernière règle de refus avec journalisation | Lecture de la config du pare-feu ; refus volontaire depuis une zone du lab, puis lecture des logs | Règle de refus finale présente ; le refus apparaît dans les logs | en cours (journalisation non disponible en maquette, L13 ; voir sortie réelle ci-dessous) |
 | T3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | en cours (refus vers 10.0.10.1, 10.0.20.1, 10.0.40.1, 10.0.50.1 et 10.0.99.1 vérifié après natif 999 le 2026-11-29 ; réseau de la maison (192.168.0.0/16) refusé, compteur propre de 4 matches (test du 2026-11-29) ; « Internet répond » non testable en maquette : pas de box ni de serveur extérieur ; voir sorties réelles ci-dessous) |
-| T4 | Les postes (VLAN 20) n'atteignent que les services utiles ; la liste est vide par défaut (R9, à trancher) | Test depuis le portable | Ping et connexion vers VLAN 10, 40, 99 ; connexion aux services listés (aucun tant que la liste est vide) | Aucun service joignable tant que la liste n'est pas remplie ; VLAN 10, 40, 99 refusés | pas touché |
+| T4 | Les postes (VLAN 20) n'atteignent que les services utiles ; la liste est vide par défaut (R9, à trancher) | Test depuis le portable | Ping et connexion vers VLAN 10, 40, 99 ; connexion aux services listés (aucun tant que la liste est vide) | Aucun service joignable tant que la liste n'est pas remplie, sauf DNS vers le routeur (port 53) ; VLAN 10, 40, 99 refusés | pas touché |
 
 ### Isolation et accès
 
@@ -325,7 +325,7 @@ Ping statistics for 10.0.99.2: Packets: Sent = 4, Received = 4, Lost = 0 (0% los
 Capture finale : [S8-pc-admin-ping-gestion](../captures/S8-pc-admin-ping-gestion.png).
 
 
-Statut : **en cours**. Routeur et gestion joignables depuis le VLAN 10. Le serveur de services n'existe pas encore en maquette.
+Statut : **en cours**. Routeur et gestion joignables depuis le VLAN 10. Le serveur de services n'existe pas encore en maquette. Écart : le PC admin de la maquette reçoit son adresse par DHCP (10.0.10.100), alors que D8.4 prévoit une adresse fixe pour le PC fixe ; à reprendre sur matériel réel.
 
 ### T2 et T3 : PC salon (VLAN 30)
 
