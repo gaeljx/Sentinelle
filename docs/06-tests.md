@@ -121,7 +121,7 @@ IP address       Client-ID/              Lease expiration        Type
 
 Statut : **en cours**. Le refus fonctionne ; la journalisation n'est pas disponible en maquette (L13) et reste à tester sur matériel.
 
-Deux séries de pings refusés ont été faites depuis le PC invité (VLAN 30, DHCP 10.0.30.100) : `ping 10.0.10.10` (première série) et `ping 10.0.10.1` (série capturée, `S2-ping-refuse.png`). Compteur remis à zéro après la première série (10.0.10.10), avant la série 10.0.10.1 : le compteur à 4 matches correspond à cette série, capturée (S2-ping-refuse.png et S2-access-lists.png).
+Deux séries de pings refusés ont été faites depuis le PC invité (VLAN 30, DHCP 10.0.30.100) : `ping 10.0.10.10` (première série) et `ping 10.0.10.1` (série capturée, `T2-ping-refuse.png`). Compteur remis à zéro après la première série (10.0.10.10), avant la série 10.0.10.1 : le compteur à 4 matches correspond à cette série, capturée (T2-ping-refuse.png et T2-access-lists.png).
 
 Première série, commande tapée :
 
@@ -146,7 +146,7 @@ Série capturée, commande tapée sur le PC invité :
 ping 10.0.10.1
 ```
 
-Sortie (même résultat, voir `S2-ping-refuse.png`) :
+Sortie (même résultat, voir `T2-ping-refuse.png`) :
 
 ```
 Reply from 10.0.30.1: Destination host unreachable.
@@ -172,7 +172,7 @@ permit ip 10.0.30.0 0.0.0.255 any
 deny ip any any
 ```
 
-Captures : [S2-ping-refuse](../captures/S2-ping-refuse.png) · [S2-access-lists](../captures/S2-access-lists.png)
+Captures : [T2-ping-refuse](../captures/T2-ping-refuse.png) · [T2-access-lists](../captures/T2-access-lists.png)
 
 Conclusion : la règle de refus vers le bloc interne compte les 4 pings ; le refus final est présent ; la journalisation est non vérifiable en maquette (L13). Le statut reste « en cours » tant que la journalisation n'est pas testée sur matériel.
 
@@ -213,15 +213,15 @@ permit ip 10.0.30.0 0.0.0.255 any
 deny ip any any
 ```
 
-Captures : [S3-ping-refuse](../captures/S3-ping-refuse.png) · [S3-access-lists](../captures/S3-access-lists.png)
+Captures : [T3-ping-refuse](../captures/T3-ping-refuse.png) · [T3-access-lists](../captures/T3-access-lists.png)
 
 Conclusion : les trois réseaux internes sont refusés ; le compteur compte 12 = 3 pings × 4 paquets ; la vérification « Internet répond » est à faire sur matériel avec une box ; statut T3 en cours.
 
 ### Captures : T9 (switch SW1, maquette, natif 1, avant la D10)
 
-Captures : [S9-switch-vlan-brief](../captures/S9-switch-vlan-brief.png) (`show vlan brief`) · [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png) (`show interfaces FastEthernet0/4 switchport`).
+Captures : [T9-switch-vlan-brief](../captures/T9-switch-vlan-brief.png) (`show vlan brief`) · [T9-switch-fa0-4](../captures/T9-switch-fa0-4.png) (`show interfaces FastEthernet0/4 switchport`).
 
-Trunk : **historique**, pris avec le natif 1 (avant la D10). Le natif 999 est validé sur Fa0/1 depuis le 2026-11-29 (voir « Sorties réelles après natif 999 »). Fa0/4 : configuration vérifiée (mode trunk administratif, VLAN 20, 30, 99 autorisés, capture [S9-switch-fa0-4](../captures/S9-switch-fa0-4.png)), mais trunk opérationnel pas touché (« Operational Mode: down ») tant que l'AP n'est pas branché ; non validé.
+Trunk : **historique**, pris avec le natif 1 (avant la D10). Le natif 999 est validé sur Fa0/1 depuis le 2026-11-29 (voir « Sorties réelles après natif 999 »). Fa0/4 : configuration vérifiée (mode trunk administratif, VLAN 20, 30, 99 autorisés, capture [T9-switch-fa0-4](../captures/T9-switch-fa0-4.png)), mais trunk opérationnel pas touché (« Operational Mode: down ») tant que l'AP n'est pas branché ; non validé.
 
 Note : les captures vlan-brief et fa0-4 ci-dessus datent du natif 1. Elles sont conservées comme historique ; les preuves du natif 999 sont dans la section « Sorties réelles après natif 999 ».
 
@@ -268,7 +268,7 @@ VLAN Name                             Status    Ports
 999  NATIF-INUTILISE                  active
 ```
 
-Capture : [S9-switch-vlan-brief-natif-999](../captures/S9-switch-vlan-brief-natif-999.png).
+Capture : [T9-switch-vlan-brief-natif-999](../captures/T9-switch-vlan-brief-natif-999.png).
 
 Commande tapée : `show interfaces FastEthernet0/1 switchport`. Extrait, avant le recollage du routeur :
 
@@ -280,7 +280,7 @@ Trunking VLANs Enabled: 10,20,30,40,50,99
 Operational Mode: down
 ```
 
-Le trunk est « down » parce que le routeur n'était pas encore configuré. Capture : [S9-switch-fa0-1-switchport-natif-999](../captures/S9-switch-fa0-1-switchport-natif-999.png).
+Le trunk est « down » parce que le routeur n'était pas encore configuré. Capture : [T9-switch-fa0-1-switchport-natif-999](../captures/T9-switch-fa0-1-switchport-natif-999.png).
 
 Commande tapée : `show interfaces trunk`, après le recollage du routeur. Sortie :
 
@@ -298,13 +298,13 @@ Port        Vlans in spanning tree forwarding state and not pruned
 Fa0/1       10,20,30,40,50,99
 ```
 
-Capture : [S9-switch-trunk-fa0-1-natif-999](../captures/S9-switch-trunk-fa0-1-natif-999.png). La sortie vide prise avant le routeur est conservée : [S9-switch-trunk-avant-routeur](../captures/S9-switch-trunk-avant-routeur.png).
+Capture : [T9-switch-trunk-fa0-1-natif-999](../captures/T9-switch-trunk-fa0-1-natif-999.png). La sortie vide prise avant le routeur est conservée : [T9-switch-trunk-avant-routeur](../captures/T9-switch-trunk-avant-routeur.png).
 
 Statut : **en cours**. Fa0/1 est validé (trunk, natif 999, VLAN autorisés). Fa0/4 n'est pas testé : pas d'AP en maquette.
 
 ### T8 : PC admin (VLAN 10)
 
-Commande tapée sur le PC admin : `ipconfig`. Sortie (extrait) : `IPv4 Address 10.0.10.100`, `Subnet Mask 255.255.255.0`, `Default Gateway 10.0.10.1`. Capture : [S8-pc-admin-ipconfig](../captures/S8-pc-admin-ipconfig.png).
+Commande tapée sur le PC admin : `ipconfig`. Sortie (extrait) : `IPv4 Address 10.0.10.100`, `Subnet Mask 255.255.255.0`, `Default Gateway 10.0.10.1`. Capture : [T8-pc-admin-ipconfig](../captures/T8-pc-admin-ipconfig.png).
 
 Commandes tapées : `ping 10.0.10.1`, `ping 10.0.99.1`, `ping 10.0.99.2`. Sortie :
 
@@ -322,14 +322,14 @@ Reply from 10.0.99.2: bytes=32 time<1ms TTL=254   (x4)
 Ping statistics for 10.0.99.2: Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
 ```
 
-Capture finale : [S8-pc-admin-ping-gestion](../captures/S8-pc-admin-ping-gestion.png).
+Capture finale : [T8-pc-admin-ping-gestion](../captures/T8-pc-admin-ping-gestion.png).
 
 
 Statut : **en cours**. Routeur et gestion joignables depuis le VLAN 10. Le serveur de services n'existe pas encore en maquette. Écart : le PC admin de la maquette reçoit son adresse par DHCP (10.0.10.100), alors que D8.4 prévoit une adresse fixe pour le PC fixe ; à reprendre sur matériel réel.
 
 ### T2 et T3 : PC salon (VLAN 30)
 
-Commande tapée sur le PC salon (Fa0/5) : `ipconfig`. Sortie (extrait) : `IPv4 Address 10.0.30.100`, `Default Gateway 10.0.30.1`. Capture : [S3-pc-salon-ipconfig](../captures/S3-pc-salon-ipconfig.png).
+Commande tapée sur le PC salon (Fa0/5) : `ipconfig`. Sortie (extrait) : `IPv4 Address 10.0.30.100`, `Default Gateway 10.0.30.1`. Capture : [T3-pc-salon-ipconfig](../captures/T3-pc-salon-ipconfig.png).
 
 Commandes tapées : `ping 10.0.10.1`, `ping 10.0.20.1`, `ping 10.0.40.1`, `ping 10.0.99.1`. Sortie de chacune :
 
@@ -342,7 +342,7 @@ Reply from 10.0.30.1: Destination host unreachable.
 Packets: Sent = 4, Received = 0, Lost = 4 (100% loss)
 ```
 
-Captures : [S2-S3-pc-salon-ping-refuse-vlan10-20](../captures/S2-S3-pc-salon-ping-refuse-vlan10-20.png) et [S2-S3-pc-salon-ping-refuse-vlan40-99](../captures/S2-S3-pc-salon-ping-refuse-vlan40-99.png).
+Captures : [T2-T3-pc-salon-ping-refuse-vlan10-20](../captures/T2-T3-pc-salon-ping-refuse-vlan10-20.png) et [T2-T3-pc-salon-ping-refuse-vlan40-99](../captures/T2-T3-pc-salon-ping-refuse-vlan40-99.png).
 
 Commande tapée sur le routeur : `show access-lists ACL-V30-IN`. Sortie (extrait) :
 
@@ -353,7 +353,7 @@ permit ip 10.0.30.0 0.0.0.255 any
 deny ip any any
 ```
 
-Le compteur de 16 correspond aux 4 pings × 4 paquets. Capture : [S2-S3-access-lists-v30-natif-999](../captures/S2-S3-access-lists-v30-natif-999.png).
+Le compteur de 16 correspond aux 4 pings × 4 paquets. Capture : [T2-T3-access-lists-v30-natif-999](../captures/T2-T3-access-lists-v30-natif-999.png).
 
 Statut T2 : **en cours**, inchangé (journalisation non disponible en maquette). Statut T3 : **en cours**. Le refus vers les VLAN 10, 20, 40, 50 et 99 est vérifié après le recollage. Le refus vers le réseau de la maison est vérifié pour `192.168.0.0/16` : `ping 192.168.0.1` depuis le salon, compteur propre de 4 matches sur la ligne `deny` correspondante, les autres lignes à 0. « Internet répond » n'est pas testable en maquette.
 
@@ -397,7 +397,7 @@ Fa0/7        2              0            0                  Restrict
 Fa0/8        1              0            0                  Restrict
 ```
 
-Les limites correspondent à la config : 2 adresses sur les ports 2 et 7, 1 sur les autres. Capture : [S9-switch-port-security](../captures/S9-switch-port-security.png).
+Les limites correspondent à la config : 2 adresses sur les ports 2 et 7, 1 sur les autres. Capture : [T9-switch-port-security](../captures/T9-switch-port-security.png).
 
 Commande tapée : `show interfaces status`. Sortie (extrait) :
 
@@ -413,7 +413,7 @@ Fa0/8    CHAMBRE-FORTE      notconnect    40
 Fa0/9 à Fa0/24, Gig0/1, Gig0/2   LIBRE   disabled   1
 ```
 
-Les ports libres sont désactivés, comme prévu. Capture : [S9-switch-interfaces-status](../captures/S9-switch-interfaces-status.png).
+Les ports libres sont désactivés, comme prévu. Capture : [T9-switch-interfaces-status](../captures/T9-switch-interfaces-status.png).
 
 ### T3 : ping vers le VLAN 50 (2026-11-29)
 
@@ -425,7 +425,7 @@ Reply from 10.0.30.1: Destination host unreachable.   (x4)
 Packets: Sent = 4, Received = 0, Lost = 4 (100% loss)
 ```
 
-Capture : [S3-pc-salon-ping-refuse-vlan50](../captures/S3-pc-salon-ping-refuse-vlan50.png).
+Capture : [T3-pc-salon-ping-refuse-vlan50](../captures/T3-pc-salon-ping-refuse-vlan50.png).
 
 Compteur propre (2026-12-01) : après `clear access-list counters ACL-V30-IN`, un seul `ping 10.0.50.1` depuis le PC salon, puis :
 
@@ -490,7 +490,7 @@ Depuis PC2 (VLAN 20) et PC_SALON (VLAN 30), les mêmes commandes : `% Connection
 
 Captures : [T6-ssh-admin-vers-switch](../captures/T6-ssh-admin-vers-switch.png), [T6-ssh-pc2-vers-switch-refuse](../captures/T6-ssh-pc2-vers-switch-refuse.png), [T6-ssh-salon-vers-switch-refuse](../captures/T6-ssh-salon-vers-switch-refuse.png), [T6-ssh-admin-vers-routeur](../captures/T6-ssh-admin-vers-routeur.png), [T6-ssh-salon-vers-routeur-refuse](../captures/T6-ssh-salon-vers-routeur-refuse.png), [T6-ssh-pc2-vers-routeur-refuse](../captures/T6-ssh-pc2-vers-routeur-refuse.png).
 
-Les pings de T6 (10.0.99.1 depuis VLAN 10, 20 et 30) sont dans les captures S8 et T4, et dans S2-S3.
+Les pings de T6 (10.0.99.1 depuis VLAN 10, 20 et 30) sont dans les captures T8 et T4, et dans T2-T3.
 
 Hors maquette : Winbox (outil MikroTik) et accès web (`no ip http server` sur le switch).
 

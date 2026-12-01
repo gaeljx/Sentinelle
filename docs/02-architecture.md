@@ -4,7 +4,7 @@
 
 ### Maquette Packet Tracer
 
-![Maquette Packet Tracer de Sentinelle](../images/schema-packet-tracer.png)
+![Maquette Packet Tracer de Sentinelle](../captures/schema-packet-tracer.png)
 
 Maquette Packet Tracer : elle montre la structure (frontière, zones, flux). Elle ne montre ni la configuration des VLAN ni les règles, qui sont dans les autres fichiers.
 
@@ -52,4 +52,4 @@ Miroir pour Suricata : à trancher (port de miroir SPAN à prévoir ; les 8 port
 
 
 Zones VLAN (schéma à refaire). Le switch (2960) porte les VLAN 10, 20, 30, 40, 50 et 99. Le routeur 2911 est relié par sa Gi0/0 (trunk) au port Fa0/1 du switch. En maquette, les VLAN 10, 20, 30, 40 et 50 ont chacun un PC branché (Fa0/2, Fa0/3, Fa0/5, Fa0/8, Fa0/7). Le VLAN 99 n'a pas de machine. Sur le switch réel, le port 7 est prévu pour le VLAN 50. Exemples dans `configs/` ; les fichiers Cisco sont appliqués en maquette (voir `06-tests.md`) ; rien sur matériel réel.
-
+

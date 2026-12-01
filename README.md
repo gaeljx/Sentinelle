@@ -17,7 +17,7 @@ Lab réseau et sécurité domestique : protéger une zone de mon réseau, contr�
 9. [08-retour](docs/08-retour.md) et [09-supervision](docs/09-supervision.md).
 10. [10-checklist](docs/10-checklist-jour-j.md) : la procédure de branchement réel.
 
-Dossiers : `configs/` (configurations d'exemple), `maquette/` (fichier Packet Tracer), `captures/` (preuves des tests).
+Dossiers : `configs/` (configurations d'exemple), `maquette/` (fichier Packet Tracer), `captures/` (preuves des tests et schéma de la maquette).
 
 ### Statuts
 

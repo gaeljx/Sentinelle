@@ -30,7 +30,7 @@ Liens : [Règles](05-regles.md) · [Tests](06-tests.md) · [Décisions](03-decis
 Points non corrigés, à vérifier lors des tests (liste L10 à L19 de l'audit).
 
 - **L10** : switch et routeur utilisent maintenant `crypto key generate rsa general-keys modulus 2048`. Packet Tracer peut poser la question du nombre de bits et avaler la ligne suivante au collage : à vérifier au collage.
-- **L11** : switch (`switchport nonegotiate`). Confirmé sur Fa0/1 le 2026-11-29 (Negotiation Off, natif 999) ; Fa0/4 à refaire avec l'AP. Capture historique : `S9-switch-fa0-4` (natif 1).
+- **L11** : switch (`switchport nonegotiate`). Confirmé sur Fa0/1 le 2026-11-29 (Negotiation Off, natif 999) ; Fa0/4 à refaire avec l'AP. Capture historique : `T9-switch-fa0-4` (natif 1).
 - **L12** : routeur 2911 (`ip nat inside source static udp ... interface Gi0/1 51820`). Correct en IOS réel, prise en charge par Packet Tracer à confirmer.
 - **L13** : routeur 2911 (messages `%SEC-6-IPACCESSLOGP`). Packet Tracer ne les produit peut-être pas sans un Server-PT en syslog. Les compteurs `show access-lists` sont confirmés (T2, T3).
 - **L14** : switch et `02-architecture.md`. `AccessPoint-PT` n'étiquette pas les VLAN : Wi-Fi vers VLAN 20 et 30 non testable en maquette. `show interfaces trunk` ne liste Fa0/4 qu'avec un équipement relié (confirmé pour Fa0/1 le 2026-11-29 avec natif 999 ; Fa0/4 à refaire avec l'AP) ; `Vlan99` n'est « up » qu'avec un port actif dans le VLAN 99.
