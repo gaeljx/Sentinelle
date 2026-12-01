@@ -36,12 +36,12 @@ Les principes de la section 1 ne changent pas : les adresses du tableau ci-dessu
 
 | VLAN | Zone | Rôle dans les règles |
 |---|---|---|
-| R10 | Admin | Seule zone d'administration (routeur, VLAN 99, chambre forte) |
-| R20 | Postes | Services utiles seulement (liste à compléter) |
-| R30 | Salon (invités gérés) | Internet seulement |
-| R40 | Chambre forte | Services internes, admin uniquement |
-| R50 | Vestibule (DMZ) | Point d'entrée VPN, honeypot ; isolé des zones internes |
-| R99 | Gestion | Interfaces du routeur et du switch |
+| VLAN 10 | Admin | Seule zone d'administration (routeur, VLAN 99, chambre forte) |
+| VLAN 20 | Postes | Services utiles seulement (liste à compléter) |
+| VLAN 30 | Salon (invités gérés) | Internet seulement |
+| VLAN 40 | Chambre forte | Services internes, admin uniquement |
+| VLAN 50 | Vestibule (DMZ) | Point d'entrée VPN, honeypot ; isolé des zones internes |
+| VLAN 99 | Gestion | Interfaces du routeur et du switch |
 | aucun | Maison | Hors périmètre, non gérée |
 
 ## 3. Tableau source, destination, action, journalisation
