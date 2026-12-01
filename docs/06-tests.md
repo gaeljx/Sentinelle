@@ -10,9 +10,9 @@ Les commandes sont **indicatives** : RouterOS est prévu sur le matériel réel,
 
 ## Captures de mise en place
 
-Captures : [routeur-interfaces](../captures/routeur-interfaces.png) (`show ip interface brief`) · [routeur-acl-v30-config](../captures/routeur-acl-v30-config.png) (`show access-lists ACL-V30-IN`, avant test) · [PC-invite-dhcp](../captures/PC-invite-dhcp.png) (PC invité, adresse DHCP du VLAN 30).
+Captures : [routeur-interfaces](../captures/mise-en-place-routeur-interfaces.png) (`show ip interface brief`) · [routeur-acl-v30-config](../captures/mise-en-place-routeur-acl-v30-avant-test.png) (`show access-lists ACL-V30-IN`, avant test) · [PC-invite-dhcp](../captures/mise-en-place-pc-invite-dhcp.png) (PC invité, adresse DHCP du VLAN 30).
 
-Interfaces du routeur (capture `routeur-interfaces.png`), commande tapée :
+Interfaces du routeur (capture `mise-en-place-routeur-interfaces.png`), commande tapée :
 
 ```
 show ip interface brief
@@ -34,7 +34,7 @@ GigabitEthernet0/2         unassigned      YES unset  administratively down down
 Vlan1                      unassigned      YES unset  administratively down down
 ```
 
-Binding DHCP : [routeur-dhcp-binding](../captures/routeur-dhcp-binding.png)
+Binding DHCP : [routeur-dhcp-binding](../captures/mise-en-place-routeur-dhcp-binding.png)
 
 Commande tapée sur le routeur :
 
@@ -121,7 +121,7 @@ IP address       Client-ID/              Lease expiration        Type
 
 Statut : **en cours**. Le refus fonctionne ; la journalisation n'est pas disponible en maquette (L13) et reste à tester sur matériel.
 
-Deux séries de pings refusés ont été faites depuis le PC invité (VLAN 30, DHCP 10.0.30.100) : `ping 10.0.10.10` (première série) et `ping 10.0.10.1` (série capturée, `T2-ping-refuse.png`). Compteur remis à zéro après la première série (10.0.10.10), avant la série 10.0.10.1 : le compteur à 4 matches correspond à cette série, capturée (T2-ping-refuse.png et T2-access-lists.png).
+Deux séries de pings refusés ont été faites depuis le PC invité (VLAN 30, DHCP 10.0.30.100) : `ping 10.0.10.10` (première série) et `ping 10.0.10.1` (série capturée, `T2-pc-invite-ping-refuse-vlan10.png`). Compteur remis à zéro après la première série (10.0.10.10), avant la série 10.0.10.1 : le compteur à 4 matches correspond à cette série, capturée (T2-pc-invite-ping-refuse-vlan10.png et T2-routeur-acl-v30-compteur-4.png).
 
 Première série, commande tapée :
 
@@ -146,7 +146,7 @@ Série capturée, commande tapée sur le PC invité :
 ping 10.0.10.1
 ```
 
-Sortie (même résultat, voir `T2-ping-refuse.png`) :
+Sortie (même résultat, voir `T2-pc-invite-ping-refuse-vlan10.png`) :
 
 ```
 Reply from 10.0.30.1: Destination host unreachable.
@@ -172,7 +172,7 @@ permit ip 10.0.30.0 0.0.0.255 any
 deny ip any any
 ```
 
-Captures : [T2-ping-refuse](../captures/T2-ping-refuse.png) · [T2-access-lists](../captures/T2-access-lists.png)
+Captures : [T2-ping-refuse](../captures/T2-pc-invite-ping-refuse-vlan10.png) · [T2-access-lists](../captures/T2-routeur-acl-v30-compteur-4.png)
 
 Conclusion : la règle de refus vers le bloc interne compte les 4 pings ; le refus final est présent ; la journalisation est non vérifiable en maquette (L13). Le statut reste « en cours » tant que la journalisation n'est pas testée sur matériel.
 
@@ -213,7 +213,7 @@ permit ip 10.0.30.0 0.0.0.255 any
 deny ip any any
 ```
 
-Captures : [T3-ping-refuse](../captures/T3-ping-refuse.png) · [T3-access-lists](../captures/T3-access-lists.png)
+Captures : [T3-ping-refuse](../captures/T3-pc-invite-ping-refuse-vlan20-40-50.png) · [T3-access-lists](../captures/T3-routeur-acl-v30-compteur-12.png)
 
 Conclusion : les trois réseaux internes sont refusés ; le compteur compte 12 = 3 pings × 4 paquets ; la vérification « Internet répond » est à faire sur matériel avec une box ; statut T3 en cours.
 
@@ -353,7 +353,7 @@ permit ip 10.0.30.0 0.0.0.255 any
 deny ip any any
 ```
 
-Le compteur de 16 correspond aux 4 pings × 4 paquets. Capture : [T2-T3-access-lists-v30-natif-999](../captures/T2-T3-access-lists-v30-natif-999.png).
+Le compteur de 16 correspond aux 4 pings × 4 paquets. Capture : [T2-T3-access-lists-v30-natif-999](../captures/T2-T3-routeur-acl-v30-compteur-16-natif-999.png).
 
 Statut T2 : **en cours**, inchangé (journalisation non disponible en maquette). Statut T3 : **en cours**. Le refus vers les VLAN 10, 20, 40, 50 et 99 est vérifié après le recollage. Le refus vers le réseau de la maison est vérifié pour `192.168.0.0/16` : `ping 192.168.0.1` depuis le salon, compteur propre de 4 matches sur la ligne `deny` correspondante, les autres lignes à 0. « Internet répond » n'est pas testable en maquette.
 
@@ -377,11 +377,11 @@ GigabitEthernet0/0.99    10.0.99.1    YES manual up   up
 GigabitEthernet0/0.999   unassigned   YES unset  up   up
 ```
 
-Capture : [routeur-interfaces-natif-999](../captures/routeur-interfaces-natif-999.png).
+Capture : [routeur-interfaces-natif-999](../captures/T9-routeur-interfaces-natif-999.png).
 
-Vérification de la config : `show running-config` affiche le bloc `Gi0/0.999` avec `encapsulation dot1Q 999 native` et `no ip address`. Capture : [routeur-running-config-gi0-0-999](../captures/routeur-running-config-gi0-0-999.png).
+Vérification de la config : `show running-config` affiche le bloc `Gi0/0.999` avec `encapsulation dot1Q 999 native` et `no ip address`. Capture : [routeur-running-config-gi0-0-999](../captures/T9-routeur-running-config-natif-999.png).
 
-Côté switch, `show interfaces trunk` (Fa0/1) confirme le trunk en natif 999, sans différence de natif. Le natif 999 est donc testé des deux côtés du lien Fa0/1 ↔ Gi0/0. Les captures `routeur-interfaces.png` et `routeur-acl-v30-config.png` datent de la mise en place, avant le natif 999.
+Côté switch, `show interfaces trunk` (Fa0/1) confirme le trunk en natif 999, sans différence de natif. Le natif 999 est donc testé des deux côtés du lien Fa0/1 ↔ Gi0/0. Les captures `mise-en-place-routeur-interfaces.png` et `mise-en-place-routeur-acl-v30-avant-test.png` datent de la mise en place, avant le natif 999.
 
 ### Ports du switch : port-security et états (2026-11-29)
 
@@ -459,7 +459,7 @@ show access-lists ACL-V20-IN
 
 Le refus vers le bloc interne compte 20 = 5 pings × 4 paquets. Le DNS vers le routeur est la seule exception à « aucun service ».
 
-Captures : [T4-pc2-pings-1](../captures/T4-pc2-pings-1.png), [T4-pc2-pings-2](../captures/T4-pc2-pings-2.png), [T4-acl-v20-compteur](../captures/T4-acl-v20-compteur.png).
+Captures : [T4-pc2-pings-1](../captures/T4-pc2-ping-refuse-vlan10-30-40.png), [T4-pc2-pings-2](../captures/T4-pc2-ping-refuse-vlan50-99.png), [T4-acl-v20-compteur](../captures/T4-acl-v20-compteur.png).
 
 **T5 : PC_VESTIBULE (VLAN 50, 10.0.50.30).** Compteur remis à zéro, puis un ping vers 10.0.10.1, 10.0.20.1, 10.0.30.1, 10.0.40.1 et 10.0.99.1. Tous refusés. Sortie du routeur :
 
@@ -471,7 +471,7 @@ show access-lists ACL-V50-IN
     deny ip any any
 ```
 
-Captures : [T5-vestibule-pings-1](../captures/T5-vestibule-pings-1.png), [T5-vestibule-pings-2](../captures/T5-vestibule-pings-2.png), [T5-acl-v50-compteur](../captures/T5-acl-v50-compteur.png).
+Captures : [T5-vestibule-pings-1](../captures/T5-pc-vestibule-ping-refuse-vlan10-20-30.png), [T5-vestibule-pings-2](../captures/T5-pc-vestibule-ping-refuse-vlan40-99.png), [T5-acl-v50-compteur](../captures/T5-acl-v50-compteur.png).
 
 **T7 : chambre forte (VLAN 40, 10.0.40.30).**
 - PC_ADMIN, `ping 10.0.40.30` : 4 réponses au second essai. Le premier paquet est perdu, c'est la résolution ARP. Test positif réussi.

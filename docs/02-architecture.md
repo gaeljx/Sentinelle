@@ -4,7 +4,7 @@
 
 ### Maquette Packet Tracer
 
-![Maquette Packet Tracer de Sentinelle](../captures/schema-packet-tracer.png)
+![Maquette Packet Tracer de Sentinelle](../captures/mise-en-place-schema-maquette.png)
 
 Maquette Packet Tracer : elle montre la structure (frontière, zones, flux). Elle ne montre ni la configuration des VLAN ni les règles, qui sont dans les autres fichiers.
 

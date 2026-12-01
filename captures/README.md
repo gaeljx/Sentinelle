@@ -4,15 +4,15 @@ Captures de la maquette Packet Tracer. Une capture par test, prise au moment du 
 
 | Fichier | Contenu | Test |
 |---|---|---|
-| `PC-invite-dhcp.png` | PC invité, adresse DHCP du VLAN 30 | mise en place |
-| `schema-packet-tracer.png` | schéma de la maquette Packet Tracer (illustre `docs/02-architecture.md`) | mise en place |
-| `routeur-interfaces.png` | `show ip interface brief` | mise en place |
-| `routeur-acl-v30-config.png` | `show access-lists ACL-V30-IN` avant test | mise en place |
-| `routeur-dhcp-binding.png` | `show ip dhcp binding` (10.0.30.100, Automatic) | mise en place |
-| `T2-ping-refuse.png` | ping refusé depuis le salon (10.0.10.1) | T2 (natif 1, avant D10) |
-| `T2-access-lists.png` | compteurs de `ACL-V30-IN` | T2 (natif 1, avant D10) |
-| `T3-ping-refuse.png` | pings refusés vers les VLAN 20, 40, 50 | T3 (natif 1, avant D10) |
-| `T3-access-lists.png` | compteurs de `ACL-V30-IN` (12 match(es)) | T3 (natif 1, avant D10) |
+| `mise-en-place-pc-invite-dhcp.png` | PC invité, adresse DHCP du VLAN 30 | mise en place |
+| `mise-en-place-schema-maquette.png` | schéma de la maquette Packet Tracer (illustre `docs/02-architecture.md`) | mise en place |
+| `mise-en-place-routeur-interfaces.png` | `show ip interface brief` | mise en place |
+| `mise-en-place-routeur-acl-v30-avant-test.png` | `show access-lists ACL-V30-IN` avant test | mise en place |
+| `mise-en-place-routeur-dhcp-binding.png` | `show ip dhcp binding` (10.0.30.100, Automatic) | mise en place |
+| `T2-pc-invite-ping-refuse-vlan10.png` | ping refusé depuis le salon (10.0.10.1) | T2 (natif 1, avant D10) |
+| `T2-routeur-acl-v30-compteur-4.png` | compteurs de `ACL-V30-IN` | T2 (natif 1, avant D10) |
+| `T3-pc-invite-ping-refuse-vlan20-40-50.png` | pings refusés vers les VLAN 20, 40, 50 | T3 (natif 1, avant D10) |
+| `T3-routeur-acl-v30-compteur-12.png` | compteurs de `ACL-V30-IN` (12 match(es)) | T3 (natif 1, avant D10) |
 | `T9-switch-vlan-brief.png` | `show vlan brief` | T9 (natif 1, avant D10) |
 | `T9-switch-fa0-4.png` | `show interfaces FastEthernet0/4 switchport` | T9 (natif 1, avant D10) |
 | `T9-switch-vlan-brief-natif-999.png` | `show vlan brief`, VLAN 999 sans port | T9 (natif 999) |
@@ -27,15 +27,15 @@ Captures de la maquette Packet Tracer. Une capture par test, prise au moment du 
 | `T2-T3-pc-salon-ping-refuse-vlan10-20.png` | pings refusés vers 10.0.10.1 et 10.0.20.1 | T2, T3 |
 | `T2-T3-pc-salon-ping-refuse-vlan40-99.png` | pings refusés vers 10.0.40.1 et 10.0.99.1 | T2, T3 |
 | `T3-pc-salon-ping-refuse-vlan50.png` | ping refusé vers 10.0.50.1 | T3 |
-| `T2-T3-access-lists-v30-natif-999.png` | compteurs de `ACL-V30-IN` : 16 match(es) sur le bloc 10.0.0.0/16 | T2, T3 (natif 999) |
-| `routeur-interfaces-natif-999.png` | `show ip interface brief` : Gi0/0.999 up/up | T9 (routeur, natif 999) |
-| `routeur-running-config-gi0-0-999.png` | `show running-config` : bloc `Gi0/0.999`, native 999, sans adresse | T9 (routeur, natif 999) |
-| `T3-access-lists-maison-propre.png` | `show access-lists ACL-V30-IN` après remise à zéro : 4 matches sur 192.168.0.0/16, autres lignes à 0 | T3 (maison, propre) |
-| `T4-pc2-pings-1.png` | PC2 (VLAN 20) : pings vers 10.0.10.1, 10.0.30.1, 10.0.40.1, refusés | T4 (2026-12-01) |
-| `T4-pc2-pings-2.png` | PC2 (VLAN 20) : pings vers 10.0.50.1 et 10.0.99.1, refusés | T4 (2026-12-01) |
+| `T2-T3-routeur-acl-v30-compteur-16-natif-999.png` | compteurs de `ACL-V30-IN` : 16 match(es) sur le bloc 10.0.0.0/16 | T2, T3 (natif 999) |
+| `T9-routeur-interfaces-natif-999.png` | `show ip interface brief` : Gi0/0.999 up/up | T9 (routeur, natif 999) |
+| `T9-routeur-running-config-natif-999.png` | `show running-config` : bloc `Gi0/0.999`, native 999, sans adresse | T9 (routeur, natif 999) |
+| `T3-maison-routeur-acl-v30-compteur-4-192.168.png` | `show access-lists ACL-V30-IN` après remise à zéro : 4 matches sur 192.168.0.0/16, autres lignes à 0 | T3 (maison, propre) |
+| `T4-pc2-ping-refuse-vlan10-30-40.png` | PC2 (VLAN 20) : pings vers 10.0.10.1, 10.0.30.1, 10.0.40.1, refusés | T4 (2026-12-01) |
+| `T4-pc2-ping-refuse-vlan50-99.png` | PC2 (VLAN 20) : pings vers 10.0.50.1 et 10.0.99.1, refusés | T4 (2026-12-01) |
 | `T4-acl-v20-compteur.png` | `show access-lists ACL-V20-IN` : 20 matches sur 10.0.0.0/16 | T4 (2026-12-01) |
-| `T5-vestibule-pings-1.png` | PC_VESTIBULE (VLAN 50) : pings vers 10.0.10.1, 10.0.20.1, 10.0.30.1, refusés | T5 (2026-12-01) |
-| `T5-vestibule-pings-2.png` | PC_VESTIBULE (VLAN 50) : pings vers 10.0.40.1 et 10.0.99.1, refusés | T5 (2026-12-01) |
+| `T5-pc-vestibule-ping-refuse-vlan10-20-30.png` | PC_VESTIBULE (VLAN 50) : pings vers 10.0.10.1, 10.0.20.1, 10.0.30.1, refusés | T5 (2026-12-01) |
+| `T5-pc-vestibule-ping-refuse-vlan40-99.png` | PC_VESTIBULE (VLAN 50) : pings vers 10.0.40.1 et 10.0.99.1, refusés | T5 (2026-12-01) |
 | `T5-acl-v50-compteur.png` | `show access-lists ACL-V50-IN` : 20 matches sur 10.0.0.0/16 | T5 (2026-12-01) |
 | `T7-admin-vers-chambre-forte.png` | PC_ADMIN : ping 10.0.40.30 réussi | T7 (2026-12-01) |
 | `T7-chambre-forte-vers-admin-refuse.png` | PC_CHAMBRE_FORTE : ping 10.0.10.1 refusé | T7 (2026-12-01) |
