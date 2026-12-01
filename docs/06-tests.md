@@ -72,15 +72,15 @@ IP address       Client-ID/              Lease expiration        Type
 | T1 | Une seule entrée depuis Internet : le port VPN (WireGuard). La box redirige 51820/UDP vers l'adresse WAN du routeur ; le routeur redirige vers 10.0.50.10 | Lecture des redirections de la box ; vérification depuis une source extérieure, sur sa propre IP seulement ; lecture de la redirection du routeur | Page de redirections de la box (lecture) ; sur le routeur : `show ip nat translations` (2911) ou `/ip firewall nat print` (RouterOS) ; test depuis l'extérieur vers sa propre IP seulement, jamais vers une IP tierce | Une seule redirection sur la box ; une seule traduction statique 51820/UDP vers 10.0.50.10 sur le routeur ; aucun autre port ouvert | pas touché (maquette : redirection NAT non posée, commentée dans la config ; T1 testable seulement sur matériel) |
 | T2 | Deny by default : tout flux non autorisé est bloqué et journalisé | Dernière règle de refus avec journalisation | Lecture de la config du pare-feu ; refus volontaire depuis une zone du lab, puis lecture des logs | Règle de refus finale présente ; le refus apparaît dans les logs | en cours (journalisation non disponible en maquette, L13 ; voir sortie réelle ci-dessous) |
 | T3 | Le salon (VLAN 30) n'accède qu'à Internet | Test depuis un PC invité | Ping et connexion vers VLAN 10, 20, 40, 50, 99 et vers le réseau de la maison (réseaux privés de la box) ; accès Internet | Internet répond ; les autres échouent (sauf exception documentée) | en cours (refus vers 10.0.10.1, 10.0.20.1, 10.0.40.1, 10.0.50.1 et 10.0.99.1 vérifié après natif 999 le 2026-11-29 ; réseau de la maison (192.168.0.0/16) refusé, compteur propre de 4 matches (test du 2026-11-29) ; « Internet répond » non testable en maquette : pas de box ni de serveur extérieur ; voir sorties réelles ci-dessous) |
-| T4 | Les postes (VLAN 20) n'atteignent que les services utiles ; la liste est vide par défaut (R9, à trancher) | Test depuis le portable | Ping et connexion vers VLAN 10, 40, 99 ; connexion aux services listés (aucun tant que la liste est vide) | Aucun service joignable tant que la liste n'est pas remplie, sauf DNS vers le routeur (port 53) ; VLAN 10, 40, 99 refusés | pas touché |
+| T4 | Les postes (VLAN 20) n'atteignent que les services utiles ; la liste est vide par défaut (R9, à trancher) | Test depuis le portable | Ping et connexion vers VLAN 10, 40, 99 ; connexion aux services listés (aucun tant que la liste est vide) | Aucun service joignable tant que la liste n'est pas remplie, sauf DNS vers le routeur (port 53) ; VLAN 10, 40, 99 refusés | en cours (sorties réelles collées ci-dessous ; capture à enregistrer dans `captures/` avant de passer à réussi) |
 
 ### Isolation et accès
 
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
-| T5 | Le vestibule (VLAN 50) n'a aucun accès vers les zones internes | Depuis le honeypot ou l'hôte VPN (port 7 du switch) | Ping et connexion vers VLAN 10, 20, 30, 40, 99 ; lecture des compteurs de refus | Tout échoue ; compteur de refus qui augmente | pas touché |
+| T5 | Le vestibule (VLAN 50) n'a aucun accès vers les zones internes | Depuis le honeypot ou l'hôte VPN (port 7 du switch) | Ping et connexion vers VLAN 10, 20, 30, 40, 99 ; lecture des compteurs de refus | Tout échoue ; compteur de refus qui augmente | en cours (sortie réelle collée ci-dessous ; capture à enregistrer) |
 | T6 | Le VLAN 99 n'est jamais accessible depuis le Wi-Fi, le salon ou les postes | Depuis VLAN 20 et 30, puis depuis VLAN 10 | SSH, Winbox et web vers le routeur et le switch | Échec depuis 20 et 30 ; réussite depuis VLAN 10 seulement | en cours (ping seulement, pas SSH ni Winbox ni web : depuis 30, `ping 10.0.99.1` refusé ; depuis 10, `ping 10.0.99.1` et `10.0.99.2` réussis, voir section « Sorties réelles après natif 999 ») |
-| T7 | Chambre forte (VLAN 40) accessible depuis l'admin uniquement | Depuis VLAN 10, puis 20, 30, 50 | Connexion aux services de la chambre forte | Joignable depuis 10 ; refus depuis 20, 30, 50 | en cours (refus depuis 30 vérifié : `ping 10.0.40.1` refusé ; joignable depuis 10 pas touché, pas de service sur la chambre forte) |
+| T7 | Chambre forte (VLAN 40) accessible depuis l'admin uniquement | Depuis VLAN 10, puis 20, 30, 50 | Connexion aux services de la chambre forte | Joignable depuis 10 ; refus depuis 20, 30, 50 | en cours (sorties réelles collées ci-dessous : admin vers 10.0.40.30 réussi ; refus depuis 40, 20, 30 et 50 ; capture à enregistrer) |
 | T8 | Admin (VLAN 10) atteint le routeur et le serveur de services | Depuis le PC fixe | Ping et connexion de service | Réussite | en cours (routeur joignable depuis 10 : `ping 10.0.10.1` réussi ; gestion joignable depuis 10 : `ping 10.0.99.1` et `10.0.99.2` réussis ; serveur de services absent de la maquette) |
 | T9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 2 access VLAN 10, 2 adresses MAC maximum ; port 3 access VLAN 20 ; port 4 trunk (VLAN 20, 30 et 99) ; ports 5 et 6 access VLAN 30 ; port 7 access VLAN 50 (2 adresses MAC maximum) ; port 8 access VLAN 40 ; côté point d'accès : VLAN 99 en trunk, gestion 10.0.99.3 ; ports libres de la maquette désactivés (le switch réel de 8 ports n'en a pas) ; natif 999 sur Fa0/1 et Fa0/4 | en cours (maquette, natif 999 : VLAN et trunk Fa0/1 vérifiés le 2026-11-29 ; port-security et ports 9-24 vérifiés le 2026-11-29 ; Fa0/4 non validé, AP absent) |
 | T10 | La maison (hors VLAN) n'a aucune route vers les VLAN Sentinelle | Depuis le réseau familial, dans le lab si possible | Tentative de joindre chaque zone | Aucune zone joignable ; seul le port VPN est visible | pas touché |
@@ -440,6 +440,41 @@ deny ip 10.0.30.0 0.0.0.255 10.0.0.0 0.0.255.255 (4 match(es))
 ```
 
 Les autres lignes restent à 0 : un seul ping de 4 paquets, refusé. Conclusion : le refus vers le VLAN 50 est confirmé sur un compteur propre.
+
+### Sorties réelles : T4, T5, T7 (maquette, 2026-12-01)
+
+**T4 : PC2 (VLAN 20, 10.0.20.100, DHCP).** Compteur remis à zéro (`clear access-list counters ACL-V20-IN`), puis un ping vers chacun de 10.0.10.1, 10.0.30.1, 10.0.40.1, 10.0.50.1 et 10.0.99.1. Sortie du routeur :
+
+```
+show access-lists ACL-V20-IN
+    permit udp any eq bootpc any eq bootps
+    permit udp 10.0.20.0 0.0.0.255 host 10.0.20.1 eq domain
+    deny ip 10.0.20.0 0.0.0.255 192.168.0.0 0.0.255.255
+    deny ip 10.0.20.0 0.0.0.255 172.16.0.0 0.15.255.255
+    ...
+    deny ip 10.0.20.0 0.0.0.255 10.0.0.0 0.0.255.255 (20 match(es))
+    permit ip 10.0.20.0 0.0.0.255 any
+    deny ip any any
+```
+
+Le refus vers le bloc interne compte 20 = 5 pings × 4 paquets. Le DNS vers le routeur est la seule exception à « aucun service ».
+
+**T5 : PC_VESTIBULE (VLAN 50, 10.0.50.30).** Compteur remis à zéro, puis un ping vers 10.0.10.1, 10.0.20.1, 10.0.30.1, 10.0.40.1 et 10.0.99.1. Tous refusés. Sortie du routeur :
+
+```
+show access-lists ACL-V50-IN
+    permit tcp 10.0.50.0 0.0.0.255 10.0.10.0 0.0.0.255 established
+    deny ip 10.0.50.0 0.0.0.255 10.0.0.0 0.0.255.255 (20 match(es))
+    permit udp host 10.0.50.10 eq 51820 any
+    deny ip any any
+```
+
+**T7 : chambre forte (VLAN 40, 10.0.40.30).**
+- PC_ADMIN, `ping 10.0.40.30` : 4 réponses au second essai. Le premier paquet est perdu, c'est la résolution ARP. Test positif réussi.
+- PC_CHAMBRE_FORTE, `ping 10.0.10.1` : `Reply from 10.0.40.1: Destination host unreachable` (4 fois). Refus, seule la réponse à l'admin est autorisée.
+- PC2 (VLAN 20), `ping 10.0.40.30` : `Reply from 10.0.20.1: Destination host unreachable` (4 fois). Refus.
+- PC_SALON (VLAN 30), `ping 10.0.40.30` : `Reply from 10.0.30.1: Destination host unreachable` (4 fois). Refus.
+- PC_VESTIBULE (VLAN 50) vers 10.0.40.1 : refus, déjà compté dans T5.
 
 ## 3. Dépendances et limites des tests
 
