@@ -1,6 +1,6 @@
 # 06 - Tests et critères de validation
 
-Statut : **Tests exécutés en maquette : mise en place, T2 (en cours), T3 (en cours), T8 (en cours), T9 (en cours : natif 999 validé sur Fa0/1 le 2026-11-29, Fa0/4 pas touché), T6 et T7 (en cours). Tous les autres : pas touché. Rien sur matériel réel.** Un test ne change de statut qu'avec une sortie réelle collée dans ce fichier.
+Statut : **Tests exécutés en maquette : T2 (en cours : refus validé, journalisation non testable en maquette), T3 (en cours : refus validé, « Internet répond » non testable), T4, T5, T6 et T7 (réussis, sorties et captures ci-dessous), T8 (en cours : serveur de services absent), T9 (en cours : natif 999 validé sur Fa0/1, Fa0/4 non testé faute de point d'accès). Les autres : pas touché. Rien sur matériel réel.** Un test ne change de statut qu'avec une sortie réelle et une capture dans ce dépôt.
 
 Liens : [Règles](05-regles.md) · [Adressage](04-adressage.md) · [Limites](07-limites.md)
 
@@ -55,7 +55,7 @@ IP address       Client-ID/              Lease expiration        Type
 | Objectif | Critères liés | Test | Méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
 | 1. Confidentialité | T12 | Capture d'un échange sensible dans le lab isolé | Wireshark sur le lab : filtrer l'échange VPN, SSH, HTTPS | Aucun contenu lisible ; pas de Telnet ni de HTTP en clair pour l'administration | pas touché |
-| 2. Accès | T3, T4, T5, T6, T7, T10 | Tentatives de connexion entre zones | Depuis chaque zone : ping et connexion vers les autres (voir T3 à T10) | Seuls les flux prévus dans `05-regles.md` passent | en cours (T3, T6, T7, T8 : voir sorties réelles) |
+| 2. Accès | T3, T4, T5, T6, T7, T10 | Tentatives de connexion entre zones | Depuis chaque zone : ping et connexion vers les autres (voir T3 à T10) | Seuls les flux prévus dans `05-regles.md` passent | en cours (T4, T5, T6, T7 réussis ; T3 : Internet non testable en maquette ; voir sorties réelles) |
 | 3. Identité | T11 | Connexion sans second facteur ou sans clé | Tentative sur un service de la chambre forte dans le lab | Refus sans 2FA ou sans clé SSH sur les services de la chambre forte (routeur et switch : mot de passe seul accepté en exemple) | pas touché |
 | 4. Entrées et sorties | T1, T2, T3 | Lecture des redirections de la box et des règles | Config de la box et du routeur ; refus volontaire dans le lab | Une seule entrée (port VPN) ; dernière règle de refus journalisée | pas touché |
 | 5. Intégrité | T13 | Modification volontaire d'un fichier ou d'une config | Dans le lab isolé : modifier, puis relever l'alerte ou la différence | Modification détectée | pas touché |
@@ -499,13 +499,13 @@ Hors maquette : Winbox (outil MikroTik) et accès web (`no ip http server` sur l
 - Les tests T3 à T10 dépendent du plan d'adressage (plan validé, voir `04-adressage.md`) et de la liste des services ouverts au salon (à trancher).
 - T1 et T10 : le double NAT de la box complique la vérification (voir `07-limites.md`).
 - T12 : le sniffer n'est pas branché ; capture limitée au lab pour l'instant.
-- T5 et T7 en maquette : un PC est branché en VLAN 50 (Fa0/7, PC_VESTIBULE) et en VLAN 40 (Fa0/8, PC_CHAMBRE_FORTE) depuis le 2026-12-01. Les tests restent à faire. T6 : pas de machine en VLAN 99, les pings se font depuis les PC des autres VLAN. Sur le matériel réel, le VLAN 50 a le port 7.
+- T5 et T7 en maquette : PC_VESTIBULE (Fa0/7) et PC_CHAMBRE_FORTE (Fa0/8) branchés et testés (voir « Sorties réelles : T4, T5, T7 »). T6 : pings et SSH validés (voir « Sorties réelles : T6 »). Pas de machine en VLAN 99 : les pings se font depuis les PC des autres VLAN.
 - T19 et T20 : le disque dédié à la sauvegarde n'est pas choisi.
 - Les critères T1 à T22 restent à valider par l'utilisateur.
 
 ## 4. Ce qui manque dans la maquette Packet Tracer
 
-- PC en VLAN 50 : branché (Fa0/7). Reste à faire : tests T5 depuis ce PC.
+- PC en VLAN 50 : branché (Fa0/7), tests T5 faits.
 - Serveur en VLAN 40 : pas encore installé. Le PC de la chambre forte (Fa0/8) n'a aucun service, donc T14 et T16 restent non testables.
 - Serveur côté Internet et box : hors maquette, volontairement (partie maison, hors Sentinelle) ; T1 et la sortie Internet ne se vérifient pas en maquette.
 - Point d'accès EAP225 : non testable en Packet Tracer (menus et multi-SSID propres au matériel).

@@ -26,7 +26,7 @@ Liens : [Adressage](04-adressage.md) · [Règles](05-regles.md) · [Tests](06-te
 - [ ] Choix d'exemple posés dans `05-regles.md` pour les R7, R8, R11, R16, R17 et R18 (CHOIX D'EXEMPLE) : à confirmer ou changer. Restent à trancher : Pi-hole et DNS par zone, services ouverts aux invités (salon). Samba et Jellyfin sont figés (D8.1, D8.4).
 - [ ] Critères T1 à T22 relus et validés par l'utilisateur (conserver, modifier ou supprimer), avec les modifications reportées dans `06-tests.md`.
 - [ ] Sniffer : noté comme non branché (limite L3, `07-limites.md`) ; les tests T12 et T17 se limitent au lab isolé jusque-là.
-- [ ] Maquette Packet Tracer (routeur 2911, switch 2960) : configs appliquées, tests en cours (T2, T3, T6, T7, T8, T9), voir 06-tests.md. Non cochée : T5 et T7 complets, Fa0/4 avec l'AP (voir L9).
+- [ ] Maquette Packet Tracer (routeur 2911, switch 2960) : configs appliquées. Tests T2 à T7 faits en maquette (sauf Internet et journalisation) ; T8 et T9 partiels. Non cochée : Fa0/4 avec l'AP (voir L9), serveur de services (T8).
 
 ## 1. Avant de toucher au câblage
 

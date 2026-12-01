@@ -95,7 +95,7 @@ Les choix retenus et leurs raisons : [docs/03-decisions.md](docs/03-decisions.md
 - [ ] Plan d'adressage (`04-adressage.md`) : validé pour la maquette ; à confronter à l'adresse réelle de la box (voir `docs/06-tests.md`)
 - [ ] Règles pare-feu (`05-regles.md`) : en cours
 - [ ] Maquette Packet Tracer : en cours
-- [ ] Tests et preuves (`06-tests.md`) : en cours : maquette Packet Tracer (T2, T3, T6, T7, T8, T9 en cours ; natif 999 validé sur Fa0/1) ; matériel réel non fait
+- [ ] Tests et preuves (`docs/06-tests.md`) : maquette Packet Tracer : T2 à T7 faits (Internet et journalisation restent à tester sur matériel), T8 et T9 partiels ; matériel réel non fait.
 - [ ] Détection (Suricata, logs)
 
 ## Limites connues
