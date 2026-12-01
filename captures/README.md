@@ -2,6 +2,8 @@
 
 Captures de la maquette Packet Tracer. Une capture par test, prise au moment du test. Pas de valeur réelle.
 
+**Légende des appareils :** PC0 = PC invité pendant T2 et T3 (VLAN 30), puis PC admin en T8 (VLAN 10). PC1 = PC salon (VLAN 30). PC2 = PC VLAN 20. PC_VESTIBULE = VLAN 50. PC_ADMIN, PC_SALON et PC_CHAMBRE_FORTE sont les noms affichés dans les captures T6 et T7.
+
 | Fichier | Contenu | Test |
 |---|---|---|
 | `mise-en-place-pc-invite-dhcp.png` | PC invité, adresse DHCP du VLAN 30 | mise en place |
