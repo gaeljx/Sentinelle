@@ -79,7 +79,7 @@ IP address       Client-ID/              Lease expiration        Type
 | # | Critère | Vérification pressentie | Commande ou méthode | Résultat attendu | Résultat |
 |---|---|---|---|---|---|
 | T5 | Le vestibule (VLAN 50) n'a aucun accès vers les zones internes | Depuis le honeypot ou l'hôte VPN (port 7 du switch) | Ping et connexion vers VLAN 10, 20, 30, 40, 99 ; lecture des compteurs de refus | Tout échoue ; compteur de refus qui augmente | réussi (refus vers 10.0.10.1, 10.0.20.1, 10.0.30.1, 10.0.40.1, 10.0.99.1 ; compteur propre à 20 ; captures T5) |
-| T6 | Le VLAN 99 n'est jamais accessible depuis le Wi-Fi, le salon ou les postes | Depuis VLAN 20 et 30, puis depuis VLAN 10 | SSH, Winbox et web vers le routeur et le switch | Échec depuis 20 et 30 ; réussite depuis VLAN 10 seulement | en cours (ping seulement, pas SSH ni Winbox ni web : depuis 30, `ping 10.0.99.1` refusé ; depuis 10, `ping 10.0.99.1` et `10.0.99.2` réussis, voir section « Sorties réelles après natif 999 ») |
+| T6 | Le VLAN 99 n'est jamais accessible depuis le Wi-Fi, le salon ou les postes | Depuis VLAN 20 et 30, puis depuis VLAN 10 | SSH, Winbox et web vers le routeur et le switch | Échec depuis 20 et 30 ; réussite depuis VLAN 10 seulement | réussi pour SSH (switch et routeur ; PC_ADMIN connecté, PC2 et PC_SALON refusés ; pings validés ; Winbox et web hors maquette : MikroTik et `no ip http server`) ; captures T6 |
 | T7 | Chambre forte (VLAN 40) accessible depuis l'admin uniquement | Depuis VLAN 10, puis 20, 30, 50 | Connexion aux services de la chambre forte | Joignable depuis 10 ; refus depuis 20, 30, 50 | réussi (admin vers 10.0.40.30 réussi ; refus depuis 40 vers 10.0.10.1, depuis 20, 30 et 50 ; captures T7) |
 | T8 | Admin (VLAN 10) atteint le routeur et le serveur de services | Depuis le PC fixe | Ping et connexion de service | Réussite | en cours (routeur joignable depuis 10 : `ping 10.0.10.1` réussi ; gestion joignable depuis 10 : `ping 10.0.99.1` et `10.0.99.2` réussis ; serveur de services absent de la maquette) |
 | T9 | Le trunk et les ports du switch suivent le plan de branchement | Lecture de la config du switch (maquette) | `show vlan brief`, `show interfaces trunk` | Port 1 trunk (tous les VLAN) ; port 2 access VLAN 10, 2 adresses MAC maximum ; port 3 access VLAN 20 ; port 4 trunk (VLAN 20, 30 et 99) ; ports 5 et 6 access VLAN 30 ; port 7 access VLAN 50 (2 adresses MAC maximum) ; port 8 access VLAN 40 ; côté point d'accès : VLAN 99 en trunk, gestion 10.0.99.3 ; ports libres de la maquette désactivés (le switch réel de 8 ports n'en a pas) ; natif 999 sur Fa0/1 et Fa0/4 | en cours (maquette, natif 999 : VLAN et trunk Fa0/1 vérifiés le 2026-11-29 ; port-security et ports 9-24 vérifiés le 2026-11-29 ; Fa0/4 non validé, AP absent) |
@@ -481,6 +481,18 @@ Captures : [T5-vestibule-pings-1](../captures/T5-vestibule-pings-1.png), [T5-ves
 - PC_VESTIBULE (VLAN 50) vers 10.0.40.1 : refus, déjà compté dans T5.
 
 Captures : [T7-admin-vers-chambre-forte](../captures/T7-admin-vers-chambre-forte.png), [T7-chambre-forte-vers-admin-refuse](../captures/T7-chambre-forte-vers-admin-refuse.png), [T7-pc2-vers-chambre-forte-refuse](../captures/T7-pc2-vers-chambre-forte-refuse.png), [T7-salon-vers-chambre-forte-refuse](../captures/T7-salon-vers-chambre-forte-refuse.png).
+
+### Sorties réelles : T6 (SSH, maquette, 2026-12-01)
+
+Depuis PC_ADMIN (VLAN 10), `ssh -l admin 10.0.99.2` et `ssh -l admin 10.0.99.1` : connexion réussie (invite `SW1>` et `sentinelle-routeur>`).
+
+Depuis PC2 (VLAN 20) et PC_SALON (VLAN 30), les mêmes commandes : `% Connection timed out; remote host not responding`, pour le switch comme pour le routeur.
+
+Captures : [T6-ssh-admin-vers-switch](../captures/T6-ssh-admin-vers-switch.png), [T6-ssh-pc2-vers-switch-refuse](../captures/T6-ssh-pc2-vers-switch-refuse.png), [T6-ssh-salon-vers-switch-refuse](../captures/T6-ssh-salon-vers-switch-refuse.png), [T6-ssh-admin-vers-routeur](../captures/T6-ssh-admin-vers-routeur.png), [T6-ssh-salon-vers-routeur-refuse](../captures/T6-ssh-salon-vers-routeur-refuse.png), [T6-ssh-pc2-vers-routeur-refuse](../captures/T6-ssh-pc2-vers-routeur-refuse.png).
+
+Les pings de T6 (10.0.99.1 depuis VLAN 10, 20 et 30) sont dans les captures S8 et T4, et dans S2-S3.
+
+Hors maquette : Winbox (outil MikroTik) et accès web (`no ip http server` sur le switch).
 
 ## 3. Dépendances et limites des tests
 

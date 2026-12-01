@@ -40,5 +40,11 @@ Captures de la maquette Packet Tracer. Une capture par test, prise au moment du 
 | `T7-chambre-forte-vers-admin-refuse.png` | PC_CHAMBRE_FORTE : ping 10.0.10.1 refusé | T7 (2026-12-01) |
 | `T7-pc2-vers-chambre-forte-refuse.png` | PC2 (VLAN 20) : ping 10.0.40.30 refusé | T7 (2026-12-01) |
 | `T7-salon-vers-chambre-forte-refuse.png` | PC_SALON (VLAN 30) : ping 10.0.40.30 refusé | T7 (2026-12-01) |
+| `T6-ssh-admin-vers-switch.png` | PC_ADMIN (VLAN 10) : `ssh -l admin 10.0.99.2`, connexion réussie sur SW1 | T6 (2026-12-01) |
+| `T6-ssh-pc2-vers-switch-refuse.png` | PC2 (VLAN 20) : `ssh -l admin 10.0.99.2`, délai dépassé | T6 (2026-12-01) |
+| `T6-ssh-salon-vers-switch-refuse.png` | PC_SALON (VLAN 30) : `ssh -l admin 10.0.99.2`, délai dépassé | T6 (2026-12-01) |
+| `T6-ssh-admin-vers-routeur.png` | PC_ADMIN (VLAN 10) : `ssh -l admin 10.0.99.1`, connexion réussie sur sentinelle-routeur | T6 (2026-12-01) |
+| `T6-ssh-salon-vers-routeur-refuse.png` | PC_SALON (VLAN 30) : `ssh -l admin 10.0.99.1`, délai dépassé | T6 (2026-12-01) |
+| `T6-ssh-pc2-vers-routeur-refuse.png` | PC2 (VLAN 20) : `ssh -l admin 10.0.99.1`, délai dépassé | T6 (2026-12-01) |
 
 Le trunk de Fa0/4 avec l'AP reste à valider.
