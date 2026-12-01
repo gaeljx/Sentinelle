@@ -87,6 +87,7 @@ Notes :
 - windows_exporter (PC fixe, configuré sur le port 9100, voir `09-supervision.md`) utilise l'adresse du PC fixe. Node Exporter (serveur de services, port 9100) a l'adresse 10.0.40.18, validée le 2026-11-29.
 - Note historique : l'alternative écartée (D8.1) était la zone postes, avec 10.0.20.20 et 10.0.20.21 en réservations DHCP.
 - Port du VPN : 51820/UDP, retenu (point fermé).
+- PC de test de la maquette (adresses fixes, maquette uniquement, T5 et T7) : 10.0.40.30 (PC_CHAMBRE_FORTE, VLAN 40) et 10.0.50.30 (PC_VESTIBULE, VLAN 50). Passerelles 10.0.40.1 et 10.0.50.1.
 
 ### Règles
 
