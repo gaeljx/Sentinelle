@@ -51,5 +51,5 @@ Miroir pour Suricata : à trancher (port de miroir SPAN à prévoir ; les 8 port
 ### Zones et VLAN
 
 
-Zones VLAN (schéma à refaire). Le switch (2960) porte les VLAN 10, 20, 30, 40, 50 et 99. Le routeur 2911 est relié par sa Gi0/0 (trunk) au port Fa0/1 du switch. Le VLAN 50 et le VLAN 99 n'ont pas de machine en maquette ; le VLAN 40 a une machine prévue sur Fa0/8, pas encore branchée (sur le switch réel, le port 7 est prévu pour le VLAN 50). Exemples dans `configs/` ; les fichiers Cisco sont appliqués en maquette (voir `06-tests.md`) ; rien sur matériel réel.
+Zones VLAN (schéma à refaire). Le switch (2960) porte les VLAN 10, 20, 30, 40, 50 et 99. Le routeur 2911 est relié par sa Gi0/0 (trunk) au port Fa0/1 du switch. En maquette, les VLAN 10, 20, 30, 40 et 50 ont chacun un PC branché (Fa0/2, Fa0/3, Fa0/5, Fa0/8, Fa0/7). Le VLAN 99 n'a pas de machine. Sur le switch réel, le port 7 est prévu pour le VLAN 50. Exemples dans `configs/` ; les fichiers Cisco sont appliqués en maquette (voir `06-tests.md`) ; rien sur matériel réel.
 

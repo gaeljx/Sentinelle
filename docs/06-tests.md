@@ -446,14 +446,14 @@ Les autres lignes restent à 0 : un seul ping de 4 paquets, refusé. Conclusion 
 - Les tests T3 à T10 dépendent du plan d'adressage (plan validé, voir `04-adressage.md`) et de la liste des services ouverts au salon (à trancher).
 - T1 et T10 : le double NAT de la box complique la vérification (voir `07-limites.md`).
 - T12 : le sniffer n'est pas branché ; capture limitée au lab pour l'instant.
-- T5, T6, T7 en maquette : les VLAN 50 et 99 n'ont pas de machine, il faudra en ajouter ; VLAN 40 : machine prévue sur Fa0/8, à brancher. Sur le matériel réel, le VLAN 50 a le port 7.
+- T5 et T7 en maquette : un PC est branché en VLAN 50 (Fa0/7, PC_VESTIBULE) et en VLAN 40 (Fa0/8, PC_CHAMBRE_FORTE) depuis le 2026-12-01. Les tests restent à faire. T6 : pas de machine en VLAN 99, les pings se font depuis les PC des autres VLAN. Sur le matériel réel, le VLAN 50 a le port 7.
 - T19 et T20 : le disque dédié à la sauvegarde n'est pas choisi.
 - Les critères T1 à T22 restent à valider par l'utilisateur.
 
 ## 4. Ce qui manque dans la maquette Packet Tracer
 
-- PC en VLAN 50 : à ajouter (Fa0/7), les règles du vestibule (T5) ne se vérifient pas sans lui.
-- Serveur en VLAN 40 : machine prévue sur Fa0/8, à brancher ; la chambre forte (T7, T14, T16) ne se vérifie pas sans elle.
+- PC en VLAN 50 : branché (Fa0/7). Reste à faire : tests T5 depuis ce PC.
+- Serveur en VLAN 40 : pas encore installé. Le PC de la chambre forte (Fa0/8) n'a aucun service, donc T14 et T16 restent non testables.
 - Serveur côté Internet et box : hors maquette, volontairement (partie maison, hors Sentinelle) ; T1 et la sortie Internet ne se vérifient pas en maquette.
 - Point d'accès EAP225 : non testable en Packet Tracer (menus et multi-SSID propres au matériel).
 - Wi-Fi VLAN : pas de test des SSID vers VLAN 20 et 30 (limite L2 de `07-limites.md`).
