@@ -30,5 +30,15 @@ Captures de la maquette Packet Tracer. Une capture par test, prise au moment du 
 | `routeur-interfaces-natif-999.png` | `show ip interface brief` : Gi0/0.999 up/up | T9 (routeur, natif 999) |
 | `routeur-running-config-gi0-0-999.png` | `show running-config` : bloc `Gi0/0.999`, native 999, sans adresse | T9 (routeur, natif 999) |
 | `S3-access-lists-maison-propre.png` | `show access-lists ACL-V30-IN` après remise à zéro : 4 matches sur 192.168.0.0/16, autres lignes à 0 | T3 (maison, propre) |
+| `T4-pc2-pings-1.png` | PC2 (VLAN 20) : pings vers 10.0.10.1, 10.0.30.1, 10.0.40.1, refusés | T4 (2026-12-01) |
+| `T4-pc2-pings-2.png` | PC2 (VLAN 20) : pings vers 10.0.50.1 et 10.0.99.1, refusés | T4 (2026-12-01) |
+| `T4-acl-v20-compteur.png` | `show access-lists ACL-V20-IN` : 20 matches sur 10.0.0.0/16 | T4 (2026-12-01) |
+| `T5-vestibule-pings-1.png` | PC_VESTIBULE (VLAN 50) : pings vers 10.0.10.1, 10.0.20.1, 10.0.30.1, refusés | T5 (2026-12-01) |
+| `T5-vestibule-pings-2.png` | PC_VESTIBULE (VLAN 50) : pings vers 10.0.40.1 et 10.0.99.1, refusés | T5 (2026-12-01) |
+| `T5-acl-v50-compteur.png` | `show access-lists ACL-V50-IN` : 20 matches sur 10.0.0.0/16 | T5 (2026-12-01) |
+| `T7-admin-vers-chambre-forte.png` | PC_ADMIN : ping 10.0.40.30 réussi | T7 (2026-12-01) |
+| `T7-chambre-forte-vers-admin-refuse.png` | PC_CHAMBRE_FORTE : ping 10.0.10.1 refusé | T7 (2026-12-01) |
+| `T7-pc2-vers-chambre-forte-refuse.png` | PC2 (VLAN 20) : ping 10.0.40.30 refusé | T7 (2026-12-01) |
+| `T7-salon-vers-chambre-forte-refuse.png` | PC_SALON (VLAN 30) : ping 10.0.40.30 refusé | T7 (2026-12-01) |
 
 Le trunk de Fa0/4 avec l'AP reste à valider.
