@@ -27,9 +27,9 @@ Les principes de la section 1 ne changent pas : les adresses du tableau ci-dessu
 | **Deny by default** : tout flux non autorisé est bloqué et journalisé. | en cours (maquette : refus vérifiés pour T2 à T7 ; Internet et journalisation à tester sur matériel) |
 | **Invités (VLAN 30)** : Internet uniquement, donc aussi **aucun accès au réseau de la maison** (réseaux privés de la box : 192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8 hors du bloc interne). Le reste s'ouvre au cas par cas, documenté. | en cours (maquette : refus vérifiés pour T2 à T7 ; Internet et journalisation à tester sur matériel) |
 | **Entrée unique** : seul le port VPN est ouvert depuis Internet. La box redirige 51820/UDP vers l'adresse WAN du routeur Sentinelle ; le routeur redirige ensuite vers 10.0.50.10 (vestibule, VLAN 50). | pas touché |
-| **Vestibule (VLAN 50)** : aucun accès vers les zones internes. | pas touché |
-| **Gestion (VLAN 99)** : jamais accessible depuis le Wi-Fi, le salon (30) ou les postes (20). Accès depuis l'admin (VLAN 10) uniquement. | pas touché |
-| **Chambre forte (VLAN 40)** : accessible depuis l'admin (VLAN 10) uniquement. | pas touché |
+| **Vestibule (VLAN 50)** : aucun accès vers les zones internes. | en cours (maquette : T5 réussi ; à tester sur matériel) |
+| **Gestion (VLAN 99)** : jamais accessible depuis le Wi-Fi, le salon (30) ou les postes (20). Accès depuis l'admin (VLAN 10) uniquement. | en cours (maquette : T6 réussi pour le SSH seulement ; Winbox et web hors maquette) |
+| **Chambre forte (VLAN 40)** : accessible depuis l'admin (VLAN 10) uniquement. | en cours (maquette : T7 réussi ; à tester sur matériel) |
 | **Maison (hors VLAN)** : réseau familial non géré par Sentinelle. Aucune route de la maison vers les VLAN Sentinelle. | pas touché |
 
 ## 2. Zones

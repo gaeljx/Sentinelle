@@ -40,7 +40,7 @@ Maquette Packet Tracer : elle montre la structure (frontière, zones, flux). Ell
 |---|---|---|---|
 | Box internet | Liaison Internet, mode routeur (double NAT), bridge envisagé plus tard | validé | validé |
 | Routeur Sentinelle | Pare-feu, frontière, VLAN | validé | pas touché (matériel réel ; maquette testée, voir 06-tests) |
-| Switch manageable 8 ports | VLAN, trunk, SSH ; modèle à choisir | validé | pas touché (matériel réel ; maquette testée, voir 06-tests) |
+| Switch manageable 8 ports | VLAN, trunk, SSH ; modèle à choisir | à trancher | pas touché (matériel réel ; maquette testée, voir 06-tests) |
 | Point d'accès TP-Link EAP225 | Wi-Fi : SSID postes (VLAN 20) et salon (VLAN 30), gestion en VLAN 99 | validé | pas touché |
 | Hôte du VLAN 50 | VPN et honeypot ; à choisir (VM ou petit PC) | à trancher | à trancher |
 | PC fixe (16 Go) | Zone admin, VM, Samba et Jellyfin | validé | validé |

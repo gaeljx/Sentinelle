@@ -1,6 +1,6 @@
 # 06 - Tests et critères de validation
 
-Statut : **Tests exécutés en maquette : T2 (en cours : refus validé, journalisation non testable en maquette), T3 (en cours : refus validé, « Internet répond » non testable), T4, T5, T6 et T7 (réussis, sorties et captures ci-dessous), T8 (en cours : serveur de services absent), T9 (en cours : natif 999 validé sur Fa0/1, Fa0/4 non testé faute de point d'accès). Les autres : pas touché. Rien sur matériel réel.** Un test ne change de statut qu'avec une sortie réelle et une capture dans ce dépôt.
+Statut : **Tests exécutés en maquette : T2 (en cours : refus validé, journalisation non testable en maquette), T3 (en cours : refus validé, « Internet répond » non testable), T4, T5 et T7 (réussis), T6 (réussi pour le SSH seulement ; Winbox et web hors maquette) (sorties et captures ci-dessous), T8 (en cours : serveur de services absent), T9 (en cours : natif 999 validé sur Fa0/1, Fa0/4 non testé faute de point d'accès). Les autres : pas touché. Rien sur matériel réel.** Un test ne change de statut qu'avec une sortie réelle et une capture dans ce dépôt.
 
 Liens : [Règles](05-regles.md) · [Adressage](04-adressage.md) · [Limites](07-limites.md)
 
@@ -57,7 +57,7 @@ IP address       Client-ID/              Lease expiration        Type
 | 1. Confidentialité | T12 | Capture d'un échange sensible dans le lab isolé | Wireshark sur le lab : filtrer l'échange VPN, SSH, HTTPS | Aucun contenu lisible ; pas de Telnet ni de HTTP en clair pour l'administration | pas touché |
 | 2. Accès | T3, T4, T5, T6, T7, T10 | Tentatives de connexion entre zones | Depuis chaque zone : ping et connexion vers les autres (voir T3 à T10) | Seuls les flux prévus dans `05-regles.md` passent | en cours (T4, T5, T6, T7 réussis ; T3 : Internet non testable en maquette ; voir sorties réelles) |
 | 3. Identité | T11 | Connexion sans second facteur ou sans clé | Tentative sur un service de la chambre forte dans le lab | Refus sans 2FA ou sans clé SSH sur les services de la chambre forte (routeur et switch : mot de passe seul accepté en exemple) | pas touché |
-| 4. Entrées et sorties | T1, T2, T3 | Lecture des redirections de la box et des règles | Config de la box et du routeur ; refus volontaire dans le lab | Une seule entrée (port VPN) ; dernière règle de refus journalisée | pas touché |
+| 4. Entrées et sorties | T1, T2, T3 | Lecture des redirections de la box et des règles | Config de la box et du routeur ; refus volontaire dans le lab | Une seule entrée (port VPN) ; dernière règle de refus journalisée | en cours (T2 et T3 : refus validés, journalisation non testable en maquette ; T1 pas touché) |
 | 5. Intégrité | T13 | Modification volontaire d'un fichier ou d'une config | Dans le lab isolé : modifier, puis relever l'alerte ou la différence | Modification détectée | pas touché |
 | 6. Disponibilité | T18 | Lecture de l'état des services | Tableau Grafana, état des services en haut | Services annoncés joignables | pas touché |
 | 7. Récupération | T19, T20 | Restauration d'un échantillon | `restic snapshots`, restauration dans un dossier de test, comparaison de hash | Fichier restauré identique à l'original | pas touché |
